@@ -64,3 +64,9 @@ jobs:
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           local-dir: ./dist/
           server-dir: /
+
+      - name: Notify Bing Webmaster API & IndexNow after live deploy
+        if: github.event_name == 'push' || secrets.HOSTINGER_FTP_SERVER != ''
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY || '' }}
+        run: bun run index:submit

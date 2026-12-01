@@ -11,6 +11,7 @@
     "check": "astro check",
     "build": "bun run sync:safe && astro build && bun run scripts/postbuild-seo.ts",
     "build:fast": "astro build && bun run scripts/postbuild-seo.ts",
+    "index:submit": "bun run scripts/submit-indexing.ts",
     "preview": "astro preview",
     "test": "bun test tests/"
   },

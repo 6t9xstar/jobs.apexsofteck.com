@@ -1,0 +1,11 @@
+/* TEAM */
+Site: ApexSofteck Jobs (https://jobs.apexsofteck.com)
+Organization: Apex Software Technology (https://apexsofteck.com)
+Contact: contact@apexsofteck.com
+GitHub: https://github.com/6t9xstar
+Location: Sheridan, Wyoming, USA
+
+/* TECHNOLOGY */
+Framework: Astro 7 + Tailwind CSS v4 + Bun
+Fonts: Figtree, JetBrains Mono
+Discovery: IndexNow, Bing Webmaster API, Sitemap Index, Image Sitemap, RSS 2.0, llms.txt, llms-full.txt, OpenSearch

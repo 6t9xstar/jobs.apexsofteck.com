@@ -76,11 +76,18 @@ describe('Built Static Dist Verification', () => {
       'certifications/index.html',
       'articles/index.html',
       'articles/global-it-job-market-blueprint-2026/index.html',
+      'sitemap.xml',
       'sitemap-index.xml',
       'sitemap-images.xml',
       'robots.txt',
       'llms.txt',
+      'llms-full.txt',
       'rss.xml',
+      'opensearch.xml',
+      'humans.txt',
+      '.well-known/security.txt',
+      'a4f9d32e8c1b47069e2f1a8d5b3c709e.txt',
+      'BingSiteAuth.xml',
       'sw.js',
       '.htaccess',
       'api/jobs.json',
@@ -90,10 +97,13 @@ describe('Built Static Dist Verification', () => {
     }
   });
 
-  test('homepage renders valid Schema.org JSON-LD @graph, unslopped tokens, and Monetag MultiTag zone 318786', () => {
+  test('homepage renders valid Schema.org JSON-LD @graph, Bing verification, OpenSearch, and Monetag MultiTag 318786', () => {
     const html = readFileSync(path.join(DIST, 'index.html'), 'utf8');
     expect(html).toContain('<meta name="color-scheme" content="light dark">');
     expect(html).toContain('application/ld+json');
+    expect(html).toContain('msvalidate.01');
+    expect(html).toContain('opensearch.xml');
+    expect(html).toContain('llms-full.txt');
     expect(html).toContain('https://quge5.com/88/tag.min.js');
     expect(html).toContain('data-zone="318786"');
     expect(html).toContain('data-cfasync="false"');
@@ -113,10 +123,34 @@ describe('Built Static Dist Verification', () => {
     expect(html).toContain('github');
   });
 
-  test('sitemap-images.xml contains Google image schema tags and sw.js configures Monetag zone 12397855', () => {
+  test('robots, sitemaps, llms-full, rss, JobPosting JSON-LD, and sw.js match senior SEO spec', () => {
     const xml = readFileSync(path.join(DIST, 'sitemap-images.xml'), 'utf8');
     expect(xml).toContain('http://www.google.com/schemas/sitemap-image/1.1');
     expect(xml).toContain('og-default.webp');
+    expect(xml).toContain('/compare/ai-agent-frameworks/');
+
+    const rootSitemap = readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
+    expect(rootSitemap).toContain('sitemap-0.xml');
+    expect(rootSitemap).toContain('sitemap-images.xml');
+
+    const robots = readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
+    expect(robots).toContain('OAI-SearchBot');
+    expect(robots).toContain('PerplexityBot');
+    expect(robots).toContain('ClaudeBot');
+    expect(robots).toContain('sitemap.xml');
+
+    const llmsFull = readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
+    expect(llmsFull).toContain('All 107 Specialized IT Roles Across 14 Tracks');
+    expect(llmsFull).toContain('Editorial Guides, Playbooks');
+
+    const rssXml = readFileSync(path.join(DIST, 'rss.xml'), 'utf8');
+    expect(rssXml).toContain('rel="self"');
+    expect(rssXml).toContain('atom:link');
+
+    const awsJob = readFileSync(path.join(DIST, 'jobs/software-development-engineer-aws-amazon-csv-asj-1/index.html'), 'utf8');
+    expect(awsJob).toContain('"baseSalary"');
+    expect(awsJob).toContain('"occupationalCategory"');
+
     const sw = readFileSync(path.join(DIST, 'sw.js'), 'utf8');
     expect(sw).toContain('12397855');
     expect(sw).toContain('3nbf4.com');

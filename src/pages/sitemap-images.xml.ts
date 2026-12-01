@@ -2,7 +2,9 @@ import type { APIRoute } from 'astro';
 import { SITE } from '../config/site';
 import { EDITORIAL_ARTICLES } from '../data/articles';
 import { COMPARE_SUITES } from '../data/compares';
-import { IT_FIELDS, JOB_PLATFORMS } from '../data/taxonomy';
+import { IT_FIELDS, GLOBAL_REGIONS, JOB_PLATFORMS } from '../data/taxonomy';
+import reposBundle from '../data/repos.generated.json';
+import type { NormalizedRepo } from '../../scripts/sync-it-ecosystem';
 
 function escXml(s: string): string {
   return s
@@ -14,6 +16,8 @@ function escXml(s: string): string {
 }
 
 export const GET: APIRoute = async () => {
+  const repoMap = new Map(((reposBundle.repos || []) as NormalizedRepo[]).map((r) => [r.fullName, r]));
+
   const entries: { loc: string; images: { loc: string; title: string; caption: string }[] }[] = [
     {
       loc: `${SITE.url}/`,
@@ -27,6 +31,16 @@ export const GET: APIRoute = async () => {
           loc: `${SITE.url}/favicon-logo/icon-512.png`,
           title: 'ApexSofteck Jobs Brand Emblem',
           caption: 'Official brand mark for Apex Software Technology IT Jobs Portal.',
+        },
+      ],
+    },
+    {
+      loc: `${SITE.url}/jobs/`,
+      images: [
+        {
+          loc: `${SITE.url}/images/cover-software-ai.webp`,
+          title: 'Worldwide IT Jobs Directory',
+          caption: 'Filter synchronized global IT jobs across 12 fields, 107 specialized roles, and remote regions.',
         },
       ],
     },
@@ -50,6 +64,17 @@ export const GET: APIRoute = async () => {
         },
       ],
     },
+    ...COMPARE_SUITES.map((suite) => ({
+      loc: `${SITE.url}/compare/${suite.slug}/`,
+      images: suite.repos
+        .map((name) => repoMap.get(name))
+        .filter((r): r is NormalizedRepo => Boolean(r && r.avatarUrl))
+        .map((r) => ({
+          loc: r.avatarUrl,
+          title: `${r.fullName} — ${suite.title}`,
+          caption: `${r.fullName} (${r.stars.toLocaleString()} GitHub stars, ${r.language}) compared in ${suite.title}.`,
+        })),
+    })),
     {
       loc: `${SITE.url}/platforms/`,
       images: [
@@ -98,20 +123,32 @@ export const GET: APIRoute = async () => {
         },
       ],
     })),
+    ...GLOBAL_REGIONS.map((r) => ({
+      loc: `${SITE.url}/regions/${r.slug}/`,
+      images: [
+        {
+          loc: `${SITE.url}/images/cover-remote-platforms.webp`,
+          title: `${r.name} IT Hiring Hub`,
+          caption: `${r.summary} ${r.salaryNote}`,
+        },
+      ],
+    })),
   ];
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    ...entries.map(
-      (u) =>
-        `  <url>\n    <loc>${escXml(u.loc)}</loc>\n${u.images
-          .map(
-            (img) =>
-              `    <image:image>\n      <image:loc>${escXml(img.loc)}</image:loc>\n      <image:title>${escXml(img.title)}</image:title>\n      <image:caption>${escXml(img.caption)}</image:caption>\n    </image:image>`
-          )
-          .join('\n')}\n  </url>`
-    ),
+    ...entries
+      .filter((u) => u.images.length > 0)
+      .map(
+        (u) =>
+          `  <url>\n    <loc>${escXml(u.loc)}</loc>\n${u.images
+            .map(
+              (img) =>
+                `    <image:image>\n      <image:loc>${escXml(img.loc)}</image:loc>\n      <image:title>${escXml(img.title)}</image:title>\n      <image:caption>${escXml(img.caption)}</image:caption>\n    </image:image>`
+            )
+            .join('\n')}\n  </url>`
+      ),
     '</urlset>',
   ].join('\n');
 

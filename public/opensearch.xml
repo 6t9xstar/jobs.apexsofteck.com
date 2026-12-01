@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>ApexSofteck Jobs</ShortName>
+  <Description>Search live worldwide IT jobs across 12 fields, 107 specialized role tracks, and GitHub skill benchmarks.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/svg+xml">https://jobs.apexsofteck.com/favicon.svg</Image>
+  <Url type="text/html" method="get" template="https://jobs.apexsofteck.com/jobs/?q={searchTerms}" />
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://jobs.apexsofteck.com/opensearch.xml" />
+</OpenSearchDescription>
