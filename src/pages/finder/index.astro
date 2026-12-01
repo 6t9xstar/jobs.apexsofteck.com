@@ -1,0 +1,531 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import { IT_FIELDS, GLOBAL_REGIONS } from '../../data/taxonomy';
+import { IT_ROLES } from '../../data/roles';
+import jobsBundle from '../../data/jobs.generated.json';
+
+const catalogTotal = (jobsBundle as { catalogTotal?: number; jobs?: unknown[] }).catalogTotal || (jobsBundle.jobs || []).length;
+const fieldShortMap = Object.fromEntries(IT_FIELDS.map((f) => [f.slug, f.shortName]));
+
+const quickSkills = [
+  'Python', 'TypeScript', 'React', 'Go', 'Rust', 'Java',
+  'Kubernetes', 'AWS', 'Azure', 'Terraform', 'Linux', 'Docker',
+  'SQL', 'PostgreSQL', 'Power BI', 'PyTorch', 'LLM', 'MLOps',
+  'Cybersecurity', 'Zero Trust', 'Playwright', 'Flutter', 'SAP', 'Salesforce',
+];
+
+const popularRoleLinks = [
+  'ai-engineer',
+  'mlops-engineer',
+  'devops-engineer',
+  'site-reliability-engineer',
+  'cybersecurity-analyst',
+  'data-engineer',
+  'full-stack-developer',
+  'cloud-architect',
+].map((slug) => IT_ROLES.find((r) => r.slug === slug)).filter(Boolean);
+
+const finderSchema = {
+  '@type': 'WebApplication',
+  name: 'Interactive IT Job Finder & Skill Matcher',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description: `Match skills, seniority, compensation band, and remote region live against ${catalogTotal.toLocaleString()} indexed global IT openings.`,
+};
+---
+<BaseLayout
+  title={`Interactive IT Job Finder & Skill Matcher — ${catalogTotal.toLocaleString()} Roles`}
+  description="Select your programming languages, cloud stack, region, and work mode to score and rank matching IT roles instantly out of 12,000+ global jobs."
+  canonicalPath="/finder/"
+  extraSchemas={[finderSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'IT Job Finder', url: '/finder/' },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[var(--border)] pb-6">
+      <div class="space-y-2 max-w-3xl">
+        <p class="text-xs tabular text-[var(--muted)] m-0">
+          Live skill matcher &middot; {catalogTotal.toLocaleString()} global roles &middot; Zero signup
+        </p>
+        <h1 class="text-2xl sm:text-4xl font-semibold text-[var(--text)] m-0">
+          Interactive IT Job Finder &amp; Role Matcher
+        </h1>
+        <p class="text-sm text-[var(--secondary)] m-0 leading-relaxed">
+          Check the technologies you use or want to target. We score every opening across engineering, AI/ML, data, cloud, cybersecurity, QA, and enterprise IT in real time.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href="/roles/" class="btn-secondary !min-block-size-[36px] text-xs no-underline">Browse 107 Role Guides</a>
+        <a href="/post-job/" class="btn-secondary !min-block-size-[36px] text-xs no-underline">+ Post a Job</a>
+      </div>
+    </header>
+
+    <!-- Matcher Control Panel -->
+    <div class="surface-panel p-5 sm:p-6 space-y-5">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-medium text-[var(--secondary)]">1. Select matching skills &amp; stack tools</span>
+          <button type="button" id="finder-clear-skills" class="text-xs text-[var(--link)] bg-transparent border-0 p-0 cursor-pointer hover:underline">
+            Clear skills
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="finder-skill-chips" role="group" aria-label="Skill toggles">
+          {quickSkills.map((sk) => (
+            <button
+              type="button"
+              class="filter-pill finder-skill-chip"
+              data-skill={sk}
+              aria-pressed="false"
+            >
+              {sk}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <form id="finder-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end pt-3 border-t border-[var(--border)]">
+        <div class="lg:col-span-4 flex flex-col gap-1.5">
+          <label for="finder-q" class="text-xs font-medium text-[var(--secondary)]">Custom role or extra keywords</label>
+          <input
+            type="search"
+            id="finder-q"
+            placeholder="e.g. Staff, SOC, Playwright, Ruby"
+            class="field-control w-full"
+          />
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-1.5">
+          <label for="finder-field" class="text-xs font-medium text-[var(--secondary)]">IT field</label>
+          <select id="finder-field" class="field-control w-full">
+            <option value="">All 12 fields</option>
+            {IT_FIELDS.map((f) => <option value={f.slug}>{f.shortName}</option>)}
+          </select>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-1.5">
+          <label for="finder-region" class="text-xs font-medium text-[var(--secondary)]">Region</label>
+          <select id="finder-region" class="field-control w-full">
+            <option value="">Worldwide</option>
+            {GLOBAL_REGIONS.map((r) => <option value={r.slug}>{r.badge}</option>)}
+          </select>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-1.5">
+          <label for="finder-mode" class="text-xs font-medium text-[var(--secondary)]">Work mode</label>
+          <select id="finder-mode" class="field-control w-full">
+            <option value="">Any mode</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Onsite">Onsite</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-1.5">
+          <label for="finder-seniority" class="text-xs font-medium text-[var(--secondary)]">Seniority</label>
+          <select id="finder-seniority" class="field-control w-full">
+            <option value="">Any level</option>
+            <option value="Junior">Junior / New Grad</option>
+            <option value="Mid">Mid – Senior</option>
+            <option value="Senior">Senior</option>
+            <option value="Staff">Staff / Principal</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="finder-salary-toggle" aria-pressed="false" class="filter-pill">
+            Salary disclosed only
+          </button>
+          <button type="button" id="finder-share-btn" class="filter-pill">
+            Copy shareable match URL
+          </button>
+          <button type="button" id="finder-reset-all" class="filter-pill">
+            Reset all
+          </button>
+        </div>
+        <p id="finder-status" role="status" aria-live="polite" class="m-0 text-xs font-medium text-[var(--text)] tabular">
+          Loading {catalogTotal.toLocaleString()} live IT roles...
+        </p>
+      </div>
+    </div>
+
+    <!-- Skill Gap & High-Demand Suggestions -->
+    <div id="finder-insights" class="surface-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" hidden>
+      <div class="space-y-1 text-xs">
+        <p class="font-medium text-[var(--text)] m-0">High-demand skills appearing across your top matches:</p>
+        <div id="finder-gap-pills" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0 text-xs">
+        <a href="/certifications/" class="btn-secondary !min-block-size-[32px] !px-2.5 text-xs no-underline">Certification Labs</a>
+        <a href="/compare/" class="btn-secondary !min-block-size-[32px] !px-2.5 text-xs no-underline">GitHub Stack Compare</a>
+      </div>
+    </div>
+
+    <!-- Ranked Results Grid -->
+    <div id="finder-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="col-span-full surface-panel p-8 text-center text-sm text-[var(--secondary)]">
+        Initializing live skill scoring index...
+      </div>
+    </div>
+
+    <div class="text-center pt-1">
+      <button type="button" id="finder-load-more" class="btn-secondary" hidden>
+        Load more matches
+      </button>
+    </div>
+
+    <AdSlot
+      placement="in-feed"
+      title="Expand Your Global Remote IT Search & Partner Resources"
+      description="Compare specialized remote job boards, visa-sponsored EU tech hubs, and career accelerator resources."
+    />
+
+    <!-- Direct Multi-Board Deep Links + Popular Role Guides -->
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-6 surface-panel p-5 space-y-3">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">Run This Query Across Global External Boards</h2>
+        <p class="text-xs text-[var(--secondary)] m-0">
+          Jump straight into matching pre-filtered searches across trusted global engineering platforms using your selected keywords:
+        </p>
+        <div id="finder-external-links" class="grid grid-cols-2 gap-2 pt-1 text-xs">
+          <a href="/platforms/" class="btn-secondary !justify-between text-xs no-underline">Global Boards <Icon name="arrow-right" size={13} /></a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 surface-panel p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-semibold text-[var(--text)] m-0">Dedicated IT Role Salary &amp; Job Hubs</h2>
+          <a href="/roles/" class="text-xs text-[var(--link)] no-underline hover:underline">All 107 &rarr;</a>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          {popularRoleLinks.map((role) => role && (
+            <a href={`/roles/${role.slug}/`} class="filter-pill no-underline text-xs">
+              {role.title} ({role.salaryBand})
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ fieldShortMap }}>
+    (function () {
+      var resultsEl = document.getElementById('finder-results');
+      var statusEl = document.getElementById('finder-status');
+      var loadMoreBtn = document.getElementById('finder-load-more');
+      var insightsEl = document.getElementById('finder-insights');
+      var gapPillsEl = document.getElementById('finder-gap-pills');
+      var extLinksEl = document.getElementById('finder-external-links');
+
+      var qInput = document.getElementById('finder-q');
+      var fieldSelect = document.getElementById('finder-field');
+      var regionSelect = document.getElementById('finder-region');
+      var modeSelect = document.getElementById('finder-mode');
+      var senioritySelect = document.getElementById('finder-seniority');
+      var salToggle = document.getElementById('finder-salary-toggle');
+      var shareBtn = document.getElementById('finder-share-btn');
+      var clearSkillsBtn = document.getElementById('finder-clear-skills');
+      var resetAllBtn = document.getElementById('finder-reset-all');
+      var skillChips = Array.from(document.querySelectorAll('.finder-skill-chip'));
+
+      var selectedSkills = new Set();
+      var salaryOnly = false;
+      var currentLimit = 24;
+      var cachedJobs = null;
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function readDrafts() {
+        try {
+          var d = JSON.parse(localStorage.getItem('apex_employer_drafts') || '[]');
+          return Array.isArray(d) ? d : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function loadJobs() {
+        if (cachedJobs) return cachedJobs;
+        var res = await fetch('/api/jobs.json');
+        var data = await res.json();
+        cachedJobs = readDrafts().concat(data.jobs || []);
+        return cachedJobs;
+      }
+
+      function syncChipUI() {
+        skillChips.forEach(function (btn) {
+          var sk = btn.getAttribute('data-skill') || '';
+          var active = selectedSkills.has(sk);
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function syncUrl() {
+        var params = new URLSearchParams();
+        if (selectedSkills.size) params.set('skills', Array.from(selectedSkills).join(','));
+        if (qInput?.value.trim()) params.set('q', qInput.value.trim());
+        if (fieldSelect?.value) params.set('field', fieldSelect.value);
+        if (regionSelect?.value) params.set('region', regionSelect.value);
+        if (modeSelect?.value) params.set('mode', modeSelect.value);
+        if (senioritySelect?.value) params.set('level', senioritySelect.value);
+        if (salaryOnly) params.set('salary', '1');
+        var qs = params.toString();
+        history.replaceState(null, '', qs ? ('/finder/?' + qs) : '/finder/');
+      }
+
+      function updateExternalLinks() {
+        if (!extLinksEl) return;
+        var queryTokens = [];
+        selectedSkills.forEach(function (s) { queryTokens.push(s); });
+        if (qInput?.value.trim()) queryTokens.push(qInput.value.trim());
+        var q = queryTokens.join(' ') || 'Software Engineer';
+        var enc = encodeURIComponent(q);
+        var links = [
+          { name: 'LinkedIn Jobs', url: 'https://www.linkedin.com/jobs/search/?keywords=' + enc },
+          { name: 'Indeed Tech', url: 'https://www.indeed.com/jobs?q=' + enc },
+          { name: 'Himalayas Remote', url: 'https://himalayas.app/jobs?q=' + enc },
+          { name: 'WorkingNomads', url: 'https://www.workingnomads.com/jobs?q=' + enc },
+        ];
+        extLinksEl.innerHTML = links.map(function (l) {
+          return '<a href="' + l.url + '" target="_blank" rel="noopener noreferrer" class="btn-secondary !min-block-size-[34px] !justify-between text-xs no-underline">' +
+            '<span>' + esc(l.name) + '</span><span>&nearr;</span></a>';
+        }).join('');
+      }
+
+      function scoreAndRender(resetSlice) {
+        if (resetSlice) currentLimit = 24;
+        syncUrl();
+        updateExternalLinks();
+        loadJobs().then(function (all) {
+          var q = (qInput?.value || '').trim().toLowerCase();
+          var qTerms = q ? q.split(/[\s,]+/).filter(Boolean) : [];
+          var fieldVal = fieldSelect?.value || '';
+          var regionVal = regionSelect?.value || '';
+          var modeVal = modeSelect?.value || '';
+          var levelVal = (senioritySelect?.value || '').toLowerCase();
+          var pickedLower = Array.from(selectedSkills).map(function (s) { return s.toLowerCase(); });
+
+          var scored = [];
+          for (var i = 0; i < all.length; i++) {
+            var j = all[i];
+            if (fieldVal && j.fieldSlug !== fieldVal) continue;
+            if (regionVal && j.regionSlug !== regionVal) continue;
+            if (modeVal && j.workMode !== modeVal) continue;
+            if (levelVal && !(j.seniority || '').toLowerCase().includes(levelVal)) continue;
+            if (salaryOnly && (!j.salary || /^(Competitive|Market Rate|Remote Package|Direct Employer)/i.test(j.salary))) continue;
+
+            var blob = (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + (fieldShortMap[j.fieldSlug] || '')).toLowerCase();
+            if (qTerms.length && !qTerms.every(function (t) { return blob.includes(t); })) continue;
+
+            var score = 40;
+            var matchedCount = 0;
+            if (pickedLower.length) {
+              for (var k = 0; k < pickedLower.length; k++) {
+                if (blob.includes(pickedLower[k])) matchedCount++;
+              }
+              if (matchedCount === 0) continue;
+              score = Math.min(99, 55 + Math.round((matchedCount / pickedLower.length) * 40));
+            }
+            if (j.salary && !/^(Competitive|Market Rate|Remote Package)/i.test(j.salary)) score = Math.min(99, score + 3);
+            if (j.hasDetailPage) score = Math.min(99, score + 2);
+
+            scored.push({ job: j, score: score, matchedCount: matchedCount });
+          }
+
+          scored.sort(function (a, b) {
+            return b.score - a.score || (b.job.publishedAt || '').localeCompare(a.job.publishedAt || '');
+          });
+
+          // Build skill-gap suggestions from top 150 matched jobs
+          if (insightsEl && gapPillsEl) {
+            var freq = {};
+            scored.slice(0, 150).forEach(function (entry) {
+              (entry.job.skills || []).forEach(function (sk) {
+                var clean = String(sk || '').trim();
+                if (!clean || pickedLower.includes(clean.toLowerCase())) return;
+                freq[clean] = (freq[clean] || 0) + 1;
+              });
+            });
+            var topGaps = Object.entries(freq).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
+            if (topGaps.length) {
+              insightsEl.hidden = false;
+              gapPillsEl.innerHTML = topGaps.map(function (pair) {
+                return '<button type="button" class="filter-pill gap-add-chip text-xs" data-gap-skill="' + esc(pair[0]) + '">+ ' + esc(pair[0]) + ' (' + pair[1] + ')</button>';
+              }).join('');
+            } else {
+              insightsEl.hidden = true;
+            }
+          }
+
+          var slice = scored.slice(0, currentLimit);
+          if (statusEl) {
+            statusEl.textContent = scored.length.toLocaleString() + ' matching roles (showing ' + slice.length + ')';
+          }
+
+          if (!resultsEl) return;
+          if (!slice.length) {
+            resultsEl.innerHTML = '<div class="col-span-full surface-panel p-8 text-center text-sm text-[var(--secondary)]">No exact matches found for those filters. Remove one skill chip or switch Region to Worldwide.</div>';
+            if (loadMoreBtn) loadMoreBtn.hidden = true;
+            return;
+          }
+
+          resultsEl.innerHTML = slice.map(function (item) {
+            var job = item.job;
+            var hasPage = Boolean(job.hasDetailPage);
+            var href = hasPage ? ('/jobs/' + esc(job.slug) + '/') : esc(job.applyUrl);
+            var linkAttrs = hasPage ? '' : ' target="_blank" rel="noopener noreferrer"';
+            var cta = hasPage ? 'Details &rarr;' : 'Apply &nearr;';
+            var fieldShort = fieldShortMap[job.fieldSlug] || 'IT Role';
+            var hasSal = job.salary && !/^(Competitive|Market Rate|Remote Package)/i.test(job.salary);
+            var pills = (job.skills || []).slice(0, 4).map(function (s) {
+              var hit = pickedLower.some(function (p) { return s.toLowerCase().includes(p); });
+              var cls = hit
+                ? 'border-[var(--accent)]/40 text-[var(--accent)] bg-[var(--surface-alt)] font-medium'
+                : 'border-[var(--border)] text-[var(--secondary)] bg-[var(--surface-alt)]';
+              return '<span class="text-xs px-2 py-0.5 rounded-[6px] border ' + cls + '">' + esc(s) + '</span>';
+            }).join('');
+
+            return '<article class="surface-panel surface-panel-interactive p-5 flex flex-col justify-between gap-4">' +
+              '<div class="space-y-3">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0 text-xs">' +
+                    '<span class="font-medium text-[var(--text)]">' + esc(job.company) + '</span>' +
+                    '<span class="text-[var(--muted)] mx-1">/</span>' +
+                    '<span class="text-[var(--secondary)] truncate">' + esc(job.location) + '</span>' +
+                  '</div>' +
+                  '<span class="shrink-0 tabular text-xs font-medium px-2 py-0.5 rounded-[6px] border border-[var(--accent)]/35 bg-[var(--surface-alt)] text-[var(--accent)]">' +
+                    (pickedLower.length ? (item.score + '% Fit') : esc(job.workMode)) +
+                  '</span>' +
+                '</div>' +
+                '<h3 class="text-base font-semibold text-[var(--text)] m-0 leading-snug line-clamp-2 min-block-size-[2.75rem]">' +
+                  '<a href="' + href + '"' + linkAttrs + ' class="no-underline text-inherit hover:text-[var(--accent)]">' + esc(job.title) + '</a>' +
+                '</h3>' +
+                '<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">' +
+                  (hasSal ? '<span class="font-semibold tabular text-[var(--accent)]">' + esc(job.salary) + '</span>' : '<span class="text-[var(--text)]">' + esc(job.workMode) + '</span>') +
+                  '<span class="text-[var(--border-strong)]" aria-hidden="true">/</span>' +
+                  '<a href="/fields/' + esc(job.fieldSlug) + '/" class="text-[var(--secondary)] no-underline hover:text-[var(--accent)]">' + esc(fieldShort) + '</a>' +
+                  '<span class="text-[var(--border-strong)]" aria-hidden="true">/</span>' +
+                  '<span class="tabular text-[var(--muted)]">' + esc(job.publishedAt || '') + '</span>' +
+                '</div>' +
+                (pills ? '<div class="flex flex-wrap gap-1.5">' + pills + '</div>' : '') +
+              '</div>' +
+              '<div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">' +
+                '<span class="text-[var(--muted)] truncate">' + esc(job.seniority) + ' &middot; ' + esc(job.source) + '</span>' +
+                '<div class="flex items-center gap-2 shrink-0">' +
+                  '<button type="button" class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs save-job-btn" data-job-id="' + esc(job.id) + '" data-job-title="' + esc(job.title) + '" data-job-company="' + esc(job.company) + '" data-job-slug="' + esc(job.slug || '') + '" data-job-href="' + href + '">Save</button>' +
+                  '<a href="' + href + '"' + linkAttrs + ' class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs !border-[var(--border-strong)]">' + cta + '</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+          }).join('');
+
+          if (loadMoreBtn) {
+            loadMoreBtn.hidden = slice.length >= scored.length;
+            loadMoreBtn.textContent = 'Show more (' + (scored.length - slice.length).toLocaleString() + ' remaining)';
+          }
+          window.dispatchEvent(new CustomEvent('apex:saved-sync'));
+        });
+      }
+
+      skillChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var sk = btn.getAttribute('data-skill') || '';
+          if (!sk) return;
+          if (selectedSkills.has(sk)) selectedSkills.delete(sk);
+          else selectedSkills.add(sk);
+          syncChipUI();
+          scoreAndRender(true);
+        });
+      });
+
+      document.addEventListener('click', function (ev) {
+        var gapBtn = ev.target && ev.target.closest ? ev.target.closest('.gap-add-chip') : null;
+        if (!gapBtn) return;
+        var sk = gapBtn.getAttribute('data-gap-skill');
+        if (!sk) return;
+        selectedSkills.add(sk);
+        syncChipUI();
+        scoreAndRender(true);
+      });
+
+      clearSkillsBtn?.addEventListener('click', function () {
+        selectedSkills.clear();
+        syncChipUI();
+        scoreAndRender(true);
+      });
+
+      resetAllBtn?.addEventListener('click', function () {
+        selectedSkills.clear();
+        syncChipUI();
+        if (qInput) qInput.value = '';
+        if (fieldSelect) fieldSelect.value = '';
+        if (regionSelect) regionSelect.value = '';
+        if (modeSelect) modeSelect.value = '';
+        if (senioritySelect) senioritySelect.value = '';
+        salaryOnly = false;
+        salToggle?.classList.remove('is-active');
+        salToggle?.setAttribute('aria-pressed', 'false');
+        scoreAndRender(true);
+      });
+
+      salToggle?.addEventListener('click', function () {
+        salaryOnly = !salaryOnly;
+        salToggle.classList.toggle('is-active', salaryOnly);
+        salToggle.setAttribute('aria-pressed', salaryOnly ? 'true' : 'false');
+        scoreAndRender(true);
+      });
+
+      shareBtn?.addEventListener('click', function () {
+        navigator.clipboard?.writeText(window.location.href).then(function () {
+          if (shareBtn) {
+            shareBtn.textContent = 'Link copied';
+            setTimeout(function () { shareBtn.textContent = 'Copy shareable match URL'; }, 1800);
+          }
+        }).catch(function () {});
+      });
+
+      loadMoreBtn?.addEventListener('click', function () {
+        currentLimit += 24;
+        scoreAndRender(false);
+      });
+
+      var timer = 0;
+      qInput?.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { scoreAndRender(true); }, 180);
+      });
+      [fieldSelect, regionSelect, modeSelect, senioritySelect].forEach(function (el) {
+        el?.addEventListener('change', function () { scoreAndRender(true); });
+      });
+
+      // Hydrate from URL params if shared
+      var sp = new URLSearchParams(window.location.search);
+      if (sp.get('skills')) {
+        sp.get('skills').split(',').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (s) { selectedSkills.add(s); });
+      }
+      if (sp.get('q') && qInput) qInput.value = sp.get('q');
+      if (sp.get('field') && fieldSelect) fieldSelect.value = sp.get('field');
+      if (sp.get('region') && regionSelect) regionSelect.value = sp.get('region');
+      if (sp.get('mode') && modeSelect) modeSelect.value = sp.get('mode');
+      if (sp.get('level') && senioritySelect) senioritySelect.value = sp.get('level');
+      if (sp.get('salary') === '1') {
+        salaryOnly = true;
+        salToggle?.classList.add('is-active');
+        salToggle?.setAttribute('aria-pressed', 'true');
+      }
+
+      syncChipUI();
+      scoreAndRender(true);
+    })();
+  </script>
+</BaseLayout>

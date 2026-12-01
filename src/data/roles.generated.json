@@ -1,14 +1,14 @@
 {
-  "syncedAt": "2026-12-01T21:28:26.817Z",
+  "syncedAt": "2026-12-01T21:38:01.908Z",
   "totalRoles": 107,
-  "catalogTotal": 11755,
+  "catalogTotal": 12031,
   "roles": [
     {
       "slug": "frontend-developer",
       "title": "Frontend Developer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 450,
+      "matchedCount": 454,
       "sampleJobs": [
         {
           "slug": "front-end-software-engineer-zaelot-csv-asj-20",
@@ -83,7 +83,7 @@
       "title": "Backend Developer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 1278,
+      "matchedCount": 1315,
       "sampleJobs": [
         {
           "slug": "sr-engineer-backend-target-csv-asj-8",
@@ -158,7 +158,7 @@
       "title": "Full-Stack Developer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 875,
+      "matchedCount": 899,
       "sampleJobs": [
         {
           "slug": "full-stack-ai-developer-flatgigs-gh358",
@@ -233,7 +233,7 @@
       "title": "Mobile App Developer (iOS / Android)",
       "track": "Software & Web Development",
       "fieldSlug": "mobile-development",
-      "matchedCount": 547,
+      "matchedCount": 561,
       "sampleJobs": [
         {
           "slug": "senior-mobile-and-ai-application-developer-enlivenai-solutions-csv-asj-23",
@@ -280,25 +280,25 @@
           "hasDetailPage": true
         },
         {
-          "slug": "android-software-engineer-lyft-urban-solutions-lyft-gh305",
-          "title": "Android Software Engineer - Lyft Urban Solutions",
-          "company": "Lyft",
-          "location": "Montréal, Canada",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://app.careerpuck.com/job-board/lyft/job/8743513002?gh_jid=8743513002",
-          "source": "GitHub Jobs",
+          "slug": "technical-project-manager-technical-support-eastern-time-zone-usa-remote-turnitin-llc-wwr1",
+          "title": "Technical Project Manager – Technical Support, Eastern Time Zone (USA Remote)",
+          "company": "Turnitin, LLC",
+          "location": "USA Only",
+          "workMode": "Remote",
+          "salary": "Remote Package",
+          "applyUrl": "https://weworkremotely.com/remote-jobs/turnitin-llc-technical-project-manager-technical-support-eastern-time-zone-usa-remote",
+          "source": "WeWorkRemotely",
           "hasDetailPage": true
         },
         {
-          "slug": "android-software-developer-lyft-urban-solutions-lyft-gh254",
-          "title": "Android Software Developer - Lyft Urban Solutions",
-          "company": "Lyft",
-          "location": "Montréal, Canada",
+          "slug": "product-security-engineer-offensive-securi-coinbase-ghb8394654",
+          "title": "Product Security Engineer, Offensive Security",
+          "company": "Coinbase",
+          "location": "Dallas, TX",
           "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://app.careerpuck.com/job-board/lyft/job/8950102002?gh_jid=8950102002",
-          "source": "GitHub Jobs",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.coinbase.com/careers/positions/8394654?gh_jid=8394654",
+          "source": "Coinbase Careers",
           "hasDetailPage": true
         }
       ]
@@ -308,7 +308,7 @@
       "title": "Software Engineer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 2189,
+      "matchedCount": 2316,
       "sampleJobs": [
         {
           "slug": "senior-integration-software-engineer-simulat-chevron-csv-asj-2",
@@ -458,7 +458,7 @@
       "title": "Embedded Systems Engineer",
       "track": "Software & Web Development",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 217,
+      "matchedCount": 218,
       "sampleJobs": [
         {
           "slug": "embedded-sw-developer-bosch-gh343",
@@ -683,7 +683,7 @@
       "title": "Data Scientist",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "data-bi",
-      "matchedCount": 389,
+      "matchedCount": 404,
       "sampleJobs": [
         {
           "slug": "data-scientist-ii-aws-quick-amazon-csv-asj-31",
@@ -758,7 +758,7 @@
       "title": "Data Analyst",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "data-bi",
-      "matchedCount": 168,
+      "matchedCount": 169,
       "sampleJobs": [
         {
           "slug": "junior-battery-data-analyst-solaredge-gh115",
@@ -794,6 +794,17 @@
           "hasDetailPage": true
         },
         {
+          "slug": "associate-data-analyst-gartner-gh71",
+          "title": "Associate Data Analyst",
+          "company": "Gartner",
+          "location": "Gurugram, India",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://gartner.wd5.myworkdayjobs.com/en-US/ext/job/Gurgaon/Associate-Data-Analyst_115506-1",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
           "slug": "associate-data-analyst-labcorp-gh76",
           "title": "Associate Data Analyst",
           "company": "Labcorp",
@@ -814,17 +825,6 @@
           "applyUrl": "https://transunion.wd5.myworkdayjobs.com/en-US/transunion/job/Hyderabad/Data-Analyst_19043210",
           "source": "GitHub Jobs",
           "hasDetailPage": true
-        },
-        {
-          "slug": "product-data-analyst-sao-paulo-brazil-hybrid-nps-prism-gh68",
-          "title": "Product Data Analyst - Sao Paulo - Brazil - Hybrid",
-          "company": "NPS Prism",
-          "location": "São Paulo, Brazil",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://npsprism.applytojob.com/apply/jNyYdVKEsd/Product-Data-Analyst-Sao-Paulo-Brazil-Hybrid",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
         }
       ]
     },
@@ -833,7 +833,7 @@
       "title": "Data Engineer",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "data-bi",
-      "matchedCount": 424,
+      "matchedCount": 430,
       "sampleJobs": [
         {
           "slug": "software-engineer-machine-learning-linkedin-csv-asj-46",
@@ -908,7 +908,7 @@
       "title": "Machine Learning Engineer",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "ai-ml",
-      "matchedCount": 578,
+      "matchedCount": 590,
       "sampleJobs": [
         {
           "slug": "software-engineer-recommendation-jd-com-csv-asj-3",
@@ -983,7 +983,7 @@
       "title": "Artificial Intelligence (AI) Engineer",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "ai-ml",
-      "matchedCount": 469,
+      "matchedCount": 489,
       "sampleJobs": [
         {
           "slug": "senior-machine-learning-engineer-linkedin-csv-asj-47",
@@ -1058,19 +1058,8 @@
       "title": "Business Intelligence (BI) Developer",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "data-bi",
-      "matchedCount": 103,
+      "matchedCount": 101,
       "sampleJobs": [
-        {
-          "slug": "erp-support-specialist-m-w-d-50-unisite-ag-arb2600",
-          "title": "ERP Support Specialist (m/w/d) 50%",
-          "company": "unisite ag",
-          "location": "Aesch",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.ch/jobs/companies/unisite-ag/erp-support-specialist-50-aesch-317319",
-          "source": "Arbeitnow",
-          "hasDetailPage": true
-        },
         {
           "slug": "senior-data-analyst-optrust-csv-asj-39",
           "title": "Senior Data Analyst",
@@ -1125,6 +1114,17 @@
           "applyUrl": "https://himalayas.app/companies/comerit/jobs/data-analyst-google-bigquery-and-generative-ai-specialist?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
+        },
+        {
+          "slug": "lead-data-scientist-product-descript-csv-f1-968",
+          "title": "Lead Data Scientist, Product",
+          "company": "Descript",
+          "location": "United States",
+          "workMode": "Remote",
+          "salary": "$200k – $250k/yr",
+          "applyUrl": "https://himalayas.app/companies/descript/jobs/lead-data-scientist-product?utm_source=api",
+          "source": "Himalayas",
+          "hasDetailPage": false
         }
       ]
     },
@@ -1133,7 +1133,7 @@
       "title": "Database Administrator (DBA)",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "databases-dba",
-      "matchedCount": 156,
+      "matchedCount": 154,
       "sampleJobs": [
         {
           "slug": "senior-database-administrator-xsolla-csv-f2-1129",
@@ -1283,7 +1283,7 @@
       "title": "Information Security Engineer",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 386,
+      "matchedCount": 401,
       "sampleJobs": [
         {
           "slug": "cloud-security-engineer-apj-clickhouse-csv-asj-72",
@@ -1358,7 +1358,7 @@
       "title": "Penetration Tester (Ethical Hacker)",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 70,
+      "matchedCount": 72,
       "sampleJobs": [
         {
           "slug": "ai-penetration-testing-expert-alignerr-csv-asj-71",
@@ -1433,7 +1433,7 @@
       "title": "Security Operations Center (SOC) Analyst",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 95,
+      "matchedCount": 97,
       "sampleJobs": [
         {
           "slug": "security-operations-analyst-g-research-csv-asj-75",
@@ -1583,7 +1583,7 @@
       "title": "Incident Response Analyst",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 47,
+      "matchedCount": 48,
       "sampleJobs": [
         {
           "slug": "site-reliability-engineer-platform-infrastru-elastic-csv-asj-66",
@@ -1658,7 +1658,7 @@
       "title": "GRC (Governance, Risk, and Compliance) Specialist",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 229,
+      "matchedCount": 228,
       "sampleJobs": [
         {
           "slug": "responsible-ai-specialist-governance-ethics--talan-csv-f2-3331",
@@ -2483,7 +2483,7 @@
       "title": "Product Designer",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 267,
+      "matchedCount": 274,
       "sampleJobs": [
         {
           "slug": "senior-ui-ux-and-landing-page-designer-asa-technologies-csv-asj-111",
@@ -2558,7 +2558,7 @@
       "title": "Quality Assurance (QA) Engineer",
       "track": "Design, Testing & Management",
       "fieldSlug": "qa-testing",
-      "matchedCount": 452,
+      "matchedCount": 454,
       "sampleJobs": [
         {
           "slug": "senior-quality-assurance-engineer-campaign-e-about-you-csv-asj-101",
@@ -2633,7 +2633,7 @@
       "title": "Automation Test Engineer",
       "track": "Design, Testing & Management",
       "fieldSlug": "qa-testing",
-      "matchedCount": 138,
+      "matchedCount": 139,
       "sampleJobs": [
         {
           "slug": "senior-quality-assurance-engineer-campaign-e-about-you-csv-asj-101",
@@ -2708,7 +2708,7 @@
       "title": "IT Project Manager",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 435,
+      "matchedCount": 437,
       "sampleJobs": [
         {
           "slug": "technical-project-manager-technical-support-eastern-time-zone-usa-remote-turnitin-llc-wwr1",
@@ -2783,7 +2783,7 @@
       "title": "Product Manager",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 709,
+      "matchedCount": 739,
       "sampleJobs": [
         {
           "slug": "product-manager-core-platform-scale-ai-ghb4699779005",
@@ -2858,7 +2858,7 @@
       "title": "Scrum Master",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 38,
+      "matchedCount": 39,
       "sampleJobs": [
         {
           "slug": "project-manager-ruvos-csv-f2-2448",
@@ -3083,7 +3083,7 @@
       "title": "ERP / CRM Consultant (SAP, Salesforce)",
       "track": "Design, Testing & Management",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 209,
+      "matchedCount": 224,
       "sampleJobs": [
         {
           "slug": "salesforce-quality-engineer-department-of-govern-csv-asj-104",
@@ -3108,17 +3108,6 @@
           "hasDetailPage": true
         },
         {
-          "slug": "software-erp-implementation-junior-consultant-start-asap-balchem-gh327",
-          "title": "Software - ERP Implementation Junior Consultant - start ASAP",
-          "company": "Balchem",
-          "location": "Zaventem, Belgium +1",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://careers-bdobelgium.icims.com/jobs/1760/software-%28erp%29-implementation-junior-consultant-%28start-asap%29/job",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
           "slug": "aes-salesforce-developer-associate-pwc-gh335",
           "title": "AES Salesforce Developer - Associate",
           "company": "PwC",
@@ -3126,6 +3115,17 @@
           "workMode": "Onsite",
           "salary": "FAANG+ / Top Tier Band",
           "applyUrl": "https://pwc.wd3.myworkdayjobs.com/en-US/crm_experienced_careers_site/job/Bangalore/AES-Salesforce-Developer---Associate_777099WD",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "software-erp-implementation-junior-consultant-start-asap-balchem-gh327",
+          "title": "Software - ERP Implementation Junior Consultant - start ASAP",
+          "company": "Balchem",
+          "location": "Zaventem, Belgium +1",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://careers-bdobelgium.icims.com/jobs/1760/software-%28erp%29-implementation-junior-consultant-%28start-asap%29/job",
           "source": "GitHub Jobs",
           "hasDetailPage": true
         },
@@ -3158,7 +3158,7 @@
       "title": "Blockchain Developer",
       "track": "Design, Testing & Management",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 160,
+      "matchedCount": 163,
       "sampleJobs": [
         {
           "slug": "product-security-engineer-offensive-securi-coinbase-ghb8394654",
@@ -3533,7 +3533,7 @@
       "title": "NLP (Natural Language Processing) Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "ai-ml",
-      "matchedCount": 118,
+      "matchedCount": 117,
       "sampleJobs": [
         {
           "slug": "senior-machine-learning-engineer-linkedin-csv-asj-47",
@@ -3608,7 +3608,7 @@
       "title": "MLOps Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "ai-ml",
-      "matchedCount": 290,
+      "matchedCount": 291,
       "sampleJobs": [
         {
           "slug": "software-engineer-ii-emergent-ai-infrastructure-google-cloud-google-gh244",
@@ -3683,7 +3683,7 @@
       "title": "Platform Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "devops-sre",
-      "matchedCount": 220,
+      "matchedCount": 227,
       "sampleJobs": [
         {
           "slug": "staff-site-reliability-engineer-bangalore-10-cisco-csv-asj-63",
@@ -3758,7 +3758,7 @@
       "title": "Solutions Architect",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "cloud-computing",
-      "matchedCount": 266,
+      "matchedCount": 268,
       "sampleJobs": [
         {
           "slug": "it-solution-architect-cloud-infrastructure-m-w-d-bertelsmann-gh315",
@@ -3983,7 +3983,7 @@
       "title": "Release Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "devops-sre",
-      "matchedCount": 25,
+      "matchedCount": 24,
       "sampleJobs": [
         {
           "slug": "design-release-engineer-harmattan-ai-csv-f2-3150",
@@ -4041,14 +4041,14 @@
           "hasDetailPage": false
         },
         {
-          "slug": "senior-deployment-engineer-celonis-arb3062",
-          "title": "Senior Deployment Engineer",
-          "company": "celonis",
-          "location": "Munich",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/celonis/senior-deployment-engineer-munich-437788",
-          "source": "Arbeitnow",
+          "slug": "release-train-engineer-developer-remote-eu-e-yadimen-consulting-l-csv-f2-4153",
+          "title": "Release Train Engineer / Developer - Remote EU/EEA",
+          "company": "Yadimen Consulting Limited",
+          "location": "Worldwide",
+          "workMode": "Remote",
+          "salary": "Competitive",
+          "applyUrl": "https://himalayas.app/companies/yadimen-consulting-limited/jobs/release-train-engineer-developer-remote-eu-eea?utm_source=api",
+          "source": "Himalayas",
           "hasDetailPage": false
         }
       ]
@@ -4422,7 +4422,7 @@
       "title": "Application Security (AppSec) Engineer",
       "track": "Cybersecurity & Forensics",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 113,
+      "matchedCount": 117,
       "sampleJobs": [
         {
           "slug": "staff-software-engineer-product-security-maven-clinic-wwr13",
@@ -4497,7 +4497,7 @@
       "title": "IAM (Identity and Access Management) Specialist",
       "track": "Cybersecurity & Forensics",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 361,
+      "matchedCount": 363,
       "sampleJobs": [
         {
           "slug": "it-support-specialist-6sense-csv-asj-91",
@@ -4519,17 +4519,6 @@
           "salary": "Competitive",
           "applyUrl": "https://www.linkedin.com/company/eticasai?trk=public_profile_relatedPosts_face-pile-cta",
           "source": "LinkedIn",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "associate-cloud-support-engineer-sphera-gh341",
-          "title": "Associate Cloud Support Engineer",
-          "company": "Sphera",
-          "location": "Bengaluru, India",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://sphera.wd1.myworkdayjobs.com/en-US/careers/job/IN-Bangalore/Associate-Cloud-Support-Engineer_R106338",
-          "source": "GitHub Jobs",
           "hasDetailPage": true
         },
         {
@@ -4555,13 +4544,24 @@
           "hasDetailPage": true
         },
         {
-          "slug": "associate-software-engineer-third-bridge-gh325",
-          "title": "Associate Software Engineer",
-          "company": "Third Bridge",
-          "location": "London, United Kingdom",
+          "slug": "aes-salesforce-developer-associate-pwc-gh335",
+          "title": "AES Salesforce Developer - Associate",
+          "company": "PwC",
+          "location": "Bengaluru, India",
           "workMode": "Onsite",
           "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://job-boards.eu.greenhouse.io/thirdbridge/jobs/5054904101?gh_jid=5054904101",
+          "applyUrl": "https://pwc.wd3.myworkdayjobs.com/en-US/crm_experienced_careers_site/job/Bangalore/AES-Salesforce-Developer---Associate_777099WD",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "associate-cloud-support-engineer-sphera-gh341",
+          "title": "Associate Cloud Support Engineer",
+          "company": "Sphera",
+          "location": "Bengaluru, India",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://sphera.wd1.myworkdayjobs.com/en-US/careers/job/IN-Bangalore/Associate-Cloud-Support-Engineer_R106338",
           "source": "GitHub Jobs",
           "hasDetailPage": true
         }
@@ -4797,7 +4797,7 @@
       "title": "AI Ethics Specialist",
       "track": "Data & AI Governance",
       "fieldSlug": "ai-ml",
-      "matchedCount": 700,
+      "matchedCount": 703,
       "sampleJobs": [
         {
           "slug": "responsible-ai-specialist-governance-ethics--talan-csv-f2-3331",
@@ -4947,7 +4947,7 @@
       "title": "Hardware Engineer",
       "track": "Infrastructure, Hardware & Support",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 31,
+      "matchedCount": 30,
       "sampleJobs": [
         {
           "slug": "pcb-design-eda-and-ai-engineer-new-college-graduate-2027-nvidia-gh23",
@@ -5547,7 +5547,7 @@
       "title": "Technical Program Manager",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 108,
+      "matchedCount": 112,
       "sampleJobs": [
         {
           "slug": "senior-technical-program-manager-engine-roblox-ghb8265761",
@@ -5697,19 +5697,8 @@
       "title": "SEO Specialist",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 58,
+      "matchedCount": 57,
       "sampleJobs": [
-        {
-          "slug": "senior-seo-geo-specialist-80-100-neustadt-agentur-ag-arb2947",
-          "title": "Senior SEO & GEO Specialist (80-100 %)",
-          "company": "Neustadt Agentur AG",
-          "location": "Lucerne",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.ch/jobs/companies/neustadt-agentur-ag/senior-seo-geo-specialist-80-100-lucerne-205595",
-          "source": "Arbeitnow",
-          "hasDetailPage": false
-        },
         {
           "slug": "senior-technical-seo-specialist-wundermanthompson-csv-f2-3659",
           "title": "Senior Technical SEO Specialist",
@@ -5764,6 +5753,17 @@
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/voortman-steel-machinery/afstuderen-marketing-van-seo-naar-geo-rijssen-113348",
           "source": "Arbeitnow",
           "hasDetailPage": false
+        },
+        {
+          "slug": "seo-content-optimization-apprentice-january-2027-malt-arb770",
+          "title": "SEO & Content Optimization - Apprentice (January 2027)",
+          "company": "Malt",
+          "location": "Paris",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU/Global)",
+          "applyUrl": "https://www.arbeitnow.fr/jobs/companies/malt/seo-content-optimization-apprentice-january-2027-paris-204197",
+          "source": "Arbeitnow",
+          "hasDetailPage": false
         }
       ]
     },
@@ -5772,7 +5772,7 @@
       "title": "Digital Marketing Technologist",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 36,
+      "matchedCount": 41,
       "sampleJobs": [
         {
           "slug": "salesforce-data-360-cloud-martech-consultant-accenture-gh351",
@@ -5922,7 +5922,7 @@
       "title": "Pre-Sales / Solutions Engineer",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "cloud-computing",
-      "matchedCount": 748,
+      "matchedCount": 758,
       "sampleJobs": [
         {
           "slug": "software-development-engineer-aws-forward-deployed-engineering-amazon-gh257",
@@ -5936,17 +5936,6 @@
           "hasDetailPage": true
         },
         {
-          "slug": "forward-deployed-engineer-data-cloud-google-gh243",
-          "title": "Forward Deployed Engineer - Data Cloud",
-          "company": "Google",
-          "location": "Warsaw, Poland",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/110667750476522182",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
           "slug": "forward-deployed-engineer-data-cloud-google-cloud-emea-google-gh249",
           "title": "Forward Deployed Engineer - Data Cloud - Google Cloud EMEA",
           "company": "Google",
@@ -5954,6 +5943,17 @@
           "workMode": "Onsite",
           "salary": "FAANG+ / Top Tier Band",
           "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91928705084859078",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "forward-deployed-engineer-data-cloud-google-gh243",
+          "title": "Forward Deployed Engineer - Data Cloud",
+          "company": "Google",
+          "location": "Warsaw, Poland",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/110667750476522182",
           "source": "GitHub Jobs",
           "hasDetailPage": true
         },
@@ -5997,7 +5997,7 @@
       "title": "Customer Success Engineer",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 65,
+      "matchedCount": 63,
       "sampleJobs": [
         {
           "slug": "customer-success-engineer-west-cribl-wwr19",
@@ -6072,7 +6072,7 @@
       "title": "Chief Technology Officer (CTO)",
       "track": "Leadership & Executive",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 270,
+      "matchedCount": 271,
       "sampleJobs": [
         {
           "slug": "senior-it-security-consultant-penetration-te-yekta-it-gmbh-csv-asj-80",
@@ -6147,7 +6147,7 @@
       "title": "Chief Information Officer (CIO)",
       "track": "Leadership & Executive",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 5,
+      "matchedCount": 6,
       "sampleJobs": [
         {
           "slug": "senior-director-analyst-cio-market-and-techn-gartner-csv-f2-3864",
@@ -6191,6 +6191,17 @@
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/bjak/jobs/it-head-of-it-and-information-security?utm_source=api",
           "source": "Himalayas",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "head-of-it-and-security-proxima-fusion-gmbh-csv-f4-365",
+          "title": "Head of IT and Security",
+          "company": "Proxima Fusion GmbH",
+          "location": "Munich",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU/Global)",
+          "applyUrl": "https://www.arbeitnow.com/jobs/companies/proxima-fusion-gmbh/head-of-it-and-security-munich-135894",
+          "source": "Arbeitnow",
           "hasDetailPage": false
         },
         {
@@ -6361,7 +6372,7 @@
       "title": "Engineering Manager",
       "track": "Leadership & Executive",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 394,
+      "matchedCount": 403,
       "sampleJobs": [
         {
           "slug": "security-engineering-manager-enterprise-se-spotify-lev21",
@@ -6511,7 +6522,7 @@
       "title": "Tech Lead / Team Lead",
       "track": "Leadership & Executive",
       "fieldSlug": "software-engineering",
-      "matchedCount": 395,
+      "matchedCount": 430,
       "sampleJobs": [
         {
           "slug": "senior-security-engineer-splunk-siem-ncs-pte-ltd-csv-asj-78",
@@ -6586,7 +6597,7 @@
       "title": "RPA (Robotic Process Automation) Developer",
       "track": "Low-Code, Automation & Enterprise Systems",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 8,
+      "matchedCount": 9,
       "sampleJobs": [
         {
           "slug": "rpa-analyst-automation-practice-hargreaves-lansdown-arb401",
@@ -6644,14 +6655,14 @@
           "hasDetailPage": false
         },
         {
-          "slug": "senior-product-manager-maternity-cover-sherp-datasite-csv-f3-7011",
-          "title": "(Senior) Product Manager (maternity cover) - Sherpany",
-          "company": "Datasite",
-          "location": "Poland, Romania",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/datasite/jobs/senior-product-manager-maternity-cover-sherpany?utm_source=api",
-          "source": "Himalayas",
+          "slug": "praktikant-m-w-d-rpa-automatisierung-im-mark-diu-martech-solution-csv-f4-364",
+          "title": "Praktikant (m/w/d) RPA-Automatisierung im Marketing | Vollzeit | Remote oder Hybrid",
+          "company": "DIU MarTech Solutions GmbH",
+          "location": "Hamburg",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU/Global)",
+          "applyUrl": "https://www.arbeitnow.com/jobs/companies/diu-martech-solutions-gmbh/praktikant-rpa-automatisierung-im-marketing-vollzeit-remote-oder-hybrid-hamburg-87771",
+          "source": "Arbeitnow",
           "hasDetailPage": false
         }
       ]
@@ -6661,7 +6672,7 @@
       "title": "No-Code / Low-Code Developer",
       "track": "Low-Code, Automation & Enterprise Systems",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 25,
+      "matchedCount": 28,
       "sampleJobs": [
         {
           "slug": "no-code-low-code-systems-developer-hammoq-csv-f2-4088",
@@ -7861,7 +7872,7 @@
       "title": "IT Compliance Officer",
       "track": "Specialized Testing, Research & Compliance",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 9,
+      "matchedCount": 10,
       "sampleJobs": [
         {
           "slug": "prod-compliance-associatesr-ml-global-solutions-risk-and-compliance-gsrc-amazon-gh14",
@@ -7875,13 +7886,13 @@
           "hasDetailPage": true
         },
         {
-          "slug": "senior-security-compliance-engineer-xyz-reality-arb1912",
+          "slug": "senior-security-compliance-engineer-vega-csv-f4-374",
           "title": "Senior Security & Compliance Engineer",
-          "company": "Xyz Reality",
-          "location": "London Office",
+          "company": "Vega",
+          "location": "London",
           "workMode": "Hybrid",
           "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/xyz-reality/senior-security-compliance-engineer-london-145095",
+          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/vega/senior-security-compliance-engineer-london-231370",
           "source": "Arbeitnow",
           "hasDetailPage": true
         },

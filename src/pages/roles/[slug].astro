@@ -1,0 +1,311 @@
+---
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import { IT_ROLES, ROLE_TRACKS, type ItRoleSpec } from '../../data/roles';
+import { IT_FIELDS, CERTIFICATION_TRACKS } from '../../data/taxonomy';
+import rolesBundle from '../../data/roles.generated.json';
+import reposBundle from '../../data/repos.generated.json';
+import type { NormalizedRepo } from '../../../scripts/sync-it-ecosystem';
+
+interface CompactJob {
+  id: string;
+  slug?: string;
+  hasDetailPage?: boolean;
+  title: string;
+  company: string;
+  fieldSlug: string;
+  regionSlug: string;
+  location: string;
+  workMode: string;
+  employmentType: string;
+  seniority: string;
+  salary: string;
+  skills: string[];
+  source: string;
+  applyUrl: string;
+  publishedAt: string;
+}
+
+export function getStaticPaths() {
+  let allJobs: CompactJob[] = [];
+  try {
+    const raw = readFileSync(path.resolve(process.cwd(), 'public/api/jobs.json'), 'utf8');
+    allJobs = (JSON.parse(raw).jobs || []) as CompactJob[];
+  } catch {
+    allJobs = [];
+  }
+
+  const statMap = new Map(
+    ((rolesBundle.roles || []) as { slug: string; matchedCount: number; sampleJobs: CompactJob[] }[]).map((r) => [r.slug, r])
+  );
+
+  return IT_ROLES.map((role) => {
+    const matched = allJobs.filter((j) => {
+      const hay = `${j.title} ${(j.skills || []).join(' ')}`.toLowerCase();
+      return role.matchTerms.some((t) => hay.includes(t));
+    });
+    const stat = statMap.get(role.slug);
+    const totalCount = matched.length || stat?.matchedCount || 0;
+    const ordered = [
+      ...matched.filter((m) => m.hasDetailPage),
+      ...matched.filter((m) => !m.hasDetailPage),
+    ];
+    const topJobs = (ordered.length ? ordered : (stat?.sampleJobs || [])).slice(0, 12);
+
+    const companyCounts = new Map<string, number>();
+    const skillCounts = new Map<string, number>();
+    for (const j of matched.slice(0, 120)) {
+      if (j.company) companyCounts.set(j.company, (companyCounts.get(j.company) || 0) + 1);
+      for (const s of j.skills || []) {
+        if (s) skillCounts.set(s, (skillCounts.get(s) || 0) + 1);
+      }
+    }
+    const topCompanies = Array.from(companyCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([name, count]) => ({ name, count }));
+    const topSkills = Array.from(skillCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([name]) => name);
+
+    return {
+      params: { slug: role.slug },
+      props: { role, totalCount, topJobs, topCompanies, topSkills },
+    };
+  });
+}
+
+const { role, totalCount, topJobs, topCompanies, topSkills } = Astro.props as {
+  role: ItRoleSpec;
+  totalCount: number;
+  topJobs: CompactJob[];
+  topCompanies: { name: string; count: number }[];
+  topSkills: string[];
+};
+
+const field = IT_FIELDS.find((f) => f.slug === role.fieldSlug) || IT_FIELDS[0];
+const trackObj = ROLE_TRACKS.find((t) => t.track === role.track);
+const siblingRoles = IT_ROLES.filter((r) => r.track === role.track && r.slug !== role.slug).slice(0, 8);
+const relatedRepos = ((reposBundle.repos || []) as NormalizedRepo[])
+  .filter((r) => r.fieldSlug === role.fieldSlug || field.featuredRepos.includes(r.fullName))
+  .slice(0, 4);
+const relatedCert = CERTIFICATION_TRACKS.find((c) => c.fieldSlug === role.fieldSlug) || CERTIFICATION_TRACKS[0];
+
+const faqs = [
+  {
+    q: `What is the typical salary range for a ${role.title}?`,
+    a: `${role.title} roles tracked across global remote and hybrid technology employers typically pay ${role.salaryBand}, depending on seniority, cloud/distributed scale, and hiring region.`,
+  },
+  {
+    q: `Which technical skills matter most for ${role.title} hiring in 2026?`,
+    a: `Employers primarily screen candidates on ${role.focusSkill}${topSkills.length ? `, plus live stack demand in ${topSkills.slice(0, 5).join(', ')}` : ''}.`,
+  },
+  {
+    q: `Can I apply directly without a middleman account?`,
+    a: `Yes. Every ${role.title} opening listed here routes directly to the company's public career portal or ATS feed, with interactive skill matching available in our Job Finder.`,
+  },
+];
+
+const schemas = [
+  {
+    '@type': 'CollectionPage',
+    name: `${role.title} Jobs & Career Benchmark`,
+    description: `${totalCount.toLocaleString()} active ${role.title} positions (${role.salaryBand}) in ${role.track}.`,
+    numberOfItems: totalCount,
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title={`${role.title} Jobs & Salary (${role.salaryBand})`}
+  description={`Explore ${totalCount.toLocaleString()} live ${role.title} openings worldwide (${role.salaryBand}), core stack requirements (${role.focusSkill}), top hiring companies, and learning resources.`}
+  canonicalPath={`/roles/${role.slug}/`}
+  extraSchemas={schemas}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: '107 IT Roles', url: '/roles/' },
+    { name: role.title, url: `/roles/${role.slug}/` },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <header class="surface-panel p-6 space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="/roles/" class="filter-pill no-underline">&larr; All 107 Roles</a>
+        <span class="filter-pill">{role.track}</span>
+        <a href={`/fields/${field.slug}/`} class="filter-pill no-underline text-[var(--link)]">{field.shortName}</a>
+        <span class="filter-pill tabular !border-[var(--accent)]/40 text-[var(--accent)]">
+          {totalCount.toLocaleString()} live openings
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-semibold text-[var(--text)] m-0">{role.title} Jobs &amp; Skills</h1>
+      <p class="text-sm text-[var(--secondary)] m-0 max-w-3xl leading-relaxed">
+        {trackObj?.summary} Core benchmark: <strong class="font-medium text-[var(--text)]">{role.salaryBand}</strong> &middot; Key specialization: <strong class="font-medium text-[var(--text)]">{role.focusSkill}</strong>.
+      </p>
+
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href={`/finder/?q=${encodeURIComponent(role.searchQuery)}&field=${field.slug}`} class="btn-primary text-xs no-underline">
+          <span>Match My Skills in Job Finder</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+        <a href={`/jobs/?q=${encodeURIComponent(role.searchQuery)}`} class="btn-secondary text-xs no-underline">
+          Filter Directory ({totalCount.toLocaleString()})
+        </a>
+        <a href="/post-job/" class="btn-secondary text-xs no-underline">
+          Hiring {role.title}? Post Free
+        </a>
+      </div>
+    </header>
+
+    <!-- Skills + Hiring Companies Insights -->
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="surface-panel p-5 space-y-2.5">
+        <h2 class="text-sm font-semibold text-[var(--text)] m-0">Top Demanded Skills in Live Listings</h2>
+        <div class="flex flex-wrap gap-1.5">
+          {(topSkills.length ? topSkills : role.focusSkill.split('/').map((s) => s.trim())).map((sk) => (
+            <a href={`/finder/?q=${encodeURIComponent(sk)}`} class="filter-pill no-underline text-xs">
+              {sk}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="surface-panel p-5 space-y-2.5">
+        <h2 class="text-sm font-semibold text-[var(--text)] m-0">Active Hiring Teams</h2>
+        {topCompanies.length > 0 ? (
+          <div class="flex flex-wrap gap-1.5">
+            {topCompanies.map((c) => (
+              <a href={`/jobs/?q=${encodeURIComponent(c.name)}`} class="filter-pill no-underline text-xs tabular">
+                {c.name} ({c.count})
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="text-xs text-[var(--secondary)] m-0">
+            Updated continuously from global ATS feeds and direct boards. Search live platforms via our <a href="/finder/" class="text-[var(--link)] underline">IT Job Finder</a>.
+          </p>
+        )}
+      </div>
+    </div>
+
+    <!-- Live Static SEO Job Cards -->
+    <div class="space-y-3">
+      <div class="flex items-baseline justify-between gap-2">
+        <h2 class="text-lg font-semibold text-[var(--text)] m-0">Latest {role.title} Openings</h2>
+        <a href={`/jobs/?q=${encodeURIComponent(role.searchQuery)}`} class="text-xs text-[var(--link)] no-underline hover:underline">
+          View all {totalCount.toLocaleString()} matches &rarr;
+        </a>
+      </div>
+
+      {topJobs.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {topJobs.map((job) => {
+            const hasPage = Boolean(job.hasDetailPage && job.slug);
+            const href = hasPage ? `/jobs/${job.slug}/` : job.applyUrl;
+            return (
+              <article class="surface-panel surface-panel-interactive p-5 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-medium text-[var(--text)] truncate">{job.company}</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded-[6px] border border-[var(--border)] bg-[var(--surface-alt)] text-[var(--secondary)]">
+                      {job.workMode || 'Remote'}
+                    </span>
+                  </div>
+                  <h3 class="text-base font-semibold text-[var(--text)] m-0 leading-snug line-clamp-2">
+                    <a
+                      href={href}
+                      target={hasPage ? undefined : '_blank'}
+                      rel={hasPage ? undefined : 'noopener noreferrer'}
+                      class="no-underline text-inherit hover:text-[var(--accent)]"
+                    >
+                      {job.title}
+                    </a>
+                  </h3>
+                  <p class="text-xs text-[var(--secondary)] m-0 tabular">
+                    {job.salary || role.salaryBand} &middot; {job.location}
+                  </p>
+                </div>
+                <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
+                  <span class="text-[var(--muted)]">{job.source}</span>
+                  <a
+                    href={href}
+                    target={hasPage ? undefined : '_blank'}
+                    rel={hasPage ? undefined : 'noopener noreferrer'}
+                    class="text-[var(--accent)] font-medium no-underline hover:underline"
+                  >
+                    {hasPage ? 'Briefing ->' : 'Apply Direct ->'}
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="surface-panel p-6 text-sm text-[var(--secondary)]">
+          Direct openings are indexed continuously. Search live openings now via <a href={`/finder/?q=${encodeURIComponent(role.searchQuery)}`} class="text-[var(--link)] underline">IT Job Finder</a> or browse <a href={`/fields/${field.slug}/`} class="text-[var(--link)] underline">{field.name}</a>.
+        </div>
+      )}
+    </div>
+
+    <AdSlot
+      placement="in-feed"
+      title={`Prepare & Apply Faster for ${role.title} Roles`}
+      description={`Combine direct employer portals with hands-on labs in ${field.shortName}.`}
+    />
+
+    <!-- Learning Repos + Certification + Sibling Track Roles -->
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="surface-panel p-5 space-y-3">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">Recommended GitHub Repos &amp; Certification Lab</h2>
+        <p class="text-xs text-[var(--secondary)] m-0">
+          Recommended cert track: <a href="/certifications/" class="text-[var(--link)] underline font-medium">{relatedCert.name} ({relatedCert.vendor})</a> — {relatedCert.salaryImpact}.
+        </p>
+        <ul class="space-y-2 list-none p-0 m-0 text-xs">
+          {relatedRepos.map((repo) => (
+            <li class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+              <a href={repo.url} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--link)] no-underline hover:underline truncate">
+                {repo.fullName}
+              </a>
+              <span class="tabular text-[var(--muted)] shrink-0">{repo.stars.toLocaleString()} stars</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="surface-panel p-5 space-y-3">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">Related Roles in {role.track}</h2>
+        <div class="flex flex-wrap gap-1.5">
+          {siblingRoles.map((sr) => (
+            <a href={`/roles/${sr.slug}/`} class="filter-pill no-underline text-xs">
+              {sr.title}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Role FAQs -->
+    <div class="surface-panel p-5 space-y-3">
+      <h2 class="text-base font-semibold text-[var(--text)] m-0">Frequently Asked Questions</h2>
+      <div class="grid md:grid-cols-3 gap-4 pt-1">
+        {faqs.map((faq) => (
+          <div class="space-y-1">
+            <h3 class="text-xs font-semibold text-[var(--text)] m-0">{faq.q}</h3>
+            <p class="text-xs text-[var(--secondary)] m-0 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

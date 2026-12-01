@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T21:28:26.817Z",
+  "syncedAt": "2026-12-01T21:38:01.908Z",
   "total": 41,
   "repos": [
     {
@@ -144,7 +144,7 @@
       "category": "Engineering Mastery",
       "summary": "Master programming by recreating your favorite technologies from scratch.",
       "whyUseIt": "Deep systems portfolio projects consistently stand out in Staff and Backend interviews.",
-      "stars": 566797,
+      "stars": 566799,
       "forks": 52948,
       "openIssues": 653,
       "license": "Open Source",
@@ -172,7 +172,7 @@
       "category": "Engineering Mastery",
       "summary": "A collective list of free APIs",
       "whyUseIt": "Fuel data pipelines, ETL demos, and dashboards with real live datasets.",
-      "stars": 502442,
+      "stars": 502443,
       "forks": 56659,
       "openIssues": 3098,
       "license": "MIT",
@@ -201,7 +201,7 @@
       "summary": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
       "whyUseIt": "The #1 open-source curriculum benchmark to identify missing skills before applying worldwide.",
       "stars": 373163,
-      "forks": 45535,
+      "forks": 45537,
       "openIssues": 3,
       "license": "NOASSERTION",
       "language": "TypeScript",
@@ -228,8 +228,8 @@
       "category": "Software & Web",
       "summary": "The library for web and native user interfaces.",
       "whyUseIt": "React and TypeScript dominate total job volume while Astro leads content/SEO performance engineering roles.",
-      "stars": 253017,
-      "forks": 51900,
+      "stars": 253018,
+      "forks": 51902,
       "openIssues": 1671,
       "license": "MIT",
       "language": "JavaScript",
@@ -336,9 +336,9 @@
       "category": "Software & Web",
       "summary": "The Go programming language",
       "whyUseIt": "Go and Rust unlock Staff infrastructure & FinTech openings; FastAPI remains standard in AI service backends.",
-      "stars": 140036,
+      "stars": 140037,
       "forks": 20087,
-      "openIssues": 9959,
+      "openIssues": 9958,
       "license": "BSD-3-Clause",
       "language": "Go",
       "topics": [
@@ -350,7 +350,7 @@
       "url": "https://github.com/golang/go",
       "homepage": "https://go.dev",
       "createdAt": "2014-08-19T04:33:40Z",
-      "updatedAt": "2026-12-01T21:27:44Z",
+      "updatedAt": "2026-12-01T21:35:09Z",
       "featuredOwner": false
     },
     {
@@ -363,7 +363,7 @@
       "summary": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
       "whyUseIt": "Shipping fast edge APIs (Hono + Workers + D1) proves full-stack cloud maturity with zero hosting overhead.",
       "stars": 129666,
-      "forks": 11449,
+      "forks": 11450,
       "openIssues": 1750,
       "license": "MIT",
       "language": "TypeScript",
@@ -391,7 +391,7 @@
       "summary": "Production-Grade Container Scheduling and Management",
       "whyUseIt": "Production Kubernetes troubleshooting (CKA/CKS) paired with reproducible IaC pipelines drives SRE offers.",
       "stars": 129461,
-      "forks": 45041,
+      "forks": 45042,
       "openIssues": 3295,
       "license": "Apache-2.0",
       "language": "Go",
@@ -418,7 +418,7 @@
       "whyUseIt": "Go and Rust unlock Staff infrastructure & FinTech openings; FastAPI remains standard in AI service backends.",
       "stars": 122761,
       "forks": 16611,
-      "openIssues": 12641,
+      "openIssues": 12630,
       "license": "Apache-2.0",
       "language": "Rust",
       "topics": [
@@ -429,7 +429,7 @@
       "url": "https://github.com/rust-lang/rust",
       "homepage": "https://www.rust-lang.org",
       "createdAt": "2010-06-16T20:39:03Z",
-      "updatedAt": "2026-12-01T20:53:58Z",
+      "updatedAt": "2026-12-01T21:34:22Z",
       "featuredOwner": false
     },
     {
@@ -441,8 +441,8 @@
       "category": "Software & Web",
       "summary": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
       "whyUseIt": "Go and Rust unlock Staff infrastructure & FinTech openings; FastAPI remains standard in AI service backends.",
-      "stars": 105156,
-      "forks": 10422,
+      "stars": 105157,
+      "forks": 10423,
       "openIssues": 53,
       "license": "MIT",
       "language": "Python",
@@ -495,7 +495,7 @@
       "summary": ":octocat: A curated awesome list of lists of interview questions. Feel free to contribute! :mortar_board: ",
       "whyUseIt": "Quick pre-interview refresher across Go, Rust, Python, SQL, Kubernetes, and React.",
       "stars": 85849,
-      "forks": 9613,
+      "forks": 9612,
       "openIssues": 48,
       "license": "Open Source",
       "language": "Multi-stack",
@@ -552,7 +552,7 @@
       "whyUseIt": "Combine dimensional SQL/dbt modeling with executive financial BI reporting (Power BI DAX / BigQuery).",
       "stars": 75767,
       "forks": 18663,
-      "openIssues": 665,
+      "openIssues": 667,
       "license": "Apache-2.0",
       "language": "Python",
       "topics": [
@@ -580,7 +580,7 @@
       "whyUseIt": "React and TypeScript dominate total job volume while Astro leads content/SEO performance engineering roles.",
       "stars": 64392,
       "forks": 3944,
-      "openIssues": 129,
+      "openIssues": 130,
       "license": "NOASSERTION",
       "language": "TypeScript",
       "topics": [
@@ -594,7 +594,7 @@
       "url": "https://github.com/withastro/astro",
       "homepage": "https://astro.build",
       "createdAt": "2021-03-15T17:19:47Z",
-      "updatedAt": "2026-12-01T21:17:14Z",
+      "updatedAt": "2026-12-01T21:35:27Z",
       "featuredOwner": false
     },
     {
@@ -629,7 +629,7 @@
       "whyUseIt": "Employers screen heavily for structured evals, tool-calling reliability, and latency budgets over prompt wrappers.",
       "stars": 53099,
       "forks": 8690,
-      "openIssues": 1644,
+      "openIssues": 1645,
       "license": "MIT",
       "language": "Python",
       "topics": [
@@ -643,7 +643,7 @@
       "url": "https://github.com/run-llama/llama_index",
       "homepage": "https://developers.llamaindex.ai",
       "createdAt": "2022-11-02T04:24:54Z",
-      "updatedAt": "2026-12-01T21:24:54Z",
+      "updatedAt": "2026-12-01T21:33:21Z",
       "featuredOwner": false
     },
     {
@@ -682,7 +682,7 @@
       "whyUseIt": "Combine dimensional SQL/dbt modeling with executive financial BI reporting (Power BI DAX / BigQuery).",
       "stars": 47784,
       "forks": 18460,
-      "openIssues": 2018,
+      "openIssues": 2017,
       "license": "Apache-2.0",
       "language": "Python",
       "topics": [
@@ -696,7 +696,7 @@
       "url": "https://github.com/apache/airflow",
       "homepage": "https://airflow.apache.org/",
       "createdAt": "2015-04-13T18:04:58Z",
-      "updatedAt": "2026-12-01T21:26:25Z",
+      "updatedAt": "2026-12-01T21:34:31Z",
       "featuredOwner": false
     },
     {
@@ -736,7 +736,7 @@
       "summary": "Source for remoteintech.company — a community-maintained directory of remote-friendly tech companies",
       "whyUseIt": "Apply directly on company career pages instead of losing to recruiter spam.",
       "stars": 41234,
-      "forks": 3981,
+      "forks": 3982,
       "openIssues": 14,
       "license": "NOASSERTION",
       "language": "JavaScript",
@@ -1058,7 +1058,7 @@
       "whyUseIt": "Shipping fast edge APIs (Hono + Workers + D1) proves full-stack cloud maturity with zero hosting overhead.",
       "stars": 4773,
       "forks": 1680,
-      "openIssues": 365,
+      "openIssues": 364,
       "license": "Apache-2.0",
       "language": "TypeScript",
       "topics": [

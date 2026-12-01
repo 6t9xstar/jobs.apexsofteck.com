@@ -21,6 +21,7 @@ export const GET: APIRoute = async () => {
     '',
     `> Canonical URL: ${SITE.url} | Operator: ${SITE.brandLegalName} (${SITE.parentUrl}) | Synced: ${jobsBundle.syncedAt}`,
     `> Indexed Global IT Catalog: ${catalogTotal.toLocaleString()} active jobs across ${IT_FIELDS.length} disciplines, ${IT_ROLES.length} specialized roles, ${COMPARE_SUITES.length} GitHub stack benchmarks, and ${JOB_PLATFORMS.length} vetted worldwide job boards.`,
+    `> Smart Job Finder: ${SITE.url}/finder/ (Interactive client-side skill scorer, skill-gap detector, and global board launcher).`,
     `> No-Login Employer Studio: ${SITE.url}/post-job/ (Single job quick post, bulk CSV validator/exporter, Schema.org JobPosting JSON-LD generator, and Greenhouse/Ashby/Lever ATS detector).`,
     '',
     '## 12 IT Career Disciplines & Salary Ranges',
@@ -36,7 +37,7 @@ export const GET: APIRoute = async () => {
     `## All ${IT_ROLES.length} Specialized IT Roles Across 14 Tracks (${SITE.url}/roles/)`,
     ...IT_ROLES.map((role) => {
       const st = roleStats.get(role.slug) as { matchedCount?: number } | undefined;
-      return `- **${role.title}** [${role.track}] (${role.salaryBand}) — ${st?.matchedCount || 0} live openings — Core: ${role.focusSkill} — Search: ${SITE.url}/jobs/?q=${encodeURIComponent(role.searchQuery)}`;
+      return `- **${role.title}** (${SITE.url}/roles/${role.slug}/) [${role.track}] (${role.salaryBand}) — ${st?.matchedCount || 0} live openings — Core: ${role.focusSkill}`;
     }),
     '',
     `## GitHub Stack Compare Suites (${SITE.url}/compare/)`,

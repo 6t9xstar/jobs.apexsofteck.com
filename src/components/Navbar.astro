@@ -31,26 +31,33 @@ const jobCount = (jobsBundle as { catalogTotal?: number; jobs?: unknown[] }).cat
         Live Jobs
       </a>
       <span class="text-white/35" aria-hidden="true">&middot;</span>
+      <a
+        href="/finder/"
+        class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/finder') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
+      >
+        Job Finder
+      </a>
+      <span class="text-white/35" aria-hidden="true">&middot;</span>
       <button
         type="button"
         popovertarget="fields-popover"
         class="px-2.5 py-1.5 rounded-md text-sm text-white/80 hover:text-white bg-transparent border-0 cursor-pointer inline-flex items-center gap-1"
       >
-        <span>12 IT Fields</span>
+        <span>Fields</span>
       </button>
       <span class="text-white/35" aria-hidden="true">&middot;</span>
       <a
         href="/roles/"
         class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/roles') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
       >
-        107 Roles
+        Roles
       </a>
       <span class="text-white/35" aria-hidden="true">&middot;</span>
       <a
         href="/compare/"
         class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/compare') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
       >
-        Star Compare
+        Compare
       </a>
       <span class="text-white/35" aria-hidden="true">&middot;</span>
       <a
@@ -161,6 +168,7 @@ const jobCount = (jobsBundle as { catalogTotal?: number; jobs?: unknown[] }).cat
     <ul class="space-y-1 list-none p-0 m-0 text-sm">
       <li><a href="/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Overview</a></li>
       <li><a href="/jobs/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Live Worldwide IT Jobs</a></li>
+      <li><a href="/finder/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--accent)] font-medium no-underline">Interactive Job Finder</a></li>
       <li><a href="/roles/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">107 IT Roles Matrix</a></li>
       <li><a href="/compare/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Star Compare</a></li>
       <li><a href="/fields/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">All 12 IT Fields</a></li>

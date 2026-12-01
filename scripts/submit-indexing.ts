@@ -9,7 +9,7 @@ const BING_API_BASE = 'https://ssl.bing.com/webmaster/api.svc/json';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const LIMIT_ARG = process.argv.find((a) => a.startsWith('--limit='));
-const MAX_URLS = LIMIT_ARG ? Math.max(1, Number(LIMIT_ARG.split('=')[1]) || 100) : 400;
+const MAX_URLS = LIMIT_ARG ? Math.max(1, Number(LIMIT_ARG.split('=')[1]) || 700) : 700;
 
 function extractLocsFromXml(xml: string): string[] {
   return Array.from(xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)).map((m) => m[1].trim());
@@ -19,6 +19,8 @@ export function collectBuiltUrls(): string[] {
   const urls = new Set<string>([
     `${SITE.url}/`,
     `${SITE.url}/jobs/`,
+    `${SITE.url}/finder/`,
+    `${SITE.url}/post-job/`,
     `${SITE.url}/roles/`,
     `${SITE.url}/compare/`,
     `${SITE.url}/fields/`,

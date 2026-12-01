@@ -26,10 +26,12 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile || bun install
 
-      - name: Sync worldwide IT jobs, GitHub repos, and remote employers
+      - name: Auto-discover new IT jobs & sync catalog
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bun run sync
+        run: |
+          bun run discover
+          bun run sync
 
       - name: Build Astro static bundle with Monetag & SEO
         env:
@@ -50,8 +52,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/*.generated.json public/api/*.json
-          git diff --staged --quiet || (git commit -m "chore(sync): refresh worldwide IT jobs and GitHub metrics" && git push)
+          git add jobs/auto-discovered-it-jobs.csv src/data/*.generated.json public/api/*.json
+          git diff --staged --quiet || (git commit -m "chore(sync): auto-discover and refresh worldwide IT jobs" && git push)
 
       # Optional automated FTP deploy to Hostinger when secrets are configured:
       # - HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USER, HOSTINGER_FTP_PASSWORD

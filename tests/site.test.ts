@@ -61,8 +61,10 @@ describe('Built Static Dist Verification', () => {
     const required = [
       'index.html',
       'jobs/index.html',
+      'finder/index.html',
       'post-job/index.html',
       'roles/index.html',
+      'roles/mlops-engineer/index.html',
       'compare/index.html',
       'compare/ai-agent-frameworks/index.html',
       'fields/index.html',
@@ -191,5 +193,13 @@ describe('Built Static Dist Verification', () => {
     const postJobHtml = readFileSync(path.join(DIST, 'post-job/index.html'), 'utf8');
     expect(postJobHtml).toContain('Fast IT Job Upload Studio');
     expect(postJobHtml).toContain('Bulk CSV Uploader');
+
+    const finderHtml = readFileSync(path.join(DIST, 'finder/index.html'), 'utf8');
+    expect(finderHtml).toContain('Interactive IT Job Finder');
+    expect(finderHtml).toContain('High-demand skills appearing across your top matches');
+
+    for (const role of IT_ROLES) {
+      expect(existsSync(path.join(DIST, 'roles', role.slug, 'index.html'))).toBe(true);
+    }
   });
 });

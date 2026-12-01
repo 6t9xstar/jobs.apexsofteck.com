@@ -83,7 +83,7 @@ if (ghToken) {
   headers.Authorization = `Bearer ${ghToken}`;
 }
 
-function stripHtml(raw: string): string {
+export function stripHtml(raw: string): string {
   const decode = (v: string) =>
     v
       .replace(/&nbsp;/gi, ' ')
@@ -166,7 +166,7 @@ function classifyRegion(location: string): typeof GLOBAL_REGIONS[number] {
   return GLOBAL_REGIONS[0];
 }
 
-function inferSeniority(title: string, fallback = 'Mid – Senior'): string {
+export function inferSeniority(title: string, fallback = 'Mid – Senior'): string {
   const t = title.toLowerCase();
   if (/(principal|staff|distinguished|architect|head of|vp |director)/.test(t)) return 'Staff / Principal';
   if (/(senior|sr\.|lead|iii)/.test(t)) return 'Senior';
@@ -888,16 +888,16 @@ async function fetchRemoteCompanies(): Promise<RemoteCompany[]> {
   return companies.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-const NON_IT_TITLE_RE = /\b(account executive|account manager|sales manager|sales representative|sales development|business development|patient care|patient success|commercial counsel|legal counsel|corporate counsel|paralegal|bookkeeper|accountant|payroll|tax |nurse|therapist|recruiter|talent acquisition|talent operations|copywriter|social media|executive assistant|office assistant|office manager|operations assistant|facilities|receptionist|billing|customer service representative|appointment setter|telemarketer|logistics analyst)\b/i;
-const IT_TITLE_SIGNAL_RE = /\b(engineer|developer|programmer|architect|devops|sre|security|cyber|appsec|infosec|pentest|soc\b|threat intelligence|forensic|malware|cryptograph|sysadmin|network|linux|database|dba|data scientist|data engineer|data analyst|data architect|big data|etl\b|analytics engineer|business intelligence|power bi|cloud|aws|azure|gcp|kubernetes|qa\b|sdet|tester|quality assurance|product designer|product manager|project manager|program manager|ui\/ux|ux\b|ui\b|web design|mobile|ios|android|flutter|frontend|backend|full[\s-]?stack|ai\b|ml\b|mlops|machine learning|applied scientist|llm|prompt|safeguards|robotics|quantum|sap\b|erp\b|crm\b|salesforce|shopify|wordpress|sharepoint|mainframe|cobol|rpa\b|no-code|low-code|it support|service desk|help ?desk|desktop support|noc\b|data center|technical support|technical writer|it audit|it compliance|it asset|it operations|it consultant|it director|it procurement|accessibility|embedded|firmware|fpga|asic|vlsi|hardware|telecom|voip|storage|virtualization|blockchain|web3|solidity|rust|golang|python|typescript|react|scrum|devrel|developer advocate|tech lead|solution engineer|solutions architect|forward deployed|customer success engineer|seo\b|martech|cto\b|cio\b|ciso\b|vp of engineering|engineering manager)\b/i;
+export const NON_IT_TITLE_RE = /\b(account executive|account manager|sales manager|sales representative|sales development|business development|patient care|patient success|commercial counsel|legal counsel|corporate counsel|paralegal|bookkeeper|accountant|payroll|tax |nurse|therapist|recruiter|talent acquisition|talent operations|copywriter|social media|executive assistant|office assistant|office manager|operations assistant|facilities|receptionist|billing|customer service representative|appointment setter|telemarketer|logistics analyst)\b/i;
+export const IT_TITLE_SIGNAL_RE = /\b(engineer|developer|programmer|architect|devops|sre|security|cyber|appsec|infosec|pentest|soc\b|threat intelligence|forensic|malware|cryptograph|sysadmin|network|linux|database|dba|data scientist|data engineer|data analyst|data architect|big data|etl\b|analytics engineer|business intelligence|power bi|cloud|aws|azure|gcp|kubernetes|qa\b|sdet|tester|quality assurance|product designer|product manager|project manager|program manager|ui\/ux|ux\b|ui\b|web design|mobile|ios|android|flutter|frontend|backend|full[\s-]?stack|ai\b|ml\b|mlops|machine learning|applied scientist|llm|prompt|safeguards|robotics|quantum|sap\b|erp\b|crm\b|salesforce|shopify|wordpress|sharepoint|mainframe|cobol|rpa\b|no-code|low-code|it support|service desk|help ?desk|desktop support|noc\b|data center|technical support|technical writer|it audit|it compliance|it asset|it operations|it consultant|it director|it procurement|accessibility|embedded|firmware|fpga|asic|vlsi|hardware|telecom|voip|storage|virtualization|blockchain|web3|solidity|rust|golang|python|typescript|react|scrum|devrel|developer advocate|tech lead|solution engineer|solutions architect|forward deployed|customer success engineer|seo\b|martech|cto\b|cio\b|ciso\b|vp of engineering|engineering manager)\b/i;
 
-function isRelevantItJob(job: NormalizedJob): boolean {
+export function isRelevantItJob(job: Pick<NormalizedJob, 'title' | 'source' | 'id'>): boolean {
   const t = job.title || '';
   if (NON_IT_TITLE_RE.test(t) && !/\b(engineer|developer|architect|devops|sre|dba|sysadmin|security|it\b)\b/i.test(t)) return false;
   return IT_TITLE_SIGNAL_RE.test(t) || job.source === 'GitHub Jobs' || job.id.startsWith('csv-asj-');
 }
 
-function parseCsvRows(text: string): string[][] {
+export function parseCsvRows(text: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = '';
@@ -1485,7 +1485,9 @@ async function main() {
   console.log(`Synced ${repos.length} GitHub skill repos & ${finalCompanies.length} remote companies.`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  if (!SAFE_MODE) process.exit(1);
-});
+if (import.meta.main) {
+  main().catch((err) => {
+    console.error(err);
+    if (!SAFE_MODE) process.exit(1);
+  });
+}

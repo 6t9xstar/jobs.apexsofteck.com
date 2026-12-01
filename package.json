@@ -6,8 +6,10 @@
   "description": "jobs.apexsofteck.com — Worldwide IT Jobs, GitHub Skill Roadmaps, Global Platforms & Editorial Career Blog built with Astro 7, Tailwind CSS v4, Bun, and Monetag.",
   "scripts": {
     "dev": "bun run sync:safe && astro dev",
+    "discover": "bun run scripts/discover-jobs.ts",
     "sync": "bun run scripts/sync-it-ecosystem.ts",
     "sync:safe": "bun run scripts/sync-it-ecosystem.ts --safe",
+    "hunt": "bun run discover && bun run sync && bun run build:fast && bun test tests/",
     "check": "astro check",
     "build": "bun run sync:safe && astro build && bun run scripts/postbuild-seo.ts",
     "build:fast": "astro build && bun run scripts/postbuild-seo.ts",

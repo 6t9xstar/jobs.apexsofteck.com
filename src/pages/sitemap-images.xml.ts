@@ -51,6 +51,16 @@ export const GET: APIRoute = async () => {
       ],
     },
     {
+      loc: `${SITE.url}/finder/`,
+      images: [
+        {
+          loc: `${SITE.url}/images/cover-software-ai.webp`,
+          title: 'Interactive IT Job Finder and Skill Matcher',
+          caption: 'Score matching global IT positions in real time by skill stack, remote mode, and compensation.',
+        },
+      ],
+    },
+    {
       loc: `${SITE.url}/post-job/`,
       images: [
         {
