@@ -826,17 +826,30 @@ function parseCsvRows(text: string): string[][] {
 
 const CSV_FIELD_MAP: Record<string, string> = {
   'Software Engineering': 'software-engineering',
+  'Software & Web Development': 'software-engineering',
   'Web Development': 'software-engineering',
   'Mobile Development': 'mobile-development',
   'Data Science & Analytics': 'data-bi',
+  'Data & Artificial Intelligence': 'ai-ml',
+  'Data & AI Governance': 'data-bi',
   'Artificial Intelligence & Machine Learning': 'ai-ml',
+  'Emerging & Specialized Engineering': 'ai-ml',
   'Cloud Computing': 'cloud-computing',
+  'Cloud, Networking & Infrastructure': 'cloud-computing',
   'DevOps & Site Reliability Engineering': 'devops-sre',
   Cybersecurity: 'cybersecurity',
+  'Cybersecurity & Forensics': 'cybersecurity',
   'Network Engineering & Infrastructure': 'networking-sysadmin',
+  'Infrastructure, Hardware & Support': 'networking-sysadmin',
   'IT Support & Systems Administration': 'enterprise-emerging',
   'Quality Assurance & Software Testing': 'qa-testing',
+  'Specialized Testing, Research & Compliance': 'qa-testing',
   'UI/UX Design': 'ui-ux-product',
+  'Design, Testing & Management': 'ui-ux-product',
+  'Product, Growth & Consulting': 'ui-ux-product',
+  'Leadership & Executive': 'ui-ux-product',
+  'Low-Code, Automation & Enterprise Systems': 'enterprise-emerging',
+  'Deep Tech, Hardware & Telecom': 'enterprise-emerging',
 };
 
 function cleanCsvDate(rawDate: string, syncedFallback: string): string {
@@ -1026,7 +1039,8 @@ async function fetchCsvArchiveJobs(): Promise<NormalizedJob[]> {
   }
 
   const jobs: NormalizedJob[] = [];
-  for (const file of files) {
+  for (let fileIdx = 0; fileIdx < files.length; fileIdx++) {
+    const file = files[fileIdx];
     const isCuratedTop120 = file.includes('120');
     const raw = await readFile(path.join(csvDir, file), 'utf8');
     const rows = parseCsvRows(raw);
@@ -1037,33 +1051,38 @@ async function fetchCsvArchiveJobs(): Promise<NormalizedJob[]> {
     for (let i = 1; i < rows.length; i++) {
       const r = rows[i];
       if (r.length < hdr.length) continue;
-      const get = (name: string) => stripHtml(r[col(name)] || '');
+      const get = (name: string) => {
+        const idx = col(name);
+        return idx >= 0 ? stripHtml(r[idx] || '') : '';
+      };
 
       const idRaw = get('id') || `row-${i}`;
       const title = cleanTitleLabel(get('job_title'));
       const company = get('company') || 'Global Tech Employer';
-      const csvField = get('field');
+      const csvField = get('field') || get('category');
+      const csvKeyword = get('keyword');
       const rawLoc = get('location');
       const workMode = cleanCsvWorkMode(get('work_mode'), rawLoc);
       const location = cleanLocationLabel(rawLoc, workMode);
-      const applyUrl = (r[col('apply_link')] || '').trim();
+      const linkIdx = col('apply_link');
+      const applyUrl = linkIdx >= 0 ? (r[linkIdx] || '').trim() : '';
       if (!title || !applyUrl.startsWith('http')) continue;
 
       const rawSkills = get('key_skills');
-      const skills = cleanCsvSkills(rawSkills, title);
+      const skills = cleanCsvSkills(rawSkills, `${title} ${csvKeyword}`);
       const salary = cleanSalaryLabel(get('salary'));
       const employmentType = cleanCsvEmployment(get('employment_type'));
       const source = cleanSourceLabel(get('source'));
       const publishedAt = cleanCsvDate(get('posted_date'), get('synced_date'));
 
       const mappedSlug = CSV_FIELD_MAP[csvField] || 'software-engineering';
-      const inferredField = classifyField(title, csvField, rawSkills, skills);
+      const inferredField = classifyField(title, `${csvField} ${csvKeyword}`, rawSkills, skills);
       const fieldObj = IT_FIELDS.find((f) => f.slug === (inferredField.slug !== IT_FIELDS[0].slug ? inferredField.slug : mappedSlug)) || inferredField;
       const region = classifyRegion(rawLoc || location);
 
-      const prefix = isCuratedTop120 ? 'csv-asj' : 'csv-arc';
+      const prefix = isCuratedTop120 ? 'csv-asj' : `csv-f${fileIdx}`;
       jobs.push({
-        id: `${prefix}-${idRaw.toLowerCase()}`,
+        id: `${prefix}-${idRaw.toLowerCase()}-${i}`,
         slug: `${slugify(title).slice(0, 44)}-${slugify(company).slice(0, 20)}-${prefix}-${i}`,
         title,
         company,
