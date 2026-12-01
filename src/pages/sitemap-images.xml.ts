@@ -31,6 +31,16 @@ export const GET: APIRoute = async () => {
       ],
     },
     {
+      loc: `${SITE.url}/roles/`,
+      images: [
+        {
+          loc: `${SITE.url}/images/cover-software-ai.webp`,
+          title: '107 Specialized IT Job Roles Across 14 Tracks',
+          caption: 'Complete worldwide IT job role directory spanning software, AI, security, forensics, governance, deep tech, hardware, telecom, and ERP.',
+        },
+      ],
+    },
+    {
       loc: `${SITE.url}/compare/`,
       images: [
         {

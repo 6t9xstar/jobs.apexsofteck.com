@@ -231,7 +231,9 @@ for (const schema of extraSchemas) {
             var id = btn.getAttribute('data-job-id');
             var active = ids.has(id);
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            btn.textContent = active ? 'Saved' : 'Save';
+            var label = btn.querySelector('.save-label');
+            if (label) label.textContent = active ? 'Saved' : 'Save';
+            else btn.textContent = active ? 'Saved' : 'Save';
           });
         }
         document.addEventListener('click', function (ev) {
@@ -249,6 +251,7 @@ for (const schema of extraSchemas) {
               title: btn.getAttribute('data-job-title') || '',
               company: btn.getAttribute('data-job-company') || '',
               slug: btn.getAttribute('data-job-slug') || '',
+              href: btn.getAttribute('data-job-href') || ('/jobs/' + (btn.getAttribute('data-job-slug') || '') + '/'),
             });
           }
           try {
@@ -257,6 +260,7 @@ for (const schema of extraSchemas) {
           syncSaveButtons();
           window.dispatchEvent(new CustomEvent('apex:saved-updated'));
         });
+        window.addEventListener('apex:saved-sync', syncSaveButtons);
         syncSaveButtons();
       })();
     </script>

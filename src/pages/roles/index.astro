@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import { ROLE_TRACKS, IT_ROLES, type ItRoleSpec } from '../../data/roles';
+import { IT_FIELDS } from '../../data/taxonomy';
+import rolesBundle from '../../data/roles.generated.json';
+
+interface RoleMatchStat {
+  slug: string;
+  title: string;
+  track: string;
+  fieldSlug: string;
+  matchedCount: number;
+  sampleJobs: {
+    slug: string;
+    title: string;
+    company: string;
+    location: string;
+    workMode: string;
+    salary: string;
+    applyUrl: string;
+    source: string;
+    hasDetailPage: boolean;
+  }[];
+}
+
+const statMap = new Map<string, RoleMatchStat>(
+  ((rolesBundle.roles || []) as RoleMatchStat[]).map((r) => [r.slug, r])
+);
+const fieldMap = new Map(IT_FIELDS.map((f) => [f.slug, f]));
+const catalogTotal = rolesBundle.catalogTotal || 0;
+const matchedRolesCount = ((rolesBundle.roles || []) as RoleMatchStat[]).filter((r) => r.matchedCount > 0).length;
+
+const trackGroups = ROLE_TRACKS.map((group) => {
+  const roles = IT_ROLES.filter((r) => r.track === group.track).map((role: ItRoleSpec) => {
+    const stat = statMap.get(role.slug);
+    const parentField = fieldMap.get(role.fieldSlug) || IT_FIELDS[0];
+    return {
+      ...role,
+      parentField,
+      matchedCount: stat?.matchedCount || 0,
+      sampleJobs: stat?.sampleJobs || [],
+    };
+  });
+  const totalOpenings = roles.reduce((acc, r) => acc + r.matchedCount, 0);
+  return {
+    ...group,
+    slug: group.track.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+    roles,
+    totalOpenings,
+  };
+});
+
+const roleSchema = {
+  '@type': 'CollectionPage',
+  name: '107 Specialized IT Roles Across 14 Career Tracks',
+  description: `Complete IT job role finder across ${ROLE_TRACKS.length} disciplines mapped to ${catalogTotal.toLocaleString()} live and archived global jobs.`,
+  numberOfItems: IT_ROLES.length,
+};
+---
+<BaseLayout
+  title={`107 IT Job Roles Across 14 Tracks — ${catalogTotal.toLocaleString()} Synced Openings`}
+  description="Search every specialized IT role across Software Engineering, Data & AI, Cybersecurity, Forensics, Cloud, DevOps, Governance, Deep Tech, Hardware, Telecom, Leadership, and ERP."
+  canonicalPath="/roles/"
+  extraSchemas={[roleSchema]}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'IT Roles Matrix', url: '/roles/' },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 space-y-5">
+    <div class="space-y-2 max-w-3xl">
+      <p class="text-xs tabular text-[var(--muted)] m-0">
+        {IT_ROLES.length} specialized IT roles &middot; {ROLE_TRACKS.length} career tracks &middot; {matchedRolesCount} roles with live openings ({catalogTotal.toLocaleString()} indexed jobs)
+      </p>
+      <h1 class="text-2xl sm:text-4xl font-semibold text-[var(--text)] m-0">Complete IT Role Matrix &amp; Job Finder</h1>
+      <p class="text-sm text-[var(--secondary)] m-0 leading-relaxed">
+        Inspect salary bands, technical focus, and synchronized job matches for every IT specialty—or jump directly into filtered global boards.
+      </p>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="surface-panel p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+      <div class="flex-1 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <label for="role-search" class="visually-hidden">Filter IT roles by title or skill</label>
+        <input
+          type="search"
+          id="role-search"
+          placeholder="Filter roles (e.g. MLOps, CISO, FPGA, SAP, SOC, Flutter)"
+          class="field-control flex-1"
+        />
+        <button type="button" id="role-live-toggle" aria-pressed="false" class="filter-pill !h-[40px] px-4 shrink-0">
+          With live matches only ({matchedRolesCount})
+        </button>
+      </div>
+      <span id="role-visible-count" class="text-xs tabular text-[var(--muted)] shrink-0">
+        Showing {IT_ROLES.length} of {IT_ROLES.length} roles
+      </span>
+    </div>
+
+    <!-- Track Pills -->
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by IT career track">
+      <button type="button" class="filter-pill is-active track-filter-btn" data-track="ALL">
+        All {ROLE_TRACKS.length} Tracks ({IT_ROLES.length})
+      </button>
+      {trackGroups.map((g) => (
+        <button type="button" class="filter-pill track-filter-btn" data-track={g.slug}>
+          {g.track} ({g.roles.length})
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- 14 Grouped Track Sections -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10" id="roles-matrix">
+    {trackGroups.map((group, gIdx) => (
+      <div class="role-track-section space-y-4" data-track-section={group.slug}>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div class="space-y-1">
+            <h2 class="text-lg sm:text-xl font-semibold text-[var(--text)] m-0">{group.track}</h2>
+            <p class="text-xs text-[var(--secondary)] m-0">{group.summary}</p>
+          </div>
+          <span class="text-xs tabular text-[var(--muted)]">
+            {group.roles.length} roles &middot; {group.totalOpenings} matched openings
+          </span>
+        </div>
+
+        <div class="hairline-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          {group.roles.map((role) => {
+            const linkedinQuery = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(role.title)}`;
+            const indeedQuery = `https://www.indeed.com/jobs?q=${encodeURIComponent(role.title)}`;
+            return (
+              <article
+                class="hairline-cell role-card flex flex-col justify-between gap-3"
+                data-track={group.slug}
+                data-has-jobs={role.matchedCount > 0 ? 'true' : 'false'}
+                data-search={`${role.title} ${role.track} ${role.focusSkill} ${role.parentField.name}`.toLowerCase()}
+              >
+                <div class="space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-[var(--text)] m-0 leading-snug">
+                      <a href={`/jobs/?q=${encodeURIComponent(role.searchQuery)}`} class="no-underline text-inherit hover:text-[var(--accent)]">
+                        {role.title}
+                      </a>
+                    </h3>
+                    <span class={`shrink-0 tabular text-xs font-medium px-2 py-0.5 rounded-md border ${role.matchedCount > 0 ? 'border-[var(--accent)]/30 text-[var(--accent)] bg-[var(--surface-alt)]' : 'border-[var(--border)] text-[var(--muted)] bg-[var(--surface)]'}`}>
+                      {role.matchedCount > 0 ? `${role.matchedCount} open` : 'Search board'}
+                    </span>
+                  </div>
+
+                  <p class="text-xs tabular text-[var(--secondary)] m-0">
+                    {role.salaryBand} &middot; <a href={`/fields/${role.parentField.slug}/`} class="text-[var(--link)] no-underline hover:underline">{role.parentField.shortName}</a>
+                  </p>
+                  <p class="text-xs text-[var(--muted)] m-0">{role.focusSkill}</p>
+
+                  {role.sampleJobs.length > 0 && (
+                    <ul class="space-y-1 list-none p-0 m-0 pt-2 border-t border-[var(--border)] text-xs">
+                      {role.sampleJobs.slice(0, 2).map((job) => (
+                        <li class="truncate">
+                          <a
+                            href={job.hasDetailPage ? `/jobs/${job.slug}/` : job.applyUrl}
+                            target={job.hasDetailPage ? undefined : '_blank'}
+                            rel={job.hasDetailPage ? undefined : 'noopener noreferrer'}
+                            class="text-[var(--secondary)] no-underline hover:text-[var(--accent)]"
+                          >
+                            {job.title} &middot; <span class="text-[var(--muted)]">{job.company}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  {role.matchedCount > 0 ? (
+                    <a
+                      href={`/jobs/?q=${encodeURIComponent(role.searchQuery)}`}
+                      class="inline-flex items-center gap-1 font-medium text-[var(--accent)] no-underline hover:underline"
+                    >
+                      <span>View matched roles</span>
+                      <Icon name="arrow-right" size={13} />
+                    </a>
+                  ) : (
+                    <span class="text-[var(--muted)]">Live feeds</span>
+                  )}
+                  <div class="flex items-center gap-2 text-xs">
+                    <a href={linkedinQuery} target="_blank" rel="noopener noreferrer" class="text-[var(--link)] no-underline hover:underline inline-flex items-center gap-0.5">
+                      LinkedIn <Icon name="external-link" size={11} />
+                    </a>
+                    <span class="text-[var(--muted)]">&middot;</span>
+                    <a href={indeedQuery} target="_blank" rel="noopener noreferrer" class="text-[var(--link)] no-underline hover:underline inline-flex items-center gap-0.5">
+                      Indeed <Icon name="external-link" size={11} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {gIdx === 4 && <AdSlot placement="in-feed" />}
+      </div>
+    ))}
+  </section>
+
+  <script is:inline>
+    (function () {
+      var searchInput = document.getElementById('role-search');
+      var liveToggle = document.getElementById('role-live-toggle');
+      var status = document.getElementById('role-visible-count');
+      var trackBtns = document.querySelectorAll('.track-filter-btn');
+      var cards = document.querySelectorAll('.role-card');
+      var sections = document.querySelectorAll('.role-track-section');
+      var activeTrack = 'ALL';
+      var liveOnly = false;
+
+      function updateView() {
+        var q = (searchInput?.value || '').trim().toLowerCase();
+        var visibleTotal = 0;
+
+        cards.forEach(function (card) {
+          var matchTrack = activeTrack === 'ALL' || card.getAttribute('data-track') === activeTrack;
+          var matchLive = !liveOnly || card.getAttribute('data-has-jobs') === 'true';
+          var matchQ = !q || (card.getAttribute('data-search') || '').includes(q);
+          var show = matchTrack && matchLive && matchQ;
+          card.hidden = !show;
+          if (show) visibleTotal++;
+        });
+
+        sections.forEach(function (sec) {
+          var slug = sec.getAttribute('data-track-section');
+          var anyVisible = Array.from(sec.querySelectorAll('.role-card')).some(function (c) { return !c.hidden; });
+          sec.hidden = (activeTrack !== 'ALL' && slug !== activeTrack) || !anyVisible;
+        });
+
+        if (status) status.textContent = 'Showing ' + visibleTotal + ' of ' + cards.length + ' roles';
+      }
+
+      trackBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTrack = btn.getAttribute('data-track') || 'ALL';
+          trackBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          updateView();
+        });
+      });
+
+      liveToggle?.addEventListener('click', function () {
+        liveOnly = !liveOnly;
+        liveToggle.classList.toggle('is-active', liveOnly);
+        liveToggle.setAttribute('aria-pressed', liveOnly ? 'true' : 'false');
+        updateView();
+      });
+
+      searchInput?.addEventListener('input', updateView);
+    })();
+  </script>
+</BaseLayout>

@@ -7,8 +7,10 @@ interface Props {
 }
 
 const { job } = Astro.props;
-const ageDays = Math.max(0, Math.floor((Date.now() - new Date(job.publishedAt).getTime()) / 86400000));
+const ageDays = Math.max(0, Math.floor((Date.now() - new Date(job.publishedAt).getTime()) / 86400000) || 0);
 const ageLabel = ageDays === 0 ? 'Today' : ageDays === 1 ? '1d' : `${ageDays}d`;
+const detailHref = job.hasDetailPage !== false ? `/jobs/${job.slug}/` : job.applyUrl;
+const externalOnly = job.hasDetailPage === false;
 ---
 <article class="surface-panel surface-panel-interactive job-card-perf p-5 flex flex-col justify-between gap-4">
   <div class="space-y-3">
@@ -18,7 +20,12 @@ const ageLabel = ageDays === 0 ? 'Today' : ageDays === 1 ? '1d' : `${ageDays}d`;
           {job.company} &middot; <span class="tabular text-[var(--muted)]">{job.source}</span>
         </p>
         <h3 class="text-base font-semibold text-[var(--text)] mt-1 mb-0 leading-snug">
-          <a href={`/jobs/${job.slug}/`} class="no-underline text-inherit hover:text-[var(--accent)]">
+          <a
+            href={detailHref}
+            target={externalOnly ? '_blank' : undefined}
+            rel={externalOnly ? 'noopener noreferrer' : undefined}
+            class="no-underline text-inherit hover:text-[var(--accent)]"
+          >
             {job.title}
           </a>
         </h3>
@@ -68,17 +75,20 @@ const ageLabel = ageDays === 0 ? 'Today' : ageDays === 1 ? '1d' : `${ageDays}d`;
         data-job-title={job.title}
         data-job-company={job.company}
         data-job-slug={job.slug}
+        data-job-href={detailHref}
         aria-pressed="false"
       >
         <Icon name="bookmark" size={14} />
-        <span>Save</span>
+        <span class="save-label">Save</span>
       </button>
       <a
-        href={`/jobs/${job.slug}/`}
+        href={detailHref}
+        target={externalOnly ? '_blank' : undefined}
+        rel={externalOnly ? 'noopener noreferrer' : undefined}
         class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs !border-[var(--border-strong)]"
       >
-        <span>Details</span>
-        <Icon name="arrow-right" size={14} />
+        <span>{externalOnly ? 'Apply' : 'Details'}</span>
+        <Icon name={externalOnly ? 'external-link' : 'arrow-right'} size={14} />
       </a>
     </div>
   </div>

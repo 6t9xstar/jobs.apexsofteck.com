@@ -26,7 +26,7 @@ export const MONETAG: MonetagConfig = {
   metaVerificationToken: process.env.MONETAG_META_TOKEN ?? '',
   multitagZoneId: process.env.MONETAG_MULTITAG_ZONE ?? '',
   multitagDomain: process.env.MONETAG_MULTITAG_DOMAIN ?? 'nap5k.com',
-  pushZoneId: process.env.MONETAG_PUSH_ZONE ?? '',
+  pushZoneId: process.env.MONETAG_PUSH_ZONE ?? '12397855',
   pushDomain: process.env.MONETAG_PUSH_DOMAIN ?? '3nbf4.com',
   inPagePushZoneId: process.env.MONETAG_INPAGE_ZONE ?? '',
   inPagePushDomain: process.env.MONETAG_INPAGE_DOMAIN ?? 'psege.com',

@@ -8,6 +8,7 @@ import jobsBundle from '../../data/jobs.generated.json';
 import type { NormalizedJob } from '../../../scripts/sync-it-ecosystem';
 
 const jobs = (jobsBundle.jobs || []) as NormalizedJob[];
+const catalogTotal = (jobsBundle as { catalogTotal?: number }).catalogTotal || jobs.length;
 const sources = Object.keys(jobsBundle.sourceCounts || {});
 ---
 <BaseLayout
@@ -21,7 +22,9 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
 >
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
     <div class="space-y-2">
-      <p class="text-xs tabular text-[var(--muted)] m-0">{jobs.length} verified IT roles &middot; {sources.length} feeds</p>
+      <p class="text-xs tabular text-[var(--muted)] m-0">
+        {catalogTotal.toLocaleString()} synced IT roles ({jobs.length} full briefings) &middot; {sources.length} sources &middot; <a href="/roles/" class="text-[var(--link)] no-underline hover:underline">Explore 107 role tracks &rarr;</a>
+      </p>
       <h1 class="text-3xl font-semibold text-[var(--text)] m-0">Worldwide IT Jobs Directory</h1>
       <p class="text-sm text-[var(--secondary)] m-0 max-w-2xl">
         Filter live engineering, security, cloud, data, and IT operations positions by field, global region, and work mode.
@@ -78,9 +81,9 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
     <!-- Status + source bar -->
     <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted)]">
       <p id="results-status" role="status" aria-live="polite" class="m-0 font-medium text-[var(--text)] tabular">
-        Showing {Math.min(48, jobs.length)} of {jobs.length} roles
+        Showing {Math.min(48, jobs.length)} of {catalogTotal.toLocaleString()} synced roles
       </p>
-      <p class="m-0 tabular">Sources: {sources.join(' · ')}</p>
+      <p class="m-0 tabular">Sources: {sources.slice(0, 8).join(' · ')}{sources.length > 8 ? ` (+${sources.length - 8} more)` : ''}</p>
     </div>
 
     <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -88,8 +91,8 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
     </div>
 
     <div class="pt-2 text-center">
-      <button type="button" id="load-more-jobs" class="btn-secondary" hidden={jobs.length <= 48}>
-        Load remaining {Math.max(0, jobs.length - 48)} roles
+      <button type="button" id="load-more-jobs" class="btn-secondary" hidden={catalogTotal <= 48}>
+        Load more from {catalogTotal.toLocaleString()} roles
       </button>
     </div>
 
@@ -146,13 +149,17 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
         grid.innerHTML = list.map(function (job) {
           var fieldShort = (job.fieldName || '').split('&')[0].trim();
           var skillsText = (job.skills || []).slice(0, 5).join(' · ');
+          var hasPage = Boolean(job.hasDetailPage);
+          var primaryHref = hasPage ? ('/jobs/' + esc(job.slug) + '/') : esc(job.applyUrl);
+          var linkAttrs = hasPage ? '' : ' target="_blank" rel="noopener noreferrer"';
+          var ctaLabel = hasPage ? 'Details &rarr;' : 'Apply &nearr;';
           return '<article class="surface-panel surface-panel-interactive job-card-perf p-5 flex flex-col justify-between gap-4">' +
             '<div class="space-y-3">' +
               '<div class="flex items-start justify-between gap-3">' +
                 '<div class="min-w-0">' +
                   '<p class="text-xs text-[var(--secondary)] m-0 truncate">' + esc(job.company) + ' &middot; <span class="tabular text-[var(--muted)]">' + esc(job.source) + '</span></p>' +
                   '<h3 class="text-base font-semibold text-[var(--text)] mt-1 mb-0 leading-snug">' +
-                    '<a href="/jobs/' + esc(job.slug) + '/" class="no-underline text-inherit hover:text-[var(--accent)]">' + esc(job.title) + '</a>' +
+                    '<a href="' + primaryHref + '"' + linkAttrs + ' class="no-underline text-inherit hover:text-[var(--accent)]">' + esc(job.title) + '</a>' +
                   '</h3>' +
                 '</div>' +
                 '<span class="shrink-0 tabular text-xs px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--surface-alt)] text-[var(--secondary)]">' + esc(job.workMode) + '</span>' +
@@ -169,17 +176,22 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
             '<div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">' +
               '<span class="text-[var(--muted)]">' + esc(job.seniority) + '</span>' +
               '<div class="flex items-center gap-2">' +
-                '<button type="button" class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs save-job-btn" data-job-id="' + esc(job.id) + '" data-job-title="' + esc(job.title) + '" data-job-company="' + esc(job.company) + '" data-job-slug="' + esc(job.slug) + '">Save</button>' +
-                '<a href="/jobs/' + esc(job.slug) + '/" class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs !border-[var(--border-strong)]">Details &rarr;</a>' +
+                '<button type="button" class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs save-job-btn" data-job-id="' + esc(job.id) + '" data-job-title="' + esc(job.title) + '" data-job-company="' + esc(job.company) + '" data-job-slug="' + esc(job.slug) + '" data-job-href="' + primaryHref + '">Save</button>' +
+                '<a href="' + primaryHref + '"' + linkAttrs + ' class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs !border-[var(--border-strong)]">' + ctaLabel + '</a>' +
               '</div>' +
             '</div>' +
           '</article>';
         }).join('');
+        window.dispatchEvent(new CustomEvent('apex:saved-sync'));
       }
 
+      var currentLimit = 72;
+
       async function applyFilters(limitSlice) {
+        currentLimit = limitSlice;
         var all = await ensureJobsLoaded();
         var q = (qInput?.value || '').trim().toLowerCase();
+        var terms = q ? q.split(/\s+/).filter(Boolean) : [];
         var field = fieldSelect?.value || '';
         var region = regionSelect?.value || '';
         var mode = modeSelect?.value || '';
@@ -188,17 +200,21 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
           if (field && j.fieldSlug !== field) return false;
           if (region && j.regionSlug !== region) return false;
           if (mode && j.workMode !== mode) return false;
-          if (q) {
-            var blob = (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + j.fieldName).toLowerCase();
-            if (!blob.includes(q)) return false;
+          if (terms.length) {
+            var blob = (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + j.fieldName + ' ' + (j.excerpt || '')).toLowerCase();
+            if (!blob.includes(q) && !terms.every(function (t) { return blob.includes(t); })) return false;
           }
           return true;
         });
 
-        var sliced = limitSlice ? filtered.slice(0, limitSlice) : filtered;
+        var sliced = filtered.slice(0, currentLimit);
         renderCards(sliced);
-        if (status) status.textContent = 'Showing ' + sliced.length + ' of ' + filtered.length + ' matching roles';
-        if (loadMoreBtn) loadMoreBtn.hidden = sliced.length >= filtered.length;
+        if (status) status.textContent = 'Showing ' + sliced.length.toLocaleString() + ' of ' + filtered.length.toLocaleString() + ' matching roles';
+        if (loadMoreBtn) {
+          loadMoreBtn.hidden = sliced.length >= filtered.length;
+          var remaining = Math.max(0, filtered.length - sliced.length);
+          loadMoreBtn.textContent = 'Load more (' + remaining.toLocaleString() + ' remaining)';
+        }
       }
 
       var params = new URLSearchParams(window.location.search);
@@ -216,7 +232,7 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
       fieldSelect?.addEventListener('change', function () { applyFilters(72); });
       regionSelect?.addEventListener('change', function () { applyFilters(72); });
       modeSelect?.addEventListener('change', function () { applyFilters(72); });
-      loadMoreBtn?.addEventListener('click', function () { applyFilters(0); });
+      loadMoreBtn?.addEventListener('click', function () { applyFilters(currentLimit + 96); });
       resetBtn?.addEventListener('click', function () {
         setTimeout(function () { applyFilters(48); }, 10);
       });
@@ -231,10 +247,13 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
             return;
           }
           box.innerHTML = '<ul class="space-y-2 list-none p-0 m-0">' + saved.map(function (s) {
+            var targetHref = esc(s.href || ('/jobs/' + (s.slug || '') + '/'));
+            var isExt = targetHref.startsWith('http');
+            var extAttr = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
             return '<li class="flex items-center justify-between p-3 rounded-lg border border-[var(--border)] bg-[var(--surface-alt)]">' +
-              '<div><a href="/jobs/' + esc(s.slug) + '/" class="font-medium text-[var(--text)] no-underline hover:text-[var(--accent)]">' + esc(s.title) + '</a>' +
+              '<div><a href="' + targetHref + '"' + extAttr + ' class="font-medium text-[var(--text)] no-underline hover:text-[var(--accent)]">' + esc(s.title) + '</a>' +
               '<p class="text-xs text-[var(--muted)] m-0">' + esc(s.company) + '</p></div>' +
-              '<a href="/jobs/' + esc(s.slug) + '/" class="btn-secondary !min-block-size-[32px] !px-2.5 text-xs">View</a>' +
+              '<a href="' + targetHref + '"' + extAttr + ' class="btn-secondary !min-block-size-[32px] !px-2.5 text-xs">View</a>' +
             '</li>';
           }).join('') + '</ul>';
         } catch (e) {}

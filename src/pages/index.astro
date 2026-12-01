@@ -13,6 +13,7 @@ import type { NormalizedJob, NormalizedRepo } from '../../scripts/sync-it-ecosys
 import type { IconName } from '../components/Icon.astro';
 
 const jobs = (jobsBundle.jobs || []) as NormalizedJob[];
+const catalogTotal = (jobsBundle as { catalogTotal?: number }).catalogTotal || jobs.length;
 const repos = (reposBundle.repos || []) as NormalizedRepo[];
 const repoMap = new Map(repos.map((r) => [r.fullName, r]));
 
@@ -85,7 +86,7 @@ const faqSchema = {
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-5">
           <p class="text-xs tabular text-[var(--muted)] m-0">
-            Updated {syncedLabel} &middot; {jobs.length} live IT roles &middot; {repos.length} GitHub skill repos
+            Updated {syncedLabel} &middot; {catalogTotal.toLocaleString()} synced IT roles &middot; {repos.length} GitHub skill repos
           </p>
 
           <h1 class="text-3xl sm:text-5xl font-semibold text-[var(--text)] leading-[1.08] m-0">
@@ -108,12 +109,16 @@ const faqSchema = {
               />
               <button type="submit" class="btn-primary !min-block-size-[44px]">
                 <Icon name="search" size={16} />
-                <span>Search {jobs.length} jobs</span>
+                <span>Search {catalogTotal.toLocaleString()} jobs</span>
               </button>
             </form>
           </search>
 
           <div class="flex flex-wrap items-center gap-4 pt-1 text-sm">
+            <a href="/roles/" class="text-[var(--accent)] font-medium no-underline hover:underline inline-flex items-center gap-1.5">
+              <span>107 IT Roles Matrix</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
             <a href="/compare/" class="text-[var(--text)] font-medium no-underline hover:text-[var(--accent)] inline-flex items-center gap-1.5">
               <span>Explore Star Compare</span>
               <Icon name="arrow-right" size={15} />
@@ -137,8 +142,8 @@ const faqSchema = {
     <div class="hairline-grid grid-cols-2 lg:grid-cols-4">
       <div class="hairline-cell space-y-1">
         <p class="text-xs text-[var(--muted)] m-0">Verified open roles</p>
-        <p class="text-2xl sm:text-3xl font-semibold tabular text-[var(--text)] m-0">{jobs.length}</p>
-        <p class="text-xs text-[var(--secondary)] m-0">Across 7 live global feeds</p>
+        <p class="text-2xl sm:text-3xl font-semibold tabular text-[var(--text)] m-0">{catalogTotal.toLocaleString()}</p>
+        <p class="text-xs text-[var(--secondary)] m-0">Across 107 specialized IT role tracks</p>
       </div>
       <div class="hairline-cell space-y-1">
         <p class="text-xs text-[var(--muted)] m-0">IT disciplines tracked</p>

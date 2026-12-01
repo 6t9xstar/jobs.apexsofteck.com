@@ -4,7 +4,9 @@ import path from 'node:path';
 import { IT_FIELDS, GLOBAL_REGIONS, JOB_PLATFORMS, CERTIFICATION_TRACKS } from '../src/data/taxonomy';
 import { EDITORIAL_ARTICLES } from '../src/data/articles';
 import { COMPARE_SUITES } from '../src/data/compares';
+import { IT_ROLES, ROLE_TRACKS } from '../src/data/roles';
 import jobsBundle from '../src/data/jobs.generated.json';
+import rolesBundle from '../src/data/roles.generated.json';
 import reposBundle from '../src/data/repos.generated.json';
 import companiesBundle from '../src/data/companies.generated.json';
 
@@ -12,15 +14,20 @@ const ROOT = path.resolve(import.meta.dir, '..');
 const DIST = path.join(ROOT, 'dist');
 
 describe('ApexSofteck Jobs Data & Taxonomy Integrity', () => {
-  test('covers all 12 IT career disciplines and global regions', () => {
+  test('covers all 12 IT career disciplines, 14 tracks, 107 roles, and global regions', () => {
     expect(IT_FIELDS.length).toBe(12);
+    expect(ROLE_TRACKS.length).toBe(14);
+    expect(IT_ROLES.length).toBe(107);
+    expect(rolesBundle.roles.length).toBe(107);
     expect(GLOBAL_REGIONS.length).toBe(7);
     expect(JOB_PLATFORMS.length).toBeGreaterThanOrEqual(25);
     expect(CERTIFICATION_TRACKS.length).toBeGreaterThanOrEqual(6);
   });
 
-  test('synced live IT jobs dataset contains valid multi-source jobs', () => {
-    expect(jobsBundle.jobs.length).toBeGreaterThan(50);
+  test('synced live IT jobs + CSV catalog contains valid multi-source jobs with zero HTML excerpts', () => {
+    const publicCatalog = JSON.parse(readFileSync(path.join(ROOT, 'public/api/jobs.json'), 'utf8'));
+    expect(publicCatalog.jobs.length).toBeGreaterThan(1500);
+    expect(jobsBundle.jobs.length).toBeGreaterThanOrEqual(300);
     const slugs = new Set<string>();
     for (const job of jobsBundle.jobs) {
       expect(job.title.length).toBeGreaterThan(2);
@@ -54,6 +61,7 @@ describe('Built Static Dist Verification', () => {
     const required = [
       'index.html',
       'jobs/index.html',
+      'roles/index.html',
       'compare/index.html',
       'compare/ai-agent-frameworks/index.html',
       'fields/index.html',
@@ -102,9 +110,15 @@ describe('Built Static Dist Verification', () => {
     expect(html).toContain('github');
   });
 
-  test('sitemap-images.xml contains Google image schema tags', () => {
+  test('sitemap-images.xml contains Google image schema tags and sw.js configures Monetag zone 12397855', () => {
     const xml = readFileSync(path.join(DIST, 'sitemap-images.xml'), 'utf8');
     expect(xml).toContain('http://www.google.com/schemas/sitemap-image/1.1');
     expect(xml).toContain('og-default.webp');
+    const sw = readFileSync(path.join(DIST, 'sw.js'), 'utf8');
+    expect(sw).toContain('12397855');
+    expect(sw).toContain('3nbf4.com');
+    const rolesHtml = readFileSync(path.join(DIST, 'roles/index.html'), 'utf8');
+    expect(rolesHtml).toContain('Deep Tech, Hardware &amp; Telecom');
+    expect(rolesHtml).toContain('Quantum Computing Researcher');
   });
 });

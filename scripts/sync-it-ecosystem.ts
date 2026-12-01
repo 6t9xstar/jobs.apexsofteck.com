@@ -1,8 +1,9 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { IT_FIELDS, GLOBAL_REGIONS, SEED_REPOS } from '../src/data/taxonomy';
 import { COMPARE_SUITES } from '../src/data/compares';
+import { IT_ROLES } from '../src/data/roles';
 
 export interface NormalizedJob {
   id: string;
@@ -20,10 +21,11 @@ export interface NormalizedJob {
   salary: string;
   skills: string[];
   excerpt: string;
-  source: 'Remotive' | 'Arbeitnow' | 'Himalayas' | 'Jobicy' | 'RemoteOK' | 'WeWorkRemotely' | 'HackerNews' | 'GitHub Jobs';
+  source: string;
   applyUrl: string;
   publishedAt: string;
   visaFriendly?: boolean;
+  hasDetailPage?: boolean;
 }
 
 export interface NormalizedRepo {
@@ -200,6 +202,8 @@ async function fetchRemotive(): Promise<NormalizedJob[]> {
     'https://remotive.com/api/remote-jobs?category=qa&limit=15',
     'https://remotive.com/api/remote-jobs?category=design&limit=15',
     'https://remotive.com/api/remote-jobs?category=product&limit=15',
+    'https://remotive.com/api/remote-jobs?category=project-management&limit=20',
+    'https://remotive.com/api/remote-jobs?category=marketing&limit=15',
   ];
   const pages = await Promise.all(urls.map((u) => fetchJson<{ jobs?: any[] }>(u)));
   const combined = pages.flatMap((p) => p?.jobs || []);
@@ -231,9 +235,10 @@ async function fetchRemotive(): Promise<NormalizedJob[]> {
 }
 
 async function fetchArbeitnow(): Promise<NormalizedJob[]> {
-  const data = await fetchJson<{ data?: any[] }>('https://www.arbeitnow.com/api/job-board-api');
-  if (!data?.data) return [];
-  return data.data.slice(0, 65).map((j, idx) => {
+  const pages = await Promise.all([1, 2, 3, 4, 5].map((p) => fetchJson<{ data?: any[] }>(`https://www.arbeitnow.com/api/job-board-api?page=${p}`)));
+  const rows = pages.flatMap((p) => p?.data || []);
+  if (!rows.length) return [];
+  return rows.slice(0, 260).map((j, idx) => {
     const desc = stripHtml(j.description || '');
     const tags = Array.isArray(j.tags) ? j.tags : [];
     const field = classifyField(j.title, '', desc, tags);
@@ -556,28 +561,322 @@ async function fetchRemoteCompanies(): Promise<RemoteCompany[]> {
   return companies.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-const NON_IT_TITLE_RE = /\b(account executive|account manager|sales manager|sales representative|inside sales|business development|patient care|patient success|commercial counsel|legal counsel|paralegal|bookkeeper|accountant|payroll|nurse|therapist|recruiter|talent acquisition|talent operations|copywriter|writer|content creator|content reviewer|social media|executive assistant|office assistant|operations assistant|customer service representative|customer support specialist|appointment setter|telemarketer|logistics analyst|research director|pricing)\b/i;
-const IT_TITLE_SIGNAL_RE = /\b(engineer|developer|programmer|architect|devops|sre|security|cyber|appsec|infosec|pentest|soc\b|threat intelligence|sysadmin|network|linux|database|dba|data scientist|data engineer|data analyst|analytics engineer|business intelligence|power bi|cloud|aws|azure|gcp|kubernetes|qa\b|sdet|tester|product designer|ui\/ux|ux\b|mobile|ios|android|flutter|frontend|backend|full[\s-]?stack|ai\b|ml\b|mlops|machine learning|applied scientist|llm|sap\b|erp\b|salesforce|shopify|wordpress|it support|service desk|helpdesk|embedded|firmware|blockchain|web3|solidity|rust|golang|python|typescript|react|scrum|devrel|tech lead|solution engineer|solutions architect|forward deployed|cto\b|vp of engineering)\b/i;
+const NON_IT_TITLE_RE = /\b(account executive|account manager|sales manager|sales representative|inside sales|business development|patient care|patient success|commercial counsel|legal counsel|paralegal|bookkeeper|accountant|payroll|nurse|therapist|recruiter|talent acquisition|talent operations|copywriter|social media|executive assistant|office assistant|operations assistant|customer service representative|appointment setter|telemarketer|logistics analyst)\b/i;
+const IT_TITLE_SIGNAL_RE = /\b(engineer|developer|programmer|architect|devops|sre|security|cyber|appsec|infosec|pentest|soc\b|threat intelligence|forensic|malware|cryptograph|sysadmin|network|linux|database|dba|data scientist|data engineer|data analyst|data architect|big data|etl\b|analytics engineer|business intelligence|power bi|cloud|aws|azure|gcp|kubernetes|qa\b|sdet|tester|quality assurance|product designer|product manager|project manager|program manager|ui\/ux|ux\b|ui\b|web design|mobile|ios|android|flutter|frontend|backend|full[\s-]?stack|ai\b|ml\b|mlops|machine learning|applied scientist|llm|prompt|safeguards|robotics|quantum|sap\b|erp\b|crm\b|salesforce|shopify|wordpress|sharepoint|mainframe|cobol|rpa\b|no-code|low-code|it support|service desk|help ?desk|desktop support|noc\b|data center|technical support|technical writer|it audit|it compliance|it asset|it operations|it consultant|it director|it procurement|accessibility|embedded|firmware|fpga|asic|vlsi|hardware|telecom|voip|storage|virtualization|blockchain|web3|solidity|rust|golang|python|typescript|react|scrum|devrel|developer advocate|tech lead|solution engineer|solutions architect|forward deployed|customer success engineer|seo\b|martech|cto\b|cio\b|ciso\b|vp of engineering|engineering manager)\b/i;
 
 function isRelevantItJob(job: NormalizedJob): boolean {
   const t = job.title || '';
-  if (NON_IT_TITLE_RE.test(t) && !/\b(engineer|developer|architect|devops|sre|dba|sysadmin)\b/i.test(t)) return false;
-  return IT_TITLE_SIGNAL_RE.test(t) || job.source === 'GitHub Jobs';
+  if (NON_IT_TITLE_RE.test(t) && !/\b(engineer|developer|architect|devops|sre|dba|sysadmin|security|it\b)\b/i.test(t)) return false;
+  return IT_TITLE_SIGNAL_RE.test(t) || job.source === 'GitHub Jobs' || job.id.startsWith('csv-asj-');
 }
 
-function dedupeAndBalanceJobs(allJobs: NormalizedJob[]): NormalizedJob[] {
+function parseCsvRows(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQ = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQ = true;
+    } else if (ch === ',') {
+      row.push(field);
+      field = '';
+    } else if (ch === '\r') {
+      // ignore CR
+    } else if (ch === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+const CSV_FIELD_MAP: Record<string, string> = {
+  'Software Engineering': 'software-engineering',
+  'Web Development': 'software-engineering',
+  'Mobile Development': 'mobile-development',
+  'Data Science & Analytics': 'data-bi',
+  'Artificial Intelligence & Machine Learning': 'ai-ml',
+  'Cloud Computing': 'cloud-computing',
+  'DevOps & Site Reliability Engineering': 'devops-sre',
+  Cybersecurity: 'cybersecurity',
+  'Network Engineering & Infrastructure': 'networking-sysadmin',
+  'IT Support & Systems Administration': 'enterprise-emerging',
+  'Quality Assurance & Software Testing': 'qa-testing',
+  'UI/UX Design': 'ui-ux-product',
+};
+
+function cleanCsvDate(rawDate: string, syncedFallback: string): string {
+  const v = (rawDate || '').trim();
+  if (/^\d{9,11}$/.test(v)) {
+    const ms = Number(v) * 1000;
+    if (!Number.isNaN(ms)) return new Date(ms).toISOString();
+  }
+  const isoMatch = v.match(/\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?)?/);
+  if (isoMatch) {
+    const d = new Date(isoMatch[0]);
+    if (!Number.isNaN(d.getTime())) return d.toISOString();
+  }
+  const fb = new Date(syncedFallback || Date.now());
+  return Number.isNaN(fb.getTime()) ? new Date().toISOString() : fb.toISOString();
+}
+
+function cleanCsvWorkMode(rawMode: string, loc: string): 'Remote' | 'Hybrid' | 'Onsite' {
+  const hay = `${rawMode} ${loc}`.toLowerCase();
+  if (hay.includes('remote') || hay.includes('anywhere') || hay.includes('worldwide')) return 'Remote';
+  if (hay.includes('hybrid')) return 'Hybrid';
+  return 'Onsite';
+}
+
+function cleanCsvEmployment(rawEmp: string): string {
+  const v = (rawEmp || '').trim();
+  if (!v || /^not (stated|listed|shown)$/i.test(v)) return 'Full-Time';
+  if (v.startsWith('[') && v.endsWith(']')) {
+    const items = v
+      .slice(1, -1)
+      .split(',')
+      .map((s) => s.replace(/^[\s'"]+|[\s'"]+$/g, '').trim())
+      .filter(Boolean)
+      .map((s) => s.charAt(0).toUpperCase() + s.slice(1));
+    return items.slice(0, 2).join(' · ') || 'Full-Time';
+  }
+  return v.slice(0, 48);
+}
+
+function cleanCsvSkills(rawSkills: string, title: string): string[] {
+  const parts = (rawSkills || '')
+    .split(/[;,]/)
+    .map((s) => s.trim())
+    .filter((s) => s && !/^not (listed|stated|shown)$/i.test(s) && s.length <= 30)
+    .map((s) => s.replace(/-(Engineer|Developer|Architect)$/i, '').replace(/-/g, ' ').trim());
+  const deduped = Array.from(new Set(parts)).slice(0, 6);
+  return deduped.length ? deduped : extractSkills(title);
+}
+
+async function fetchWorkingNomads(): Promise<NormalizedJob[]> {
+  const items = await fetchJson<any[]>('https://www.workingnomads.com/api/exposed_jobs/');
+  if (!Array.isArray(items)) return [];
+  return items.slice(0, 45).map((j, idx) => {
+    const desc = stripHtml(j.description || '');
+    const tags = String(j.tags || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const field = classifyField(j.title || '', j.category_name || '', desc, tags);
+    const loc = String(j.location || 'Worldwide Remote').trim() || 'Worldwide Remote';
+    const region = classifyRegion(loc);
+    return {
+      id: `wn-${idx}-${slugify(j.title || '').slice(0, 18)}`,
+      slug: `${slugify(j.title || '')}-${slugify(j.company_name || 'remote')}-wn${idx}`,
+      title: stripHtml(j.title || ''),
+      company: stripHtml(j.company_name || 'Remote Company'),
+      fieldSlug: field.slug,
+      fieldName: field.name,
+      regionSlug: region.slug,
+      location: loc,
+      workMode: 'Remote',
+      employmentType: 'Full-Time',
+      seniority: inferSeniority(j.title || ''),
+      salary: 'Competitive',
+      skills: extractSkills(`${j.title} ${desc}`, tags),
+      excerpt: desc.slice(0, 220) + (desc.length > 220 ? '...' : ''),
+      source: 'WorkingNomads',
+      applyUrl: j.url || 'https://www.workingnomads.com/jobs',
+      publishedAt: j.pub_date ? new Date(j.pub_date).toISOString() : new Date().toISOString(),
+    };
+  }).filter((j) => j.title && j.applyUrl.startsWith('http'));
+}
+
+async function fetchCsvArchiveJobs(): Promise<NormalizedJob[]> {
+  const csvDir = path.join(ROOT, 'jobs');
+  let files: string[] = [];
+  try {
+    files = (await readdir(csvDir)).filter((f) => f.toLowerCase().endsWith('.csv')).sort();
+  } catch {
+    return [];
+  }
+
+  const jobs: NormalizedJob[] = [];
+  for (const file of files) {
+    const isCuratedTop120 = file.includes('120');
+    const raw = await readFile(path.join(csvDir, file), 'utf8');
+    const rows = parseCsvRows(raw);
+    if (rows.length < 2) continue;
+    const hdr = rows[0].map((h) => h.trim());
+    const col = (name: string) => hdr.indexOf(name);
+
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (r.length < hdr.length) continue;
+    const get = (name: string) => stripHtml(r[col(name)] || '');
+
+    const idRaw = get('id') || `row-${i}`;
+    const title = get('job_title');
+    const company = get('company') || 'Global Tech Employer';
+    const csvField = get('field');
+    const location = get('location').replace(/^not stated$/i, 'Global Remote') || 'Global Remote';
+    const applyUrl = (r[col('apply_link')] || '').trim();
+    if (!title || !applyUrl.startsWith('http')) continue;
+
+    const rawSkills = get('key_skills');
+    const skills = cleanCsvSkills(rawSkills, title);
+    const rawSalary = get('salary');
+    const salary = !rawSalary || /^not (listed|stated|shown)$/i.test(rawSalary) ? 'Competitive' : rawSalary.slice(0, 56);
+    const workMode = cleanCsvWorkMode(get('work_mode'), location);
+    const employmentType = cleanCsvEmployment(get('employment_type'));
+    const source = get('source') || 'ApexSofteck CSV';
+    const publishedAt = cleanCsvDate(get('posted_date'), get('synced_date'));
+
+    const mappedSlug = CSV_FIELD_MAP[csvField] || 'software-engineering';
+    const inferredField = classifyField(title, csvField, rawSkills, skills);
+    const fieldObj = IT_FIELDS.find((f) => f.slug === (inferredField.slug !== IT_FIELDS[0].slug ? inferredField.slug : mappedSlug)) || inferredField;
+    const region = classifyRegion(location);
+
+    const prefix = isCuratedTop120 ? 'csv-asj' : 'csv-arc';
+    jobs.push({
+      id: `${prefix}-${idRaw.toLowerCase()}`,
+      slug: `${slugify(title).slice(0, 44)}-${slugify(company).slice(0, 20)}-${prefix}-${i}`,
+      title,
+      company,
+      fieldSlug: fieldObj.slug,
+      fieldName: fieldObj.name,
+      regionSlug: region.slug,
+      location,
+      workMode,
+      employmentType,
+      seniority: inferSeniority(title),
+      salary,
+      skills,
+      excerpt: `${title} at ${company} (${location}). ${skills.length ? `Key stack: ${skills.slice(0, 4).join(', ')}.` : fieldObj.summary}`.slice(0, 180),
+      source,
+      applyUrl,
+      publishedAt,
+      visaFriendly: /visa|relocation|blue card|sponsor/i.test(`${title} ${location}`),
+    });
+  }
+  }
+  return jobs;
+}
+
+function dedupeAndBalanceJobs(allJobs: NormalizedJob[]): {
+  allCatalog: NormalizedJob[];
+  detailJobs: NormalizedJob[];
+  roleStats: {
+    slug: string;
+    title: string;
+    track: string;
+    fieldSlug: string;
+    matchedCount: number;
+    sampleJobs: {
+      slug: string;
+      title: string;
+      company: string;
+      location: string;
+      workMode: string;
+      salary: string;
+      applyUrl: string;
+      source: string;
+      hasDetailPage: boolean;
+    }[];
+  }[];
+} {
   const seen = new Set<string>();
+  const usedSlugs = new Set<string>();
   const unique: NormalizedJob[] = [];
+
   for (const job of allJobs) {
     if (!job.title || !job.applyUrl || !isRelevantItJob(job)) continue;
     const key = `${job.title.toLowerCase().slice(0, 48)}::${job.company.toLowerCase().slice(0, 28)}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    unique.push(job);
+
+    let safeSlug = job.slug || slugify(`${job.title}-${job.company}`);
+    let counter = 2;
+    while (usedSlugs.has(safeSlug)) {
+      safeSlug = `${job.slug.slice(0, 62)}-${counter++}`;
+    }
+    usedSlugs.add(safeSlug);
+
+    unique.push({ ...job, slug: safeSlug, hasDetailPage: false });
   }
-  return unique
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .slice(0, 260);
+
+  unique.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+  const pickedIds = new Set<string>();
+  const pick = (job: NormalizedJob | undefined) => {
+    if (!job || pickedIds.has(job.id) || pickedIds.size >= 360) return;
+    pickedIds.add(job.id);
+    job.hasDetailPage = true;
+  };
+
+  for (const j of unique) {
+    if (j.id.startsWith('csv-asj-')) pick(j);
+  }
+
+  for (const role of IT_ROLES) {
+    const hits = unique.filter((j) => {
+      const hay = `${j.title} ${j.skills.join(' ')} ${j.excerpt}`.toLowerCase();
+      return role.matchTerms.some((t) => hay.includes(t));
+    });
+    for (const h of hits.slice(0, 2)) pick(h);
+  }
+
+  for (const j of unique) {
+    if (pickedIds.size >= 360) break;
+    pick(j);
+  }
+
+  const roleStats = IT_ROLES.map((role) => {
+    const matches = unique.filter((j) => {
+      const hay = `${j.title} ${j.skills.join(' ')}`.toLowerCase();
+      return role.matchTerms.some((t) => hay.includes(t));
+    });
+    const ordered = [
+      ...matches.filter((m) => m.hasDetailPage),
+      ...matches.filter((m) => !m.hasDetailPage),
+    ];
+    return {
+      slug: role.slug,
+      title: role.title,
+      track: role.track,
+      fieldSlug: role.fieldSlug,
+      matchedCount: matches.length,
+      sampleJobs: ordered.slice(0, 6).map((j) => ({
+        slug: j.slug,
+        title: j.title,
+        company: j.company,
+        location: j.location,
+        workMode: j.workMode,
+        salary: j.salary,
+        applyUrl: j.applyUrl,
+        source: j.source,
+        hasDetailPage: Boolean(j.hasDetailPage),
+      })),
+    };
+  });
+
+  const detailJobs = unique.filter((j) => j.hasDetailPage);
+  const allCatalog = [
+    ...detailJobs,
+    ...unique.filter((j) => !j.hasDetailPage),
+  ];
+
+  return { allCatalog, detailJobs, roleStats };
 }
 
 async function readFallback<T>(filePath: string): Promise<T | null> {
@@ -593,28 +892,44 @@ async function main() {
   await mkdir(DATA_DIR, { recursive: true });
   await mkdir(PUBLIC_API_DIR, { recursive: true });
 
-  console.log('Syncing global IT job APIs & GitHub repositories...');
-  const [remotive, arbeitnow, himalayas, jobicy, remoteok, wwr, ghJobs, repos, companies] = await Promise.all([
+  console.log('Syncing global IT job APIs, CSV archives & GitHub repositories...');
+  const [remotive, arbeitnow, himalayas, jobicy, remoteok, wwr, wnJobs, ghJobs, csvJobs, repos, companies] = await Promise.all([
     fetchRemotive(),
     fetchArbeitnow(),
     fetchHimalayas(),
     fetchJobicy(),
     fetchRemoteOK(),
     fetchWeWorkRemotely(),
+    fetchWorkingNomads(),
     fetchGitHubJobs(),
+    fetchCsvArchiveJobs(),
     fetchGitHubRepos(),
     fetchRemoteCompanies(),
   ]);
 
-  let jobs = dedupeAndBalanceJobs([...himalayas, ...remotive, ...arbeitnow, ...jobicy, ...remoteok, ...wwr, ...ghJobs]);
+  let { allCatalog, detailJobs, roleStats } = dedupeAndBalanceJobs([
+    ...csvJobs,
+    ...himalayas,
+    ...remotive,
+    ...arbeitnow,
+    ...jobicy,
+    ...remoteok,
+    ...wwr,
+    ...wnJobs,
+    ...ghJobs,
+  ]);
 
   const jobsOutPath = path.join(DATA_DIR, 'jobs.generated.json');
+  const rolesOutPath = path.join(DATA_DIR, 'roles.generated.json');
   const reposOutPath = path.join(DATA_DIR, 'repos.generated.json');
   const companiesOutPath = path.join(DATA_DIR, 'companies.generated.json');
 
-  if (jobs.length === 0 && SAFE_MODE) {
+  if (detailJobs.length === 0 && SAFE_MODE) {
     const existing = await readFallback<{ jobs: NormalizedJob[] }>(jobsOutPath);
-    if (existing?.jobs?.length) jobs = existing.jobs;
+    if (existing?.jobs?.length) {
+      detailJobs = existing.jobs;
+      allCatalog = existing.jobs;
+    }
   }
 
   let finalCompanies = companies;
@@ -624,25 +939,34 @@ async function main() {
   }
 
   const syncedAt = new Date().toISOString();
-  const sourceCounts = jobs.reduce<Record<string, number>>((acc, j) => {
+  const sourceCounts = allCatalog.reduce<Record<string, number>>((acc, j) => {
     acc[j.source] = (acc[j.source] || 0) + 1;
     return acc;
   }, {});
 
-  await writeFile(jobsOutPath, JSON.stringify({ syncedAt, total: jobs.length, sourceCounts, jobs }, null, 2));
+  await writeFile(
+    jobsOutPath,
+    JSON.stringify({ syncedAt, total: detailJobs.length, catalogTotal: allCatalog.length, sourceCounts, jobs: detailJobs }, null, 2)
+  );
+  await writeFile(
+    rolesOutPath,
+    JSON.stringify({ syncedAt, totalRoles: roleStats.length, catalogTotal: allCatalog.length, roles: roleStats }, null, 2)
+  );
   await writeFile(reposOutPath, JSON.stringify({ syncedAt, total: repos.length, repos }, null, 2));
   await writeFile(companiesOutPath, JSON.stringify({ syncedAt, total: finalCompanies.length, companies: finalCompanies }, null, 2));
 
   await writeFile(
     path.join(PUBLIC_API_DIR, 'jobs.json'),
-    JSON.stringify({ syncedAt, total: jobs.length, sourceCounts, jobs })
+    JSON.stringify({ syncedAt, total: allCatalog.length, detailCount: detailJobs.length, sourceCounts, jobs: allCatalog })
   );
   await writeFile(
     path.join(PUBLIC_API_DIR, 'repos.json'),
     JSON.stringify({ syncedAt, total: repos.length, repos })
   );
 
-  console.log(`Synced ${jobs.length} jobs across sources:`, sourceCounts);
+  const matchedRolesCount = roleStats.filter((r) => r.matchedCount > 0).length;
+  console.log(`Synced ${allCatalog.length} catalog jobs (${detailJobs.length} detail pages) across ${Object.keys(sourceCounts).length} sources.`);
+  console.log(`Matched ${matchedRolesCount}/${roleStats.length} requested specialized IT roles.`);
   console.log(`Synced ${repos.length} GitHub skill repos & ${finalCompanies.length} remote companies.`);
 }
 
