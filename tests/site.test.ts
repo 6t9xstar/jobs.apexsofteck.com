@@ -26,6 +26,7 @@ describe('ApexSofteck Jobs Data & Taxonomy Integrity', () => {
       expect(job.applyUrl.startsWith('http')).toBe(true);
       expect(slugs.has(job.slug)).toBe(false);
       expect(job.title.toLowerCase()).not.toContain('patient care advocate');
+      expect(job.excerpt).not.toMatch(/<(img|ul|li|p|div|strong|a)\b/i);
       slugs.add(job.slug);
     }
   });

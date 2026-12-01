@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T19:10:14.306Z",
+  "syncedAt": "2026-12-01T19:16:45.595Z",
   "total": 119,
   "sourceCounts": {
     "GitHub Jobs": 38,
@@ -28,7 +28,7 @@
       "excerpt": "Android Software Developer - Lyft Urban Solutions at Lyft (Montréal, Canada), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://app.careerpuck.com/job-board/lyft/job/8950102002?gh_jid=8950102002",
-      "publishedAt": "2026-12-01T19:10:13.586Z"
+      "publishedAt": "2026-12-01T19:16:42.396Z"
     },
     {
       "id": "gh-37-nvidia",
@@ -47,7 +47,7 @@
       "excerpt": "Software QA Engineer - DOCA Host at NVIDIA (Hebron, Palestinian Territory +1), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://nvidia.wd5.myworkdayjobs.com/en-US/nvidiaexternalcareersite/job/Palestine-Rawabi/Software-QA-Engineer--DOCA-Host_JR2029966",
-      "publishedAt": "2026-12-01T19:10:13.586Z"
+      "publishedAt": "2026-12-01T19:16:42.396Z"
     },
     {
       "id": "gh-38-microsoft",
@@ -66,7 +66,7 @@
       "excerpt": "Cloud Solutions Architect - Entry Level at Microsoft (Bucharest, Romania), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://apply.careers.microsoft.com/careers/job/1970393557074809",
-      "publishedAt": "2026-12-01T19:10:13.586Z"
+      "publishedAt": "2026-12-01T19:16:42.396Z"
     },
     {
       "id": "gh-39-amazon",
@@ -87,7 +87,7 @@
       "excerpt": "Software Development Engineer - AWS Forward Deployed Engineering at Amazon (Seoul, South Korea), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.amazon.jobs/jobs/10603982/apply",
-      "publishedAt": "2026-12-01T19:10:13.586Z"
+      "publishedAt": "2026-12-01T19:16:42.396Z"
     },
     {
       "id": "gh-40-microsoft",
@@ -106,7 +106,7 @@
       "excerpt": "Cloud Solution Architect - Entry Level at Microsoft (Bucharest, Romania), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://apply.careers.microsoft.com/careers/job/1970393557054132",
-      "publishedAt": "2026-12-01T19:10:13.586Z"
+      "publishedAt": "2026-12-01T19:16:42.396Z"
     },
     {
       "id": "gh-42-nvidia",
@@ -125,7 +125,7 @@
       "excerpt": "AI Computing Software Developer - New College Graduate 2027 at NVIDIA (Taipei, Taiwan), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://nvidia.wd5.myworkdayjobs.com/en-US/nvidiaexternalcareersite/job/Taiwan-Taipei/AI-Computing-Software-Developer---New-College-Graduate-2027_JR2029372",
-      "publishedAt": "2026-12-01T19:10:13.586Z"
+      "publishedAt": "2026-12-01T19:16:42.396Z"
     },
     {
       "id": "gh-43-amazon",
@@ -144,125 +144,7 @@
       "excerpt": "DevOps Apprentice - Thames Valley Locations - 24 Months Fixed Term Contract at Amazon (United Kingdom), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.amazon.jobs/jobs/10598582/apply",
-      "publishedAt": "2026-12-01T19:10:13.586Z"
-    },
-    {
-      "id": "gh-29-google",
-      "slug": "software-engineer-ii-ai-security-google-gh29",
-      "title": "Software Engineer II - AI Security",
-      "company": "Google",
-      "fieldSlug": "software-engineering",
-      "fieldName": "Software Engineering & Full-Stack",
-      "regionSlug": "apac",
-      "location": "Pune, India",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Software Engineer II - AI Security at Google (Pune, India), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/123778327126123206",
-      "publishedAt": "2026-12-01T19:10:13.585Z"
-    },
-    {
-      "id": "gh-30-amazon",
-      "slug": "software-dev-engineer-i-amazon-university-talent-acquisition-amazon-gh30",
-      "title": "Software Dev Engineer I - Amazon University Talent Acquisition",
-      "company": "Amazon",
-      "fieldSlug": "software-engineering",
-      "fieldName": "Software Engineering & Full-Stack",
-      "regionSlug": "apac",
-      "location": "Bengaluru, India",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Software Dev Engineer I - Amazon University Talent Acquisition at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.amazon.jobs/jobs/10611128/apply",
-      "publishedAt": "2026-12-01T19:10:13.585Z"
-    },
-    {
-      "id": "gh-31-google",
-      "slug": "forward-deployed-engineer-data-cloud-google-cloud-emea-google-gh31",
-      "title": "Forward Deployed Engineer - Data Cloud - Google Cloud EMEA",
-      "company": "Google",
-      "fieldSlug": "cloud-computing",
-      "fieldName": "Cloud Computing & Architecture",
-      "regionSlug": "uk",
-      "location": "London, United Kingdom",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [
-        "Go"
-      ],
-      "excerpt": "Forward Deployed Engineer - Data Cloud - Google Cloud EMEA at Google (London, United Kingdom), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91928705084859078",
-      "publishedAt": "2026-12-01T19:10:13.585Z"
-    },
-    {
-      "id": "gh-33-apple",
-      "slug": "software-engineer-ai-data-platforms-apple-gh33",
-      "title": "Software Engineer - AI & Data Platforms",
-      "company": "Apple",
-      "fieldSlug": "software-engineering",
-      "fieldName": "Software Engineering & Full-Stack",
-      "regionSlug": "apac",
-      "location": "Hyderabad, India",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Software Engineer - AI & Data Platforms at Apple (Hyderabad, India), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://jobs.apple.com/en-us/details/200696143-1052",
-      "publishedAt": "2026-12-01T19:10:13.585Z"
-    },
-    {
-      "id": "gh-34-google",
-      "slug": "software-engineer-ii-on-prem-ai-tpu-infrastructure-google-cloud-google-gh34",
-      "title": "Software Engineer II - On-prem AI/TPU Infrastructure - Google Cloud",
-      "company": "Google",
-      "fieldSlug": "software-engineering",
-      "fieldName": "Software Engineering & Full-Stack",
-      "regionSlug": "worldwide",
-      "location": "Taipei, Taiwan",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [
-        "Go"
-      ],
-      "excerpt": "Software Engineer II - On-prem AI/TPU Infrastructure - Google Cloud at Google (Taipei, Taiwan), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/74264784496665286",
-      "publishedAt": "2026-12-01T19:10:13.585Z"
-    },
-    {
-      "id": "gh-35-apple",
-      "slug": "graduate-systems-software-engineer-file-provider-sync-coreos-apple-gh35",
-      "title": "Graduate Systems Software Engineer - File Provider Sync - CoreOS",
-      "company": "Apple",
-      "fieldSlug": "software-engineering",
-      "fieldName": "Software Engineering & Full-Stack",
-      "regionSlug": "europe",
-      "location": "Paris, France",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Graduate Systems Software Engineer - File Provider Sync - CoreOS at Apple (Paris, France), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://jobs.apple.com/en-us/details/200695891-2911",
-      "publishedAt": "2026-12-01T19:10:13.585Z"
+      "publishedAt": "2026-12-01T19:16:42.396Z"
     },
     {
       "id": "gh-22-google",
@@ -281,7 +163,7 @@
       "excerpt": "Software Engineer II - Site Reliability Engineering at Google (Warsaw, Poland), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/93654512064963270",
-      "publishedAt": "2026-12-01T19:10:13.584Z"
+      "publishedAt": "2026-12-01T19:16:42.395Z"
     },
     {
       "id": "gh-23-google",
@@ -302,7 +184,7 @@
       "excerpt": "Software Engineer II - Google Cloud at Google (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/121182603511243462",
-      "publishedAt": "2026-12-01T19:10:13.584Z"
+      "publishedAt": "2026-12-01T19:16:42.395Z"
     },
     {
       "id": "gh-24-google",
@@ -321,7 +203,7 @@
       "excerpt": "Software Engineer II - Full Stack at Google (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/101733892083327686",
-      "publishedAt": "2026-12-01T19:10:13.584Z"
+      "publishedAt": "2026-12-01T19:16:42.395Z"
     },
     {
       "id": "gh-25-google",
@@ -340,7 +222,7 @@
       "excerpt": "Forward Deployed Engineer - Data Cloud at Google (Warsaw, Poland), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/110667750476522182",
-      "publishedAt": "2026-12-01T19:10:13.584Z"
+      "publishedAt": "2026-12-01T19:16:42.395Z"
     },
     {
       "id": "gh-26-google",
@@ -361,7 +243,7 @@
       "excerpt": "Software Engineer II - Emergent AI Infrastructure - Google Cloud at Google (Taipei, Taiwan), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/94702841641214662",
-      "publishedAt": "2026-12-01T19:10:13.584Z"
+      "publishedAt": "2026-12-01T19:16:42.395Z"
     },
     {
       "id": "gh-27-google",
@@ -380,7 +262,7 @@
       "excerpt": "Software Engineer II - AI Infrastructure at Google (Taipei, Taiwan), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/128858070846448326",
-      "publishedAt": "2026-12-01T19:10:13.584Z"
+      "publishedAt": "2026-12-01T19:16:42.395Z"
     },
     {
       "id": "gh-28-google",
@@ -401,7 +283,125 @@
       "excerpt": "Junior AI SoC Design Verification Engineer - Google Cloud at Google (Tel Aviv, Israel +1), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/113098495807627974",
-      "publishedAt": "2026-12-01T19:10:13.584Z"
+      "publishedAt": "2026-12-01T19:16:42.395Z"
+    },
+    {
+      "id": "gh-29-google",
+      "slug": "software-engineer-ii-ai-security-google-gh29",
+      "title": "Software Engineer II - AI Security",
+      "company": "Google",
+      "fieldSlug": "software-engineering",
+      "fieldName": "Software Engineering & Full-Stack",
+      "regionSlug": "apac",
+      "location": "Pune, India",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Software Engineer II - AI Security at Google (Pune, India), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/123778327126123206",
+      "publishedAt": "2026-12-01T19:16:42.395Z"
+    },
+    {
+      "id": "gh-30-amazon",
+      "slug": "software-dev-engineer-i-amazon-university-talent-acquisition-amazon-gh30",
+      "title": "Software Dev Engineer I - Amazon University Talent Acquisition",
+      "company": "Amazon",
+      "fieldSlug": "software-engineering",
+      "fieldName": "Software Engineering & Full-Stack",
+      "regionSlug": "apac",
+      "location": "Bengaluru, India",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Software Dev Engineer I - Amazon University Talent Acquisition at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.amazon.jobs/jobs/10611128/apply",
+      "publishedAt": "2026-12-01T19:16:42.395Z"
+    },
+    {
+      "id": "gh-31-google",
+      "slug": "forward-deployed-engineer-data-cloud-google-cloud-emea-google-gh31",
+      "title": "Forward Deployed Engineer - Data Cloud - Google Cloud EMEA",
+      "company": "Google",
+      "fieldSlug": "cloud-computing",
+      "fieldName": "Cloud Computing & Architecture",
+      "regionSlug": "uk",
+      "location": "London, United Kingdom",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [
+        "Go"
+      ],
+      "excerpt": "Forward Deployed Engineer - Data Cloud - Google Cloud EMEA at Google (London, United Kingdom), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91928705084859078",
+      "publishedAt": "2026-12-01T19:16:42.395Z"
+    },
+    {
+      "id": "gh-33-apple",
+      "slug": "software-engineer-ai-data-platforms-apple-gh33",
+      "title": "Software Engineer - AI & Data Platforms",
+      "company": "Apple",
+      "fieldSlug": "software-engineering",
+      "fieldName": "Software Engineering & Full-Stack",
+      "regionSlug": "apac",
+      "location": "Hyderabad, India",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Software Engineer - AI & Data Platforms at Apple (Hyderabad, India), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://jobs.apple.com/en-us/details/200696143-1052",
+      "publishedAt": "2026-12-01T19:16:42.395Z"
+    },
+    {
+      "id": "gh-34-google",
+      "slug": "software-engineer-ii-on-prem-ai-tpu-infrastructure-google-cloud-google-gh34",
+      "title": "Software Engineer II - On-prem AI/TPU Infrastructure - Google Cloud",
+      "company": "Google",
+      "fieldSlug": "software-engineering",
+      "fieldName": "Software Engineering & Full-Stack",
+      "regionSlug": "worldwide",
+      "location": "Taipei, Taiwan",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [
+        "Go"
+      ],
+      "excerpt": "Software Engineer II - On-prem AI/TPU Infrastructure - Google Cloud at Google (Taipei, Taiwan), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/74264784496665286",
+      "publishedAt": "2026-12-01T19:16:42.395Z"
+    },
+    {
+      "id": "gh-35-apple",
+      "slug": "graduate-systems-software-engineer-file-provider-sync-coreos-apple-gh35",
+      "title": "Graduate Systems Software Engineer - File Provider Sync - CoreOS",
+      "company": "Apple",
+      "fieldSlug": "software-engineering",
+      "fieldName": "Software Engineering & Full-Stack",
+      "regionSlug": "europe",
+      "location": "Paris, France",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Graduate Systems Software Engineer - File Provider Sync - CoreOS at Apple (Paris, France), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://jobs.apple.com/en-us/details/200695891-2911",
+      "publishedAt": "2026-12-01T19:16:42.395Z"
     },
     {
       "id": "gh-17-amazon",
@@ -420,7 +420,7 @@
       "excerpt": "Data Engineer I at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.amazon.jobs/jobs/10582732/apply",
-      "publishedAt": "2026-12-01T19:10:13.333Z"
+      "publishedAt": "2026-12-01T19:16:42.009Z"
     },
     {
       "id": "gh-18-tiktok",
@@ -439,7 +439,7 @@
       "excerpt": "AI Evaluation & Enablement Specialist Graduate - TikTok ADSO - 2027 Start at TikTok (Kuala Lumpur, Malaysia), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://lifeattiktok.com/search/7698244313826625797",
-      "publishedAt": "2026-12-01T19:10:13.333Z"
+      "publishedAt": "2026-12-01T19:16:42.009Z"
     },
     {
       "id": "gh-20-amazon",
@@ -458,7 +458,7 @@
       "excerpt": "Data Engineer I - SCOT FO Science & Tech - Network Design at Amazon (Luxembourg, Luxembourg), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.amazon.jobs/jobs/10616299/apply",
-      "publishedAt": "2026-12-01T19:10:13.333Z"
+      "publishedAt": "2026-12-01T19:16:42.009Z"
     },
     {
       "id": "gh-21-amazon",
@@ -477,140 +477,7 @@
       "excerpt": "Applied Scientist I - Worldwide Returns & Recommerce - Science at Amazon (Hyderabad, India), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.amazon.jobs/jobs/10606600/apply",
-      "publishedAt": "2026-12-01T19:10:13.333Z"
-    },
-    {
-      "id": "gh-11-amazon",
-      "slug": "applied-scientist-i-buyer-risk-prevention-brp-amazon-gh11",
-      "title": "Applied Scientist I - Buyer Risk Prevention - BRP",
-      "company": "Amazon",
-      "fieldSlug": "ai-ml",
-      "fieldName": "AI, Machine Learning & MLOps",
-      "regionSlug": "apac",
-      "location": "Bengaluru, India",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Applied Scientist I - Buyer Risk Prevention - BRP at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.amazon.jobs/jobs/10596351/apply",
-      "publishedAt": "2026-12-01T19:10:13.332Z"
-    },
-    {
-      "id": "gh-12-amazon",
-      "slug": "data-engineer-i-business-data-technologies-amazon-gh12",
-      "title": "Data Engineer I - Business Data Technologies",
-      "company": "Amazon",
-      "fieldSlug": "data-bi",
-      "fieldName": "Data Science, Analytics & Power BI",
-      "regionSlug": "apac",
-      "location": "Hyderabad, India",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Data Engineer I - Business Data Technologies at Amazon (Hyderabad, India), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.amazon.jobs/jobs/10602774/apply",
-      "publishedAt": "2026-12-01T19:10:13.332Z"
-    },
-    {
-      "id": "gh-13-nvidia",
-      "slug": "compute-system-arch-engineer-ai-infra-new-college-grad-2027-nvidia-gh13",
-      "title": "Compute System Arch Engineer - AI Infra - New College Grad 2027",
-      "company": "NVIDIA",
-      "fieldSlug": "ai-ml",
-      "fieldName": "AI, Machine Learning & MLOps",
-      "regionSlug": "worldwide",
-      "location": "Shanghai, China",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Compute System Arch Engineer - AI Infra - New College Grad 2027 at NVIDIA (Shanghai, China), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://nvidia.wd5.myworkdayjobs.com/en-US/nvidiaexternalcareersite/job/China-Shanghai/Compute-System-Arch-Engineer--AI-Infra---New-College-Grad-2027_JR2028578",
-      "publishedAt": "2026-12-01T19:10:13.332Z"
-    },
-    {
-      "id": "gh-14-amazon",
-      "slug": "prod-compliance-associatesr-ml-global-solutions-risk-and-compliance-gsrc-amazon-gh14",
-      "title": "Prod Compliance AssociateSr ML - Global Solutions Risk and Compliance - GSRC",
-      "company": "Amazon",
-      "fieldSlug": "ai-ml",
-      "fieldName": "AI, Machine Learning & MLOps",
-      "regionSlug": "apac",
-      "location": "Bengaluru, India",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Prod Compliance AssociateSr ML - Global Solutions Risk and Compliance - GSRC at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.amazon.jobs/jobs/10595195/apply",
-      "publishedAt": "2026-12-01T19:10:13.332Z"
-    },
-    {
-      "id": "gh-15-amazon",
-      "slug": "data-engineer-i-spiv-data-engineering-amazon-gh15",
-      "title": "Data Engineer I - SPIV Data Engineering",
-      "company": "Amazon",
-      "fieldSlug": "data-bi",
-      "fieldName": "Data Science, Analytics & Power BI",
-      "regionSlug": "apac",
-      "location": "Bengaluru, India",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Data Engineer I - SPIV Data Engineering at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.amazon.jobs/jobs/10597397/apply",
-      "publishedAt": "2026-12-01T19:10:13.332Z"
-    },
-    {
-      "id": "gh-6-google",
-      "slug": "associate-data-scientist-causal-machine-learning-decision-science-system-google-gh6",
-      "title": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English",
-      "company": "Google",
-      "fieldSlug": "ai-ml",
-      "fieldName": "AI, Machine Learning & MLOps",
-      "regionSlug": "apac",
-      "location": "Tokyo, Japan",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English at Google (Tokyo, Japan), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91377141089739462",
-      "publishedAt": "2026-12-01T19:10:13.331Z"
-    },
-    {
-      "id": "gh-7-tiktok",
-      "slug": "ai-model-reinforcement-graduate-platform-responsibility-2027-start-tiktok-gh7",
-      "title": "AI Model Reinforcement Graduate - Platform Responsibility - 2027 Start",
-      "company": "TikTok",
-      "fieldSlug": "ai-ml",
-      "fieldName": "AI, Machine Learning & MLOps",
-      "regionSlug": "apac",
-      "location": "Bangkok, Thailand",
-      "workMode": "Onsite",
-      "employmentType": "Full-Time / New Grad",
-      "seniority": "Junior / New Grad",
-      "salary": "FAANG+ / Top Tier Band",
-      "skills": [],
-      "excerpt": "AI Model Reinforcement Graduate - Platform Responsibility - 2027 Start at TikTok (Bangkok, Thailand), tracked via open-source GitHub international engineering hiring lists.",
-      "source": "GitHub Jobs",
-      "applyUrl": "https://lifeattiktok.com/search/7707502820158523653",
-      "publishedAt": "2026-12-01T19:10:13.331Z"
+      "publishedAt": "2026-12-01T19:16:42.009Z"
     },
     {
       "id": "gh-8-amazon",
@@ -629,7 +496,7 @@
       "excerpt": "Data Engineer - MIDAS - Digital Acceleration at Amazon (Chennai, India), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.amazon.jobs/jobs/10602226/apply",
-      "publishedAt": "2026-12-01T19:10:13.331Z"
+      "publishedAt": "2026-12-01T19:16:42.008Z"
     },
     {
       "id": "gh-9-tiktok",
@@ -648,7 +515,7 @@
       "excerpt": "AI Data Operation Graduate - TikTok LIVE - 2027 Start at TikTok (London, United Kingdom), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://lifeattiktok.com/search/7706554030788806965",
-      "publishedAt": "2026-12-01T19:10:13.331Z"
+      "publishedAt": "2026-12-01T19:16:42.008Z"
     },
     {
       "id": "gh-10-tiktok",
@@ -667,7 +534,102 @@
       "excerpt": "EMEA Partner Operations Manager - Graduate - TikTok AI Data Service and Operations - 2027 Start at TikTok (Dublin, Ireland), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://lifeattiktok.com/search/7706187982816594181",
-      "publishedAt": "2026-12-01T19:10:13.331Z"
+      "publishedAt": "2026-12-01T19:16:42.008Z"
+    },
+    {
+      "id": "gh-11-amazon",
+      "slug": "applied-scientist-i-buyer-risk-prevention-brp-amazon-gh11",
+      "title": "Applied Scientist I - Buyer Risk Prevention - BRP",
+      "company": "Amazon",
+      "fieldSlug": "ai-ml",
+      "fieldName": "AI, Machine Learning & MLOps",
+      "regionSlug": "apac",
+      "location": "Bengaluru, India",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Applied Scientist I - Buyer Risk Prevention - BRP at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.amazon.jobs/jobs/10596351/apply",
+      "publishedAt": "2026-12-01T19:16:42.008Z"
+    },
+    {
+      "id": "gh-12-amazon",
+      "slug": "data-engineer-i-business-data-technologies-amazon-gh12",
+      "title": "Data Engineer I - Business Data Technologies",
+      "company": "Amazon",
+      "fieldSlug": "data-bi",
+      "fieldName": "Data Science, Analytics & Power BI",
+      "regionSlug": "apac",
+      "location": "Hyderabad, India",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Data Engineer I - Business Data Technologies at Amazon (Hyderabad, India), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.amazon.jobs/jobs/10602774/apply",
+      "publishedAt": "2026-12-01T19:16:42.008Z"
+    },
+    {
+      "id": "gh-13-nvidia",
+      "slug": "compute-system-arch-engineer-ai-infra-new-college-grad-2027-nvidia-gh13",
+      "title": "Compute System Arch Engineer - AI Infra - New College Grad 2027",
+      "company": "NVIDIA",
+      "fieldSlug": "ai-ml",
+      "fieldName": "AI, Machine Learning & MLOps",
+      "regionSlug": "worldwide",
+      "location": "Shanghai, China",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Compute System Arch Engineer - AI Infra - New College Grad 2027 at NVIDIA (Shanghai, China), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://nvidia.wd5.myworkdayjobs.com/en-US/nvidiaexternalcareersite/job/China-Shanghai/Compute-System-Arch-Engineer--AI-Infra---New-College-Grad-2027_JR2028578",
+      "publishedAt": "2026-12-01T19:16:42.008Z"
+    },
+    {
+      "id": "gh-14-amazon",
+      "slug": "prod-compliance-associatesr-ml-global-solutions-risk-and-compliance-gsrc-amazon-gh14",
+      "title": "Prod Compliance AssociateSr ML - Global Solutions Risk and Compliance - GSRC",
+      "company": "Amazon",
+      "fieldSlug": "ai-ml",
+      "fieldName": "AI, Machine Learning & MLOps",
+      "regionSlug": "apac",
+      "location": "Bengaluru, India",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Prod Compliance AssociateSr ML - Global Solutions Risk and Compliance - GSRC at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.amazon.jobs/jobs/10595195/apply",
+      "publishedAt": "2026-12-01T19:16:42.008Z"
+    },
+    {
+      "id": "gh-15-amazon",
+      "slug": "data-engineer-i-spiv-data-engineering-amazon-gh15",
+      "title": "Data Engineer I - SPIV Data Engineering",
+      "company": "Amazon",
+      "fieldSlug": "data-bi",
+      "fieldName": "Data Science, Analytics & Power BI",
+      "regionSlug": "apac",
+      "location": "Bengaluru, India",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Data Engineer I - SPIV Data Engineering at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.amazon.jobs/jobs/10597397/apply",
+      "publishedAt": "2026-12-01T19:16:42.008Z"
     },
     {
       "id": "gh-1-amazon",
@@ -688,7 +650,7 @@
       "excerpt": "Associate - ML Data Operations - GO-AI Operations at Amazon (Hyderabad, India), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.amazon.jobs/jobs/10611254/apply",
-      "publishedAt": "2026-12-01T19:10:13.330Z"
+      "publishedAt": "2026-12-01T19:16:42.007Z"
     },
     {
       "id": "gh-4-google",
@@ -707,7 +669,7 @@
       "excerpt": "Data Engineer at Google (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/96475915810153158",
-      "publishedAt": "2026-12-01T19:10:13.330Z"
+      "publishedAt": "2026-12-01T19:16:42.007Z"
     },
     {
       "id": "gh-5-amazon",
@@ -726,7 +688,45 @@
       "excerpt": "Data Engineer - FinOps FP&A at Amazon (Bengaluru, India), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://www.amazon.jobs/jobs/10609447/apply",
-      "publishedAt": "2026-12-01T19:10:13.330Z"
+      "publishedAt": "2026-12-01T19:16:42.007Z"
+    },
+    {
+      "id": "gh-6-google",
+      "slug": "associate-data-scientist-causal-machine-learning-decision-science-system-google-gh6",
+      "title": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English",
+      "company": "Google",
+      "fieldSlug": "ai-ml",
+      "fieldName": "AI, Machine Learning & MLOps",
+      "regionSlug": "apac",
+      "location": "Tokyo, Japan",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English at Google (Tokyo, Japan), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91377141089739462",
+      "publishedAt": "2026-12-01T19:16:42.007Z"
+    },
+    {
+      "id": "gh-7-tiktok",
+      "slug": "ai-model-reinforcement-graduate-platform-responsibility-2027-start-tiktok-gh7",
+      "title": "AI Model Reinforcement Graduate - Platform Responsibility - 2027 Start",
+      "company": "TikTok",
+      "fieldSlug": "ai-ml",
+      "fieldName": "AI, Machine Learning & MLOps",
+      "regionSlug": "apac",
+      "location": "Bangkok, Thailand",
+      "workMode": "Onsite",
+      "employmentType": "Full-Time / New Grad",
+      "seniority": "Junior / New Grad",
+      "salary": "FAANG+ / Top Tier Band",
+      "skills": [],
+      "excerpt": "AI Model Reinforcement Graduate - Platform Responsibility - 2027 Start at TikTok (Bangkok, Thailand), tracked via open-source GitHub international engineering hiring lists.",
+      "source": "GitHub Jobs",
+      "applyUrl": "https://lifeattiktok.com/search/7707502820158523653",
+      "publishedAt": "2026-12-01T19:16:42.007Z"
     },
     {
       "id": "gh-0-tiktok",
@@ -747,7 +747,7 @@
       "excerpt": "Time Series Foundation Model Algorithm Engineer Graduate - Global E-Commerce - Supply Chain And Logistics - 2027 Start - PhD at TikTok (Singapore), tracked via open-source GitHub international engineering hiring lists.",
       "source": "GitHub Jobs",
       "applyUrl": "https://lifeattiktok.com/search/7712045856585877813",
-      "publishedAt": "2026-12-01T19:10:13.329Z"
+      "publishedAt": "2026-12-01T19:16:42.006Z"
     },
     {
       "id": "him-0-cuda-engineer-kernel",
@@ -969,7 +969,6 @@
       "salary": "Remote Package",
       "skills": [
         "Go",
-        ".NET",
         "AWS",
         "Azure",
         "Docker",
@@ -977,7 +976,7 @@
         "MLOps",
         "LangChain"
       ],
-      "excerpt": "<img src=\"https://we-work-remotely.imgix.net/logos/0171/7260/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress\" /> <p> <strong>Headquarters:</strong> United States </p> <div><span>Bounteous is a global AI Services firm where...",
+      "excerpt": "Headquarters: United States Bounteous is a global AI Services firm where agentic engineering and human experience converge to deliver transformative business outcomes for the enterprise. We help organizations design, build, and scale AI-dri...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/bounteous-ai-application-architect-engineer-ai-lead-backend-architecture-contract",
       "publishedAt": "2026-12-01T18:40:35.000Z"
@@ -1005,7 +1004,7 @@
         "GCP",
         "Kubernetes"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> New York, NY; Remote, US (Hub cities) </p> <div class=\"content-intro\"><p>Maven Clinic is the world's largest virtual clinic for women and families on a mission to make healthcare work for all of us. Throug...",
+      "excerpt": "Headquarters: New York, NY; Remote, US (Hub cities) Maven Clinic is the world's largest virtual clinic for women and families on a mission to make healthcare work for all of us. Through Maven Enterprise, the company partners with more than ...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/maven-clinic-staff-software-engineer-product-security",
       "publishedAt": "2026-12-01T18:33:55.000Z"
@@ -1033,7 +1032,7 @@
         "Kubernetes",
         "RAG"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> New York, New York, United States; San Francisco, CA; Remote, US; Seattle, Washington, United States </p> <div class=\"content-intro\"><p>Maven Clinic is the world's largest virtual clinic for women and fami...",
+      "excerpt": "Headquarters: New York, New York, United States; San Francisco, CA; Remote, US; Seattle, Washington, United States Maven Clinic is the world's largest virtual clinic for women and families on a mission to make healthcare work for all of us....",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/maven-clinic-staff-software-engineer-infrastructure",
       "publishedAt": "2026-12-01T18:33:49.000Z"
@@ -1060,7 +1059,7 @@
         "GCP",
         "RAG"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> Remote - United States </p> <div class=\"content-intro\"><p>Join the company that’s building the telemetry infrastructure for the AI era. At Cribl, we partner with IT and Security teams at many of the world’...",
+      "excerpt": "Headquarters: Remote - United States Join the company that’s building the telemetry infrastructure for the AI era. At Cribl, we partner with IT and Security teams at many of the world’s biggest enterprises, including half of the Fortune 100...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/cribl-customer-success-engineer-west",
       "publishedAt": "2026-12-01T18:33:41.000Z"
@@ -1083,7 +1082,7 @@
         "Rust",
         "PyTorch"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> Remote - United States </p> <div class=\"content-intro\"><div class=\"c-message_kit__blocks c-message_kit__blocks--rich_text\"> <div class=\"c-message__message_blocks c-message__message_blocks--rich_text\"> <div...",
+      "excerpt": "Headquarters: Remote - United States Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, a...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/reddit-principal-data-scientist-user-ecosystem",
       "publishedAt": "2026-12-01T18:33:26.000Z"
@@ -1108,7 +1107,7 @@
         "SQL",
         "RAG"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> Remote - United States </p> <div class=\"content-intro\"><div class=\"c-message_kit__blocks c-message_kit__blocks--rich_text\"> <div class=\"c-message__message_blocks c-message__message_blocks--rich_text\"> <div...",
+      "excerpt": "Headquarters: Remote - United States Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, a...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/reddit-principal-data-scientist-ads",
       "publishedAt": "2026-12-01T18:33:14.000Z"
@@ -1136,7 +1135,7 @@
         "Azure",
         "GCP"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> Remote - California; San Francisco, California </p> <p><strong>The Role</strong></p> <p>As a Solutions Architect, you will lead the technical strategy for your customers — owning architecture discussions, ...",
+      "excerpt": "Headquarters: Remote - California; San Francisco, California The Role As a Solutions Architect, you will lead the technical strategy for your customers — owning architecture discussions, driving platform adoption, and serving as a trusted a...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/databricks-solutions-architect-digital-native-business-healthtech",
       "publishedAt": "2026-12-01T18:33:09.000Z"
@@ -1160,7 +1159,7 @@
         "CI/CD",
         "RAG"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> Remote, Japan </p> <div class=\"content-intro\"><p>GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficie...",
+      "excerpt": "Headquarters: Remote, Japan GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-architect-japan",
       "publishedAt": "2026-12-01T18:32:55.000Z"
@@ -1188,7 +1187,7 @@
         "Azure",
         "GCP"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> Connecticut; Remote - Massachusetts; Remote - New York; Remote - Pennsylvania </p> <p>As a Solutions Architect, you will lead the technical strategy for your customers — owning architecture discussions, dr...",
+      "excerpt": "Headquarters: Connecticut; Remote - Massachusetts; Remote - New York; Remote - Pennsylvania As a Solutions Architect, you will lead the technical strategy for your customers — owning architecture discussions, driving platform adoption, and ...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/databricks-solutions-architect-digital-native-business-geo",
       "publishedAt": "2026-12-01T18:32:54.000Z"
@@ -1216,7 +1215,7 @@
         "AWS",
         "Azure"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> United States - Central (Remote); United States - East (Remote) </p> <div class=\"content-intro\"><p>Tines is the complete environment for enterprise AI, trusted by organizations like Reddit, SAP, Mars, Fin,...",
+      "excerpt": "Headquarters: United States - Central (Remote); United States - East (Remote) Tines is the complete environment for enterprise AI, trusted by organizations like Reddit, SAP, Mars, Fin, and Headspace. Tines gives all teams a safe, scalable w...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/tines-engineering-manager-government-cloud",
       "publishedAt": "2026-12-01T18:32:48.000Z"
@@ -1238,7 +1237,7 @@
         "Rust",
         "RAG"
       ],
-      "excerpt": "<p> <strong>Headquarters:</strong> Remote - Canada: Select locations </p> <h2>Role Description</h2> <div><span class=\" author-d-1gg9uz65z1iz85zgdz68zmqkz84zo2qotuz85zq7z84zaspknz71zz82zz67zz67zz75zpz88zz81zz85z1q1z74zz73zz85zyz66zz70zuz76zn...",
+      "excerpt": "Headquarters: Remote - Canada: Select locations Role Description This past year, Dropbox took a major step in its evolution from file storage to action. We launched a new experience that brings AI-powered action directly to the files and co...",
       "source": "WeWorkRemotely",
       "applyUrl": "https://weworkremotely.com/remote-jobs/dropbox-product-designer-1",
       "publishedAt": "2026-12-01T18:32:29.000Z"

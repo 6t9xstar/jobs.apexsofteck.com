@@ -68,18 +68,22 @@ if (process.env.GITHUB_TOKEN) {
 }
 
 function stripHtml(raw: string): string {
-  return String(raw || '')
+  const decode = (v: string) =>
+    v
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;|&#x27;/gi, "'");
+
+  let clean = decode(String(raw || ''));
+  clean = clean
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/<[^>]+>/g, ' ');
+  clean = decode(clean).replace(/<[^>]+>/g, ' ');
+  return clean.replace(/\s+/g, ' ').trim();
 }
 
 function slugify(input: string): string {
