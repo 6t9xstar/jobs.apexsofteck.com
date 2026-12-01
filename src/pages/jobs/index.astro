@@ -9,7 +9,7 @@ import type { NormalizedJob } from '../../../scripts/sync-it-ecosystem';
 
 const jobs = (jobsBundle.jobs || []) as NormalizedJob[];
 const catalogTotal = (jobsBundle as { catalogTotal?: number }).catalogTotal || jobs.length;
-const sources = Object.keys(jobsBundle.sourceCounts || {});
+const fieldShortMap = Object.fromEntries(IT_FIELDS.map((f) => [f.slug, f.shortName]));
 ---
 <BaseLayout
   title="Live Worldwide IT Jobs Explorer"
@@ -21,13 +21,13 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
   ]}
 >
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-    <div class="space-y-2">
+    <div class="space-y-2 max-w-2xl">
       <p class="text-xs tabular text-[var(--muted)] m-0">
-        {catalogTotal.toLocaleString()} synced IT roles ({jobs.length} full briefings) &middot; {sources.length} sources &middot; <a href="/roles/" class="text-[var(--link)] no-underline hover:underline">Explore 107 role tracks &rarr;</a>
+        {catalogTotal.toLocaleString()} synced worldwide IT roles &middot; <a href="/roles/" class="text-[var(--link)] no-underline hover:underline">Browse all 107 role tracks</a>
       </p>
       <h1 class="text-3xl font-semibold text-[var(--text)] m-0">Worldwide IT Jobs Directory</h1>
-      <p class="text-sm text-[var(--secondary)] m-0 max-w-2xl">
-        Filter live engineering, security, cloud, data, and IT operations positions by field, global region, and work mode.
+      <p class="text-sm text-[var(--secondary)] m-0 leading-relaxed">
+        Filter software, cloud, cybersecurity, AI, data, and systems openings by role keyword, region, and work mode.
       </p>
     </div>
 
@@ -35,20 +35,20 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
     <search>
       <form id="job-filter-form" class="surface-panel p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
         <div class="lg:col-span-4 flex flex-col gap-1.5">
-          <label for="filter-q" class="text-xs font-medium text-[var(--secondary)]">Keyword or skill</label>
+          <label for="filter-q" class="text-xs font-medium text-[var(--secondary)]">Keyword, role, or skill</label>
           <input
             type="search"
             id="filter-q"
             name="q"
-            placeholder="Search Kubernetes, Power BI, Rust"
+            placeholder="e.g. Kubernetes, Power BI, Rust, SOC"
             class="field-control w-full"
           />
         </div>
 
         <div class="lg:col-span-3 flex flex-col gap-1.5">
-          <label for="filter-field" class="text-xs font-medium text-[var(--secondary)]">IT field</label>
+          <label for="filter-field" class="text-xs font-medium text-[var(--secondary)]">IT discipline</label>
           <select id="filter-field" name="field" class="field-control w-full">
-            <option value="">All 12 IT fields</option>
+            <option value="">All 12 disciplines</option>
             {IT_FIELDS.map((f) => <option value={f.slug}>{f.name}</option>)}
           </select>
         </div>
@@ -78,12 +78,16 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
       </form>
     </search>
 
-    <!-- Status + source bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted)]">
-      <p id="results-status" role="status" aria-live="polite" class="m-0 font-medium text-[var(--text)] tabular">
-        Showing {Math.min(48, jobs.length)} of {catalogTotal.toLocaleString()} synced roles
+    <!-- Clean status + quick filter bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p id="results-status" role="status" aria-live="polite" class="m-0 text-sm font-medium text-[var(--text)] tabular">
+        Showing {Math.min(48, jobs.length)} of {catalogTotal.toLocaleString()} roles
       </p>
-      <p class="m-0 tabular">Sources: {sources.slice(0, 8).join(' · ')}{sources.length > 8 ? ` (+${sources.length - 8} more)` : ''}</p>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" class="filter-pill quick-chip" data-quick="remote">Remote only</button>
+        <button type="button" class="filter-pill quick-chip" data-quick="salary">Salary disclosed</button>
+        <a href="/roles/" class="filter-pill no-underline">107 role tracks &rarr;</a>
+      </div>
     </div>
 
     <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -113,7 +117,7 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
     </section>
   </section>
 
-  <script is:inline>
+  <script is:inline define:vars={{ fieldShortMap }}>
     (function () {
       var grid = document.getElementById('jobs-grid');
       var status = document.getElementById('results-status');
@@ -124,6 +128,8 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
       var modeSelect = document.getElementById('filter-mode');
       var resetBtn = document.getElementById('filter-reset');
       var allJobsCache = null;
+      var salaryOnly = false;
+      var currentLimit = 72;
 
       function esc(str) {
         return String(str || '').replace(/[&<>"']/g, function (c) {
@@ -147,35 +153,48 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
           return;
         }
         grid.innerHTML = list.map(function (job) {
-          var fieldShort = (job.fieldName || '').split('&')[0].trim();
-          var skillsText = (job.skills || []).slice(0, 5).join(' · ');
+          var fieldShort = fieldShortMap[job.fieldSlug] || (job.fieldName || '').split('&')[0].trim();
           var hasPage = Boolean(job.hasDetailPage);
           var primaryHref = hasPage ? ('/jobs/' + esc(job.slug) + '/') : esc(job.applyUrl);
           var linkAttrs = hasPage ? '' : ' target="_blank" rel="noopener noreferrer"';
           var ctaLabel = hasPage ? 'Details &rarr;' : 'Apply &nearr;';
+          var hasExplicitSal = job.salary && !/^(Competitive|Market Rate|Remote Package)/i.test(job.salary);
+          var ageDays = Math.max(0, Math.floor((Date.now() - new Date(job.publishedAt).getTime()) / 86400000) || 0);
+          var ageLabel = ageDays === 0 ? 'Today' : ageDays === 1 ? '1d ago' : ageDays + 'd ago';
+          var pillsHtml = (job.skills || []).slice(0, 3).map(function (sk) {
+            return '<span class="text-xs px-2 py-0.5 rounded-[6px] bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--secondary)]">' + esc(sk) + '</span>';
+          }).join('');
+          var badgeCls = job.workMode === 'Remote'
+            ? 'border-[var(--accent)]/35 bg-[var(--surface-alt)] text-[var(--accent)]'
+            : 'border-[var(--border)] bg-[var(--surface-alt)] text-[var(--secondary)]';
+
           return '<article class="surface-panel surface-panel-interactive job-card-perf p-5 flex flex-col justify-between gap-4">' +
             '<div class="space-y-3">' +
               '<div class="flex items-start justify-between gap-3">' +
-                '<div class="min-w-0">' +
-                  '<p class="text-xs text-[var(--secondary)] m-0 truncate">' + esc(job.company) + ' &middot; <span class="tabular text-[var(--muted)]">' + esc(job.source) + '</span></p>' +
-                  '<h3 class="text-base font-semibold text-[var(--text)] mt-1 mb-0 leading-snug">' +
-                    '<a href="' + primaryHref + '"' + linkAttrs + ' class="no-underline text-inherit hover:text-[var(--accent)]">' + esc(job.title) + '</a>' +
-                  '</h3>' +
+                '<div class="min-w-0 text-xs">' +
+                  '<span class="font-medium text-[var(--text)]">' + esc(job.company) + '</span>' +
+                  '<span class="text-[var(--muted)] mx-1">/</span>' +
+                  '<span class="text-[var(--secondary)] truncate">' + esc(job.location) + '</span>' +
                 '</div>' +
-                '<span class="shrink-0 tabular text-xs px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--surface-alt)] text-[var(--secondary)]">' + esc(job.workMode) + '</span>' +
+                '<span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-[6px] border ' + badgeCls + '">' + esc(job.workMode) + '</span>' +
               '</div>' +
-              '<p class="text-xs text-[var(--secondary)] m-0 leading-relaxed line-clamp-2">' + esc(job.excerpt) + '</p>' +
-              '<dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs m-0 pt-1">' +
-                '<div class="flex items-center justify-between gap-2"><dt class="text-[var(--muted)]">Field</dt><dd class="m-0 font-medium text-[var(--text)] truncate">' + esc(fieldShort) + '</dd></div>' +
-                '<div class="flex items-center justify-between gap-2"><dt class="text-[var(--muted)]">Region</dt><dd class="m-0 text-[var(--secondary)] truncate">' + esc(job.location) + '</dd></div>' +
-                '<div class="flex items-center justify-between gap-2"><dt class="text-[var(--muted)]">Band</dt><dd class="m-0 tabular text-[var(--text)] truncate">' + esc(job.salary) + '</dd></div>' +
-                '<div class="flex items-center justify-between gap-2"><dt class="text-[var(--muted)]">Level</dt><dd class="m-0 tabular text-[var(--muted)] truncate">' + esc(job.seniority) + '</dd></div>' +
-              '</dl>' +
-              (skillsText ? '<p class="tabular text-[11px] text-[var(--muted)] m-0 truncate pt-1 border-t border-[var(--border)]">' + esc(skillsText) + '</p>' : '') +
+              '<h3 class="text-base font-semibold text-[var(--text)] m-0 leading-snug line-clamp-2 min-block-size-[2.75rem]">' +
+                '<a href="' + primaryHref + '"' + linkAttrs + ' class="no-underline text-inherit hover:text-[var(--accent)]">' + esc(job.title) + '</a>' +
+              '</h3>' +
+              '<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">' +
+                (hasExplicitSal
+                  ? '<span class="font-semibold tabular text-[var(--accent)]">' + esc(job.salary) + '</span>'
+                  : '<span class="font-medium text-[var(--text)]">' + esc(job.employmentType || 'Full-Time') + '</span>') +
+                '<span class="text-[var(--border-strong)]" aria-hidden="true">/</span>' +
+                '<a href="/fields/' + esc(job.fieldSlug) + '/" class="text-[var(--secondary)] no-underline hover:text-[var(--accent)]">' + esc(fieldShort) + '</a>' +
+                '<span class="text-[var(--border-strong)]" aria-hidden="true">/</span>' +
+                '<span class="tabular text-[var(--muted)]">' + esc(ageLabel) + '</span>' +
+              '</div>' +
+              (pillsHtml ? '<div class="flex flex-wrap gap-1.5 pt-0.5">' + pillsHtml + '</div>' : '') +
             '</div>' +
             '<div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">' +
-              '<span class="text-[var(--muted)]">' + esc(job.seniority) + '</span>' +
-              '<div class="flex items-center gap-2">' +
+              '<span class="text-[var(--muted)] truncate">' + esc(job.seniority) + ' &middot; ' + esc(job.source) + '</span>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
                 '<button type="button" class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs save-job-btn" data-job-id="' + esc(job.id) + '" data-job-title="' + esc(job.title) + '" data-job-company="' + esc(job.company) + '" data-job-slug="' + esc(job.slug) + '" data-job-href="' + primaryHref + '">Save</button>' +
                 '<a href="' + primaryHref + '"' + linkAttrs + ' class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs !border-[var(--border-strong)]">' + ctaLabel + '</a>' +
               '</div>' +
@@ -184,8 +203,6 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
         }).join('');
         window.dispatchEvent(new CustomEvent('apex:saved-sync'));
       }
-
-      var currentLimit = 72;
 
       async function applyFilters(limitSlice) {
         currentLimit = limitSlice;
@@ -200,6 +217,7 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
           if (field && j.fieldSlug !== field) return false;
           if (region && j.regionSlug !== region) return false;
           if (mode && j.workMode !== mode) return false;
+          if (salaryOnly && (!j.salary || /^(Competitive|Market Rate|Remote Package)/i.test(j.salary))) return false;
           if (terms.length) {
             var blob = (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + j.fieldName + ' ' + (j.excerpt || '')).toLowerCase();
             if (!blob.includes(q) && !terms.every(function (t) { return blob.includes(t); })) return false;
@@ -209,7 +227,7 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
 
         var sliced = filtered.slice(0, currentLimit);
         renderCards(sliced);
-        if (status) status.textContent = 'Showing ' + sliced.length.toLocaleString() + ' of ' + filtered.length.toLocaleString() + ' matching roles';
+        if (status) status.textContent = 'Showing ' + sliced.length.toLocaleString() + ' of ' + filtered.length.toLocaleString() + ' roles';
         if (loadMoreBtn) {
           loadMoreBtn.hidden = sliced.length >= filtered.length;
           var remaining = Math.max(0, filtered.length - sliced.length);
@@ -234,7 +252,23 @@ const sources = Object.keys(jobsBundle.sourceCounts || {});
       modeSelect?.addEventListener('change', function () { applyFilters(72); });
       loadMoreBtn?.addEventListener('click', function () { applyFilters(currentLimit + 96); });
       resetBtn?.addEventListener('click', function () {
+        salaryOnly = false;
+        document.querySelectorAll('.quick-chip').forEach(function (c) { c.classList.remove('is-active'); });
         setTimeout(function () { applyFilters(48); }, 10);
+      });
+
+      document.querySelectorAll('.quick-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var kind = chip.getAttribute('data-quick');
+          if (kind === 'remote') {
+            if (modeSelect) modeSelect.value = modeSelect.value === 'Remote' ? '' : 'Remote';
+            chip.classList.toggle('is-active', modeSelect?.value === 'Remote');
+          } else if (kind === 'salary') {
+            salaryOnly = !salaryOnly;
+            chip.classList.toggle('is-active', salaryOnly);
+          }
+          applyFilters(72);
+        });
       });
 
       function renderSaved() {

@@ -305,6 +305,10 @@
   }
 
   .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }

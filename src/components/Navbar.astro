@@ -17,13 +17,13 @@ const jobCount = (jobsBundle as { catalogTotal?: number; jobs?: unknown[] }).cat
       </a>
       <a
         href="/about/"
-        class={`hidden sm:inline-block text-sm no-underline transition-colors ${currentPath.startsWith('/about') ? 'text-white' : 'text-white/75 hover:text-white'}`}
+        class={`hidden xl:inline-block text-sm no-underline transition-colors ${currentPath.startsWith('/about') ? 'text-white' : 'text-white/75 hover:text-white'}`}
       >
         How it works
       </a>
     </div>
 
-    <nav aria-label="Primary" class="hidden lg:flex items-center gap-2 text-sm">
+    <nav aria-label="Primary" class="hidden xl:flex items-center gap-1.5 text-sm whitespace-nowrap">
       <a
         href="/jobs/"
         class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/jobs') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
@@ -81,7 +81,7 @@ const jobCount = (jobsBundle as { catalogTotal?: number; jobs?: unknown[] }).cat
         class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-white/15 bg-white/5 text-white/90 text-xs tabular no-underline hover:bg-white/10"
       >
         <Icon name="briefcase" size={14} />
-        <span>{jobCount} live</span>
+        <span>{jobCount.toLocaleString()} live</span>
       </a>
 
       <button
@@ -103,7 +103,7 @@ const jobCount = (jobsBundle as { catalogTotal?: number; jobs?: unknown[] }).cat
       <button
         type="button"
         popovertarget="mobile-drawer"
-        class="lg:hidden inline-flex items-center justify-center h-8 px-2.5 rounded-md border border-white/15 bg-white/5 text-white text-xs cursor-pointer hover:bg-white/10"
+        class="xl:hidden inline-flex items-center justify-center h-8 px-2.5 rounded-md border border-white/15 bg-white/5 text-white text-xs cursor-pointer hover:bg-white/10"
         aria-label="Open menu"
       >
         <Icon name="menu" size={16} />

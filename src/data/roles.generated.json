@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T20:01:27.147Z",
+  "syncedAt": "2026-12-01T20:14:11.111Z",
   "totalRoles": 107,
   "catalogTotal": 2069,
   "roles": [
@@ -14,9 +14,9 @@
           "slug": "front-end-software-engineer-zaelot-csv-asj-20",
           "title": "Front-end Software Engineer",
           "company": "Zaelot",
-          "location": "Remote (Latin America)",
+          "location": "Latin America",
           "workMode": "Remote",
-          "salary": "$4,000–$6,500/mo",
+          "salary": "$4k – $7k/mo",
           "applyUrl": "https://www.linkedin.com/jobs/view/4469494895",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -47,9 +47,9 @@
           "slug": "frontend-engineer-agents-hebbia-csv-asj-12",
           "title": "Frontend Engineer, Agents",
           "company": "Hebbia",
-          "location": "New York, NY, USA",
+          "location": "New York, USA",
           "workMode": "Onsite",
-          "salary": "$160,000–$300,000/yr",
+          "salary": "$160k – $300k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/frontend-engineer-agents-at-hebbia-4475883529",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -58,9 +58,9 @@
           "slug": "frontend-engineer-ads-campaign-manager-reddit-csv-asj-17",
           "title": "Frontend Engineer, Ads Campaign Manager",
           "company": "Reddit",
-          "location": "San Francisco, CA, USA",
+          "location": "San Francisco, USA",
           "workMode": "Onsite",
-          "salary": "$164,200–$229,900/yr",
+          "salary": "$164k – $230k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/frontend-engineer-ads-campaign-manager-at-reddit-inc-4473549287",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -69,9 +69,9 @@
           "slug": "frontend-engineer-link-stripe-csv-asj-19",
           "title": "Frontend Engineer, Link",
           "company": "Stripe",
-          "location": "San Francisco, CA, USA (also Chicago, IL; remote-eligible)",
+          "location": "San Francisco, USA",
           "workMode": "Remote",
-          "salary": "$156,800–$235,200/yr",
+          "salary": "$157k – $235k/yr",
           "applyUrl": "https://builtin.com/job/frontend-engineer-link/12177317",
           "source": "Built In",
           "hasDetailPage": true
@@ -89,7 +89,7 @@
           "slug": "sr-engineer-backend-target-csv-asj-8",
           "title": "Sr Engineer - Backend",
           "company": "Target",
-          "location": "Bengaluru, Karnataka, India",
+          "location": "Bengaluru, India",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.linkedin.com/jobs/view/4467860657",
@@ -186,8 +186,8 @@
           "slug": "full-stack-engineer-redwoodsoftware-csv-arc-815",
           "title": "Full Stack Engineer",
           "company": "Redwoodsoftware",
-          "location": "Global Remote",
-          "workMode": "Remote",
+          "location": "Global",
+          "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/redwoodsoftware/full-stack-engineer-402427",
           "source": "Arbeitnow",
@@ -199,19 +199,8 @@
           "company": "Capital One",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 244700-307200 / annual",
+          "salary": "$245k – $307k/yr",
           "applyUrl": "https://himalayas.app/companies/capital-one/jobs/director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "developer-stackone-csv-arc-827",
-          "title": "Developer",
-          "company": "StackOne",
-          "location": "South Africa",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/stackone/jobs/developer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
         },
@@ -224,6 +213,17 @@
           "salary": "Competitive",
           "applyUrl": "https://remotive.com/remote/jobs/artificial-intelligence/full-stack-ai-engineer-6746756",
           "source": "Remotive",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "full-stack-software-engineer-dotcom-openai-csv-asj-16",
+          "title": "Full Stack Software Engineer, DotCom",
+          "company": "OpenAI",
+          "location": "San Francisco, CA / New York, NY, USA",
+          "workMode": "Onsite",
+          "salary": "$347k – $385k/yr",
+          "applyUrl": "https://openai.com/careers/full-stack-software-engineer-dotcom-san-francisco/",
+          "source": "OpenAI",
           "hasDetailPage": true
         }
       ]
@@ -239,7 +239,7 @@
           "slug": "senior-mobile-and-ai-application-developer-enlivenai-solutions-csv-asj-23",
           "title": "Senior Mobile and AI Application Developer",
           "company": "EnlivenAI Solutions",
-          "location": "Bahawalpur, Punjab, Pakistan",
+          "location": "Bahawalpur, Pakistan",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://pk.linkedin.com/jobs/view/senior-mobile-and-ai-application-developer-at-enlivenai-solutions-llc-3729295096",
@@ -254,16 +254,16 @@
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://jobs.smartrecruiters.com/Grab/744000114898887?utm_source=Israel+VC+Forum+job+board&utm_medium=getro.com&gh_src=Israel+VC+Forum+job+board",
-          "source": "Grab (SmartRecruiters)",
+          "source": "SmartRecruiters",
           "hasDetailPage": true
         },
         {
           "slug": "staff-engineer-senior-developer-elixir-ruby--smartlogic-csv-asj-28",
           "title": "Staff Engineer/Senior Developer (Elixir, Ruby, Flutter)",
           "company": "SmartLogic",
-          "location": "Remote, United States",
+          "location": "United States",
           "workMode": "Remote",
-          "salary": "$130,000–$155,000/yr",
+          "salary": "$130k – $155k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/staff-engineer-senior-developer-elixir-ruby-flutter-at-smartlogic-4472006735",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -280,24 +280,24 @@
           "hasDetailPage": true
         },
         {
-          "slug": "senior-software-engineer-android-apps-flutte-anduril-industries-csv-asj-21",
-          "title": "Senior Software Engineer (Android Apps - Flutter/Dart)",
-          "company": "Anduril Industries",
-          "location": "Bellevue, WA, USA",
+          "slug": "senior-android-engineer-hawkeyeinnovations-csv-arc-869",
+          "title": "Senior Android Engineer",
+          "company": "Hawkeyeinnovations",
+          "location": "Budapest, Hungary",
           "workMode": "Onsite",
-          "salary": "$191,000–$253,000/yr",
-          "applyUrl": "https://www.linkedin.com/jobs/view/senior-software-engineer-android-apps-flutter-dart-at-anduril-industries-4473067636",
-          "source": "LinkedIn",
+          "salary": "Competitive",
+          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/hawkeyeinnovations/senior-android-engineer-budapest-187398",
+          "source": "Arbeitnow",
           "hasDetailPage": true
         },
         {
-          "slug": "ios-engineer-money-experience-robinhood-csv-asj-26",
-          "title": "iOS Engineer, Money Experience",
-          "company": "Robinhood",
-          "location": "Menlo Park, CA, USA",
-          "workMode": "Hybrid",
-          "salary": "$166,000–$195,000/yr (Zone 1)",
-          "applyUrl": "https://www.linkedin.com/jobs/view/ios-engineer-money-experience-at-robinhood-4398679664",
+          "slug": "senior-software-engineer-android-apps-flutte-anduril-industries-csv-asj-21",
+          "title": "Senior Software Engineer (Android Apps - Flutter/Dart)",
+          "company": "Anduril Industries",
+          "location": "Bellevue, USA",
+          "workMode": "Onsite",
+          "salary": "$191k – $253k/yr",
+          "applyUrl": "https://www.linkedin.com/jobs/view/senior-software-engineer-android-apps-flutter-dart-at-anduril-industries-4473067636",
           "source": "LinkedIn",
           "hasDetailPage": true
         }
@@ -314,7 +314,7 @@
           "slug": "senior-integration-software-engineer-simulat-chevron-csv-asj-2",
           "title": "Senior Integration Software Engineer - Simulation & Modelling",
           "company": "Chevron",
-          "location": "Bengaluru, Karnataka, India",
+          "location": "Bengaluru, India",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.linkedin.com/jobs/view/senior-integration-software-engineer-simulation-modelling-at-chevron-4476076530",
@@ -336,20 +336,20 @@
           "slug": "software-engineer-applications-linkedin-csv-asj-4",
           "title": "Software Engineer - Applications",
           "company": "LinkedIn",
-          "location": "Hybrid (city not stated on posting)",
+          "location": "Global",
           "workMode": "Hybrid",
-          "salary": "$108,900–$147,400/yr",
+          "salary": "$109k – $147k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000149086949-software-engineer-applications-",
-          "source": "LinkedIn (SmartRecruiters)",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
           "slug": "front-end-software-engineer-zaelot-csv-asj-20",
           "title": "Front-end Software Engineer",
           "company": "Zaelot",
-          "location": "Remote (Latin America)",
+          "location": "Latin America",
           "workMode": "Remote",
-          "salary": "$4,000–$6,500/mo",
+          "salary": "$4k – $7k/mo",
           "applyUrl": "https://www.linkedin.com/jobs/view/4469494895",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -362,18 +362,18 @@
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://jobs.smartrecruiters.com/Grab/744000114898887?utm_source=Israel+VC+Forum+job+board&utm_medium=getro.com&gh_src=Israel+VC+Forum+job+board",
-          "source": "Grab (SmartRecruiters)",
+          "source": "SmartRecruiters",
           "hasDetailPage": true
         },
         {
           "slug": "software-engineer-machine-learning-linkedin-csv-asj-46",
           "title": "Software Engineer - Machine Learning",
           "company": "LinkedIn",
-          "location": "Sunnyvale / San Francisco / New York City - USA",
+          "location": "Sunnyvale / San Francisco / New York City",
           "workMode": "Hybrid",
-          "salary": "$114,000 - $189,000",
+          "salary": "$114k – $189k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000118505282-software-engineer-machine-learning",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         }
       ]
@@ -442,7 +442,7 @@
           "slug": "iot-embedded-systems-engineer-swisspeak-partners-g-csv-arc-1763",
           "title": "IoT Embedded Systems Engineer",
           "company": "SwissPeak Partners GmbH",
-          "location": "Bern, Berne, Switzerland",
+          "location": "Bern, Switzerland",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/iot-embedded-systems-engineer-bern-276013",
@@ -458,13 +458,13 @@
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/arista-networks/jobs/software-engineer-kernel-and-bios-dublin-ireland?utm_source=api",
           "source": "Himalayas",
-          "hasDetailPage": true
+          "hasDetailPage": false
         },
         {
           "slug": "embedded-systems-engineer-fpga-expert-mercor-csv-arc-2039",
           "title": "Embedded Systems Engineer - FPGA Expert",
           "company": "Mercor",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "USD 100-120 / hourly",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/embedded-systems-engineer-fpga-expert?utm_source=api",
@@ -488,7 +488,7 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://pixl.ltd/jobs/b0a2754307e0076a14858e6f/product-designer-ui-ux",
-          "source": "PIXL Jobs / BambooHR",
+          "source": "PIXL Jobs",
           "hasDetailPage": true
         },
         {
@@ -583,9 +583,9 @@
           "company": "Anthropic",
           "location": "San Francisco, CA / New York, NY, USA",
           "workMode": "Hybrid",
-          "salary": "$300,000–$320,000/yr",
+          "salary": "$300k – $320k/yr",
           "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5386971008",
-          "source": "Anthropic (Greenhouse)",
+          "source": "Anthropic",
           "hasDetailPage": true
         },
         {
@@ -634,11 +634,11 @@
           "slug": "data-scientist-ii-aws-quick-amazon-csv-asj-31",
           "title": "Data Scientist II - AWS Quick",
           "company": "Amazon",
-          "location": "United States - location in posting",
+          "location": "United States",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.amazon.jobs/en-gb/jobs/10602065/data-scientist-ii-aws-quick",
-          "source": "Amazon.jobs",
+          "source": "Amazon Jobs",
           "hasDetailPage": true
         },
         {
@@ -647,9 +647,9 @@
           "company": "Emirates Group",
           "location": "Dubai - UAE",
           "workMode": "Onsite",
-          "salary": "Not listed - tax-free salary stated without figure",
+          "salary": "Tax-free package",
           "applyUrl": "https://www.gulftalent.com/uae/jobs/senior-data-scientist-537434",
-          "source": "GulfTalent / Emirates Group",
+          "source": "GulfTalent",
           "hasDetailPage": true
         },
         {
@@ -658,9 +658,9 @@
           "company": "LinkedIn",
           "location": "United States",
           "workMode": "Hybrid",
-          "salary": "$168,000 - $276,000",
+          "salary": "$168k – $276k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000108270154-sr-staff-data-scientist-linkedin-premium",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
@@ -669,9 +669,9 @@
           "company": "LinkedIn",
           "location": "United States",
           "workMode": "Hybrid",
-          "salary": "$101,000 - $167,000",
+          "salary": "$101k – $167k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000159509679",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
@@ -680,19 +680,19 @@
           "company": "LinkedIn",
           "location": "United States",
           "workMode": "Hybrid",
-          "salary": "$125,000 - $205,000",
+          "salary": "$125k – $205k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000144130700-senior-data-scientist",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
-          "slug": "applied-scientist-i-buyer-risk-prevention-brp-amazon-gh11",
-          "title": "Applied Scientist I - Buyer Risk Prevention - BRP",
+          "slug": "applied-scientist-i-worldwide-returns-recommerce-science-amazon-gh21",
+          "title": "Applied Scientist I - Worldwide Returns & Recommerce - Science",
           "company": "Amazon",
-          "location": "Bengaluru, India",
+          "location": "Hyderabad, India",
           "workMode": "Onsite",
           "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10596351/apply",
+          "applyUrl": "https://www.amazon.jobs/jobs/10606600/apply",
           "source": "GitHub Jobs",
           "hasDetailPage": true
         }
@@ -709,7 +709,7 @@
           "slug": "senior-data-analyst-fraud-moniepoint-arb102",
           "title": "Senior Data Analyst - Fraud",
           "company": "Moniepoint",
-          "location": "Remote",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Market Rate (EU/Global)",
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/moniepoint/remote-senior-data-analyst-fraud-48798",
@@ -750,26 +750,26 @@
           "hasDetailPage": true
         },
         {
-          "slug": "product-data-analyst-midcore-puzzle-games-in-voodoo-csv-arc-1177",
-          "title": "Product Data Analyst - Midcore & Puzzle Games - Internship",
-          "company": "Voodoo",
-          "location": "Paris",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.fr/jobs/companies/voodoo/product-data-analyst-midcore-puzzle-games-internship-paris-342759",
-          "source": "Arbeitnow",
+          "slug": "senior-data-analyst-optrust-csv-asj-39",
+          "title": "Senior Data Analyst",
+          "company": "OPTrust",
+          "location": "Toronto - Canada",
+          "workMode": "Hybrid",
+          "salary": "CA$105k – CA$129k/yr",
+          "applyUrl": "https://publicjobs.ca/jobs/optrust/senior-data-analyst/",
+          "source": "PublicJobs.ca",
           "hasDetailPage": true
         },
         {
-          "slug": "product-data-analyst-midcore-games-voodoo-csv-arc-1178",
-          "title": "Product Data Analyst - Midcore Games",
-          "company": "Voodoo",
-          "location": "Paris",
+          "slug": "data-analyst-spruce-csv-arc-1140",
+          "title": "Data Analyst",
+          "company": "Spruce",
+          "location": "Bristol",
           "workMode": "Onsite",
           "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.fr/jobs/companies/voodoo/product-data-analyst-midcore-games-paris-478071",
+          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/spruce/data-analyst-bristol-17541",
           "source": "Arbeitnow",
-          "hasDetailPage": true
+          "hasDetailPage": false
         }
       ]
     },
@@ -784,33 +784,11 @@
           "slug": "software-engineer-machine-learning-linkedin-csv-asj-46",
           "title": "Software Engineer - Machine Learning",
           "company": "LinkedIn",
-          "location": "Sunnyvale / San Francisco / New York City - USA",
+          "location": "Sunnyvale / San Francisco / New York City",
           "workMode": "Hybrid",
-          "salary": "$114,000 - $189,000",
+          "salary": "$114k – $189k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000118505282-software-engineer-machine-learning",
-          "source": "SmartRecruiters / LinkedIn Careers",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "data-engineer-i-business-data-technologies-amazon-gh12",
-          "title": "Data Engineer I - Business Data Technologies",
-          "company": "Amazon",
-          "location": "Hyderabad, India",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10602774/apply",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "data-engineer-i-spiv-data-engineering-amazon-gh15",
-          "title": "Data Engineer I - SPIV Data Engineering",
-          "company": "Amazon",
-          "location": "Bengaluru, India",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10597397/apply",
-          "source": "GitHub Jobs",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
@@ -832,6 +810,28 @@
           "workMode": "Onsite",
           "salary": "FAANG+ / Top Tier Band",
           "applyUrl": "https://www.amazon.jobs/jobs/10616299/apply",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "data-engineer-i-business-data-technologies-amazon-gh12",
+          "title": "Data Engineer I - Business Data Technologies",
+          "company": "Amazon",
+          "location": "Hyderabad, India",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.amazon.jobs/jobs/10602774/apply",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "data-engineer-i-spiv-data-engineering-amazon-gh15",
+          "title": "Data Engineer I - SPIV Data Engineering",
+          "company": "Amazon",
+          "location": "Bengaluru, India",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.amazon.jobs/jobs/10597397/apply",
           "source": "GitHub Jobs",
           "hasDetailPage": true
         },
@@ -870,11 +870,11 @@
           "slug": "data-scientist-ii-aws-quick-amazon-csv-asj-31",
           "title": "Data Scientist II - AWS Quick",
           "company": "Amazon",
-          "location": "United States - location in posting",
+          "location": "United States",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.amazon.jobs/en-gb/jobs/10602065/data-scientist-ii-aws-quick",
-          "source": "Amazon.jobs",
+          "source": "Amazon Jobs",
           "hasDetailPage": true
         },
         {
@@ -883,9 +883,9 @@
           "company": "Emirates Group",
           "location": "Dubai - UAE",
           "workMode": "Onsite",
-          "salary": "Not listed - tax-free salary stated without figure",
+          "salary": "Tax-free package",
           "applyUrl": "https://www.gulftalent.com/uae/jobs/senior-data-scientist-537434",
-          "source": "GulfTalent / Emirates Group",
+          "source": "GulfTalent",
           "hasDetailPage": true
         },
         {
@@ -894,9 +894,9 @@
           "company": "LinkedIn",
           "location": "United States",
           "workMode": "Hybrid",
-          "salary": "$168,000 - $276,000",
+          "salary": "$168k – $276k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000108270154-sr-staff-data-scientist-linkedin-premium",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
@@ -905,20 +905,20 @@
           "company": "LinkedIn",
           "location": "United States",
           "workMode": "Hybrid",
-          "salary": "$125,000 - $205,000",
+          "salary": "$125k – $205k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000144130700-senior-data-scientist",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
           "slug": "software-engineer-machine-learning-linkedin-csv-asj-46",
           "title": "Software Engineer - Machine Learning",
           "company": "LinkedIn",
-          "location": "Sunnyvale / San Francisco / New York City - USA",
+          "location": "Sunnyvale / San Francisco / New York City",
           "workMode": "Hybrid",
-          "salary": "$114,000 - $189,000",
+          "salary": "$114k – $189k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000118505282-software-engineer-machine-learning",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         }
       ]
@@ -938,7 +938,7 @@
           "workMode": "Hybrid",
           "salary": "Competitive",
           "applyUrl": "https://jobs.smartrecruiters.com/linkedin3/744000103110061-senior-machine-learning-engineer-",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
@@ -956,7 +956,7 @@
           "slug": "ai-engineer-ftc-masabi-csv-arc-1342",
           "title": "AI Engineer (FTC)",
           "company": "Masabi",
-          "location": "United Kingdom - Remote",
+          "location": "United Kingdom",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/masabi/ai-engineer-ftc-london-154925",
@@ -1022,9 +1022,9 @@
           "company": "OPTrust",
           "location": "Toronto - Canada",
           "workMode": "Hybrid",
-          "salary": "CAD $104,550 - $128,763 per year",
+          "salary": "CA$105k – CA$129k/yr",
           "applyUrl": "https://publicjobs.ca/jobs/optrust/senior-data-analyst/",
-          "source": "PublicJobs.ca / OPTrust Careers",
+          "source": "PublicJobs.ca",
           "hasDetailPage": true
         },
         {
@@ -1055,7 +1055,7 @@
           "company": "Descript",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 200000-250000 / annual",
+          "salary": "$200k – $250k/yr",
           "applyUrl": "https://himalayas.app/companies/descript/jobs/lead-data-scientist-product?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -1086,7 +1086,7 @@
           "company": "Grafana Labs",
           "location": "Germany, Spain, Sweden, United Kingdom",
           "workMode": "Remote",
-          "salary": "SEK 878578-1054294 / annual",
+          "salary": "SEK 878578-1054294/yr",
           "applyUrl": "https://himalayas.app/companies/grafana-labs/jobs/staff-software-engineer-databases-sre-sweden-remote?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1097,7 +1097,7 @@
           "company": "Valiant Solutions",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 115000-135000 / annual",
+          "salary": "$115k – $135k/yr",
           "applyUrl": "https://himalayas.app/companies/valiant-solutions/jobs/senior-data-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1106,9 +1106,9 @@
           "slug": "software-engineer-december-2026-graduates-meow-csv-asj-5",
           "title": "Software Engineer - December 2026 Graduates",
           "company": "Meow",
-          "location": "United States (city not stated on posting)",
+          "location": "United States",
           "workMode": "Onsite",
-          "salary": "$140,000–$150,000/yr",
+          "salary": "$140k – $150k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/software-engineer-december-2026-graduates-at-meow-4466618990",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -1117,7 +1117,7 @@
           "slug": "senior-database-administrator-btse-csv-arc-1589",
           "title": "Senior Database Administrator",
           "company": "BTSE",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/btse/jobs/senior-database-administrator?utm_source=api",
@@ -1159,9 +1159,9 @@
           "slug": "senior-information-security-analyst-secops-dla-piper-csv-asj-74",
           "title": "Senior Information Security Analyst (SecOps)",
           "company": "DLA Piper",
-          "location": "Washington DC / Atlanta / Austin / Baltimore / Chicago / Northern Virginia, USA - Hybrid",
+          "location": "Washington DC / Atlanta / Austin / Baltimo",
           "workMode": "Hybrid",
-          "salary": "$94,490-$131,164/yr",
+          "salary": "$94k – $131k/yr",
           "applyUrl": "https://likeremote.com/jobs/baltimore-md-senior-information-security-analyst-r2026-2619-01a07e56",
           "source": "LikeRemote (DLA Piper)",
           "hasDetailPage": true
@@ -1194,7 +1194,7 @@
           "company": "Clear Capital",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 114000-139000 / annual",
+          "salary": "$114k – $139k/yr",
           "applyUrl": "https://himalayas.app/companies/clear-capital/jobs/grc-security-analyst?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1205,7 +1205,7 @@
           "company": "Cognyte",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 75000-90000 / annual",
+          "salary": "$75k – $90k/yr",
           "applyUrl": "https://himalayas.app/companies/cognyte/jobs/spg-threat-intelligence-analyst?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1214,7 +1214,7 @@
           "slug": "ai-safety-expert-fully-remote-up-to-37-task-mercor-csv-arc-1911",
           "title": "AI Safety Expert - Fully Remote | Up to $37/task",
           "company": "Mercor",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/ai-safety-expert-fully-remote-up-to-37-task?utm_source=api",
@@ -1234,20 +1234,20 @@
           "slug": "cloud-security-engineer-apj-clickhouse-csv-asj-72",
           "title": "Cloud Security Engineer - APJ",
           "company": "ClickHouse",
-          "location": "Remote from Australia, Japan, Singapore",
+          "location": "Remote from Australia, Singapore",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobs.ashbyhq.com/clickhouse/7c25b401-3ea0-4dd4-aae0-bd19abf91bdd",
-          "source": "Ashby / ClickHouse",
+          "source": "Ashby",
           "hasDetailPage": true
         },
         {
           "slug": "senior-information-security-analyst-secops-dla-piper-csv-asj-74",
           "title": "Senior Information Security Analyst (SecOps)",
           "company": "DLA Piper",
-          "location": "Washington DC / Atlanta / Austin / Baltimore / Chicago / Northern Virginia, USA - Hybrid",
+          "location": "Washington DC / Atlanta / Austin / Baltimo",
           "workMode": "Hybrid",
-          "salary": "$94,490-$131,164/yr",
+          "salary": "$94k – $131k/yr",
           "applyUrl": "https://likeremote.com/jobs/baltimore-md-senior-information-security-analyst-r2026-2619-01a07e56",
           "source": "LikeRemote (DLA Piper)",
           "hasDetailPage": true
@@ -1256,11 +1256,11 @@
           "slug": "staff-security-engineer-security-operations-league-csv-asj-76",
           "title": "Staff Security Engineer (Security Operations)",
           "company": "League",
-          "location": "Toronto, ON, Canada",
+          "location": "Toronto, Canada",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://job-boards.greenhouse.io/leagueinc/jobs/6254203004",
-          "source": "Greenhouse / League",
+          "source": "Greenhouse",
           "hasDetailPage": true
         },
         {
@@ -1278,7 +1278,7 @@
           "slug": "network-security-engineer-l3-northbay-csv-asj-88",
           "title": "Network Security Engineer (L3)",
           "company": "Northbay",
-          "location": "Lahore / Karachi / Islamabad, Pakistan - Hybrid (UAE-based client)",
+          "location": "Lahore / Karachi / Islamabad, Pakistan - H",
           "workMode": "Hybrid",
           "salary": "Competitive",
           "applyUrl": "https://builtin.com/job/network-security-engineer-l3/12337889",
@@ -1309,18 +1309,18 @@
           "slug": "ai-penetration-testing-expert-alignerr-csv-asj-71",
           "title": "AI Penetration Testing Expert",
           "company": "Alignerr",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "$60-$120/hour",
           "applyUrl": "https://www.aitrainingpay.com/jobs/ai-penetration-testing-expert-alignerr",
-          "source": "AITrainingPay / Alignerr",
+          "source": "AITrainingPay",
           "hasDetailPage": true
         },
         {
           "slug": "senior-web-application-penetration-tester-cybersecorg-csv-asj-73",
           "title": "Senior Web Application Penetration Tester",
           "company": "CyberSecOrg",
-          "location": "Remote (via Rozee.pk, Pakistan)",
+          "location": "via Rozee.pk, Pakistan",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://www.rozee.pk/senior-web-application-penetration-tester-jobs-1965589",
@@ -1346,7 +1346,7 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobs.lever.co/jobgether/3abfccf4-e2be-4fb9-85e0-88c96952b40d",
-          "source": "Lever / Jobgether",
+          "source": "Lever",
           "hasDetailPage": true
         },
         {
@@ -1366,7 +1366,7 @@
           "company": "Dark Wolf Solutions",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 155000-170000 / annual",
+          "salary": "$155k – $170k/yr",
           "applyUrl": "https://himalayas.app/companies/dark-wolf-solutions/jobs/senior-penetration-tester?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -1395,11 +1395,11 @@
           "slug": "staff-security-engineer-security-operations-league-csv-asj-76",
           "title": "Staff Security Engineer (Security Operations)",
           "company": "League",
-          "location": "Toronto, ON, Canada",
+          "location": "Toronto, Canada",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://job-boards.greenhouse.io/leagueinc/jobs/6254203004",
-          "source": "Greenhouse / League",
+          "source": "Greenhouse",
           "hasDetailPage": true
         },
         {
@@ -1470,9 +1470,9 @@
           "slug": "principal-security-technology-strategist-cloud-software-group-csv-arc-1824",
           "title": "Principal Security Technology Strategist",
           "company": "Cloud Software Group",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "CAD 157699-207699 / annual",
+          "salary": "CA$158k – CA$208k/yr",
           "applyUrl": "https://himalayas.app/companies/cloud-software-group/jobs/principal-security-technology-strategist-5054621000?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1483,7 +1483,7 @@
           "company": "Datavant",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 184000-230000 / annual",
+          "salary": "$184k – $230k/yr",
           "applyUrl": "https://himalayas.app/companies/datavant/jobs/sr-application-security-architect-fedramp?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1505,7 +1505,7 @@
           "company": "FIS",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 171670-291830 / annual",
+          "salary": "$172k – $292k/yr",
           "applyUrl": "https://himalayas.app/companies/fis/jobs/principal-cybersecurity-architect?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -1534,20 +1534,20 @@
           "slug": "site-reliability-engineer-platform-infrastru-elastic-csv-asj-66",
           "title": "Site Reliability Engineer - Platform Infrastructure",
           "company": "Elastic",
-          "location": "Remote, United States",
+          "location": "United States",
           "workMode": "Remote",
-          "salary": "$133,100-$166,700/yr; $185,900-$230,200 in select metros",
+          "salary": "$133k – $167k/yr",
           "applyUrl": "https://wantremote.com/job/site-reliability-engineer-platform-infrastructure-91377",
-          "source": "WantRemote / Elastic",
+          "source": "WantRemote",
           "hasDetailPage": true
         },
         {
           "slug": "senior-information-security-analyst-secops-dla-piper-csv-asj-74",
           "title": "Senior Information Security Analyst (SecOps)",
           "company": "DLA Piper",
-          "location": "Washington DC / Atlanta / Austin / Baltimore / Chicago / Northern Virginia, USA - Hybrid",
+          "location": "Washington DC / Atlanta / Austin / Baltimo",
           "workMode": "Hybrid",
-          "salary": "$94,490-$131,164/yr",
+          "salary": "$94k – $131k/yr",
           "applyUrl": "https://likeremote.com/jobs/baltimore-md-senior-information-security-analyst-r2026-2619-01a07e56",
           "source": "LikeRemote (DLA Piper)",
           "hasDetailPage": true
@@ -1567,11 +1567,11 @@
           "slug": "staff-security-engineer-security-operations-league-csv-asj-76",
           "title": "Staff Security Engineer (Security Operations)",
           "company": "League",
-          "location": "Toronto, ON, Canada",
+          "location": "Toronto, Canada",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://job-boards.greenhouse.io/leagueinc/jobs/6254203004",
-          "source": "Greenhouse / League",
+          "source": "Greenhouse",
           "hasDetailPage": true
         },
         {
@@ -1589,8 +1589,8 @@
           "slug": "staff-security-engineer-incident-response-databricks-csv-arc-1843",
           "title": "Staff Security Engineer, Incident Response",
           "company": "databricks",
-          "location": "Global Remote",
-          "workMode": "Remote",
+          "location": "Global",
+          "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/databricks/staff-security-engineer-incident-response-206053",
           "source": "Arbeitnow",
@@ -1622,7 +1622,7 @@
           "company": "Clear Capital",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 114000-139000 / annual",
+          "salary": "$114k – $139k/yr",
           "applyUrl": "https://himalayas.app/companies/clear-capital/jobs/grc-security-analyst?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1644,7 +1644,7 @@
           "company": "GitLab",
           "location": "Canada, United States",
           "workMode": "Remote",
-          "salary": "USD 139200-189000 / annual",
+          "salary": "$139k – $189k/yr",
           "applyUrl": "https://himalayas.app/companies/gitlab-com/jobs/senior-security-risk-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -1684,7 +1684,7 @@
           "slug": "cloud-engineer-hallo-csv-arc-1512",
           "title": "Cloud Engineer",
           "company": "Hallo",
-          "location": "Amersfoort, Utrecht, Nederland",
+          "location": "Amersfoort, Nederland",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/hallo/cloud-engineer-amersfoort-270541",
@@ -1706,7 +1706,7 @@
           "slug": "senior-azure-cloud-engineer-epam-systems-csv-asj-52",
           "title": "Senior Azure Cloud Engineer",
           "company": "EPAM Systems",
-          "location": "Remote - location in posting",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://careers.epam.com/en/vacancy/senior-azure-cloud-engineer-blt4kgu440ahc8cy3ge_en",
@@ -1714,8 +1714,8 @@
           "hasDetailPage": true
         },
         {
-          "slug": "senior-cloud-engineer-aws-java-remote-as314--smart-working-soluti-csv-asj-58",
-          "title": "Senior Cloud Engineer - AWS / Java (Remote) [AS314] (PK)",
+          "slug": "senior-cloud-engineer-aws-java-remote-smart-working-soluti-csv-asj-58",
+          "title": "Senior Cloud Engineer - AWS / Java (Remote)",
           "company": "Smart Working Solutions",
           "location": "Lahore - Pakistan",
           "workMode": "Remote",
@@ -1732,7 +1732,7 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://www.remotebackendjobs.com/cmwawce1m0we94yqh62qwrw9z-senior-cloud-engineer-azure",
-          "source": "Remote Backend Jobs / Jobgether",
+          "source": "Remote Backend Jobs",
           "hasDetailPage": true
         },
         {
@@ -1794,7 +1794,7 @@
           "company": "Capital One",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 244700-307200 / annual",
+          "salary": "$245k – $307k/yr",
           "applyUrl": "https://himalayas.app/companies/capital-one/jobs/director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1805,7 +1805,7 @@
           "company": "Morgan McKinley (client: e-commerce technology company)",
           "location": "Tokyo - Japan",
           "workMode": "Remote",
-          "salary": "JPY 6,000 - 7,000 per hour",
+          "salary": "JPY 6,000 - 7,000/hr",
           "applyUrl": "https://www.morganmckinley.com/jp/jobs/tokyo/haken-cloud-architect-aws-azure-tokyo/1105784",
           "source": "Morgan McKinley",
           "hasDetailPage": true
@@ -1849,7 +1849,7 @@
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://careers.sh/en/company/conrad-labs/jobs/517321",
-          "source": "Careers.sh / Conrad Labs",
+          "source": "Careers.sh",
           "hasDetailPage": true
         },
         {
@@ -1878,11 +1878,11 @@
           "slug": "cloud-security-engineer-apj-clickhouse-csv-asj-72",
           "title": "Cloud Security Engineer - APJ",
           "company": "ClickHouse",
-          "location": "Remote from Australia, Japan, Singapore",
+          "location": "Remote from Australia, Singapore",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobs.ashbyhq.com/clickhouse/7c25b401-3ea0-4dd4-aae0-bd19abf91bdd",
-          "source": "Ashby / ClickHouse",
+          "source": "Ashby",
           "hasDetailPage": true
         },
         {
@@ -1909,9 +1909,9 @@
           "slug": "staff-engineer-site-reliability-babylist-csv-asj-61",
           "title": "Staff Engineer, Site Reliability",
           "company": "Babylist",
-          "location": "Remote, US & Canada",
+          "location": "US & Canada",
           "workMode": "Remote",
-          "salary": "$226,673-$271,991/yr + 20% bonus",
+          "salary": "$227k – $272k/yr",
           "applyUrl": "https://builtin.com/job/staff-engineer-site-reliability/11995954",
           "source": "Built In",
           "hasDetailPage": true
@@ -1931,18 +1931,18 @@
           "slug": "site-reliability-engineer-platform-infrastru-elastic-csv-asj-66",
           "title": "Site Reliability Engineer - Platform Infrastructure",
           "company": "Elastic",
-          "location": "Remote, United States",
+          "location": "United States",
           "workMode": "Remote",
-          "salary": "$133,100-$166,700/yr; $185,900-$230,200 in select metros",
+          "salary": "$133k – $167k/yr",
           "applyUrl": "https://wantremote.com/job/site-reliability-engineer-platform-infrastructure-91377",
-          "source": "WantRemote / Elastic",
+          "source": "WantRemote",
           "hasDetailPage": true
         },
         {
           "slug": "site-reliability-engineer-trackunit-csv-asj-68",
           "title": "Site Reliability Engineer",
           "company": "Trackunit",
-          "location": "London, ON, Canada - Hybrid",
+          "location": "London, Canada - Hybrid",
           "workMode": "Hybrid",
           "salary": "C$80,000-C$110,000/yr",
           "applyUrl": "https://careers.trackunit.com/jobs/8802577-site-reliability-engineer",
@@ -1984,7 +1984,7 @@
           "slug": "senior-network-engineer-bairesdev-csv-asj-81",
           "title": "Senior Network Engineer",
           "company": "BairesDev",
-          "location": "Worldwide - Remote (100% remote)",
+          "location": "Worldwide (100% remote)",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://remotive.com/remote/jobs/engineering/senior-network-engineer-6665102",
@@ -2006,7 +2006,7 @@
           "slug": "network-engineer-l3harris-technologie-csv-asj-85",
           "title": "Network Engineer",
           "company": "L3Harris Technologies",
-          "location": "Abu Dhabi, UAE - Onsite, Zayed Military City",
+          "location": "Abu Dhabi, UAE - Onsite, Zayed Military Ci",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://careers.l3harris.com/en/job/abu-dhabi-emirate/network-engineer/4832/103522392256",
@@ -2017,7 +2017,7 @@
           "slug": "network-security-engineer-l3-northbay-csv-asj-88",
           "title": "Network Security Engineer (L3)",
           "company": "Northbay",
-          "location": "Lahore / Karachi / Islamabad, Pakistan - Hybrid (UAE-based client)",
+          "location": "Lahore / Karachi / Islamabad, Pakistan - H",
           "workMode": "Hybrid",
           "salary": "Competitive",
           "applyUrl": "https://builtin.com/job/network-security-engineer-l3/12337889",
@@ -2041,7 +2041,7 @@
           "company": "Aureus Academy",
           "location": "Singapore Singapore",
           "workMode": "Onsite",
-          "salary": "$3,000 - $4,000 (period/currency not stated)",
+          "salary": "$3k – $4k/yr",
           "applyUrl": "https://www.aureusacademy.com/careers/network-systems-admins",
           "source": "Aureus Academy Careers",
           "hasDetailPage": true
@@ -2061,9 +2061,9 @@
           "company": "City of Kingston",
           "location": "Kingston Ontario Canada",
           "workMode": "Hybrid",
-          "salary": "$85,799.10 - $107,172.54 / year",
+          "salary": "$85,799.10 - $107,172.54 / y",
           "applyUrl": "https://fr.joboffer.com/jobs/SystemsNetwork-Administrator-Regular-Full-time-007518997928f15c",
-          "source": "JobOffer.com / City of Kingston",
+          "source": "JobOffer.com",
           "hasDetailPage": true
         },
         {
@@ -2092,7 +2092,7 @@
           "slug": "cloud-desktop-support-technician-remote-lata-atmosera-csv-arc-2078",
           "title": "Cloud Desktop Support Technician (Remote - LATAM)",
           "company": "Atmosera",
-          "location": "Argentina, Chile, Colombia, Dominican Republic, Ecuador",
+          "location": "Argentina +4",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/atmosera/jobs/cloud-desktop-support-technician-remote-latam?utm_source=api",
@@ -2105,7 +2105,7 @@
           "company": "Sequoia Connect",
           "location": "Mexico",
           "workMode": "Remote",
-          "salary": "USD 100000-100000 / annual",
+          "salary": "$100k – $100k/yr",
           "applyUrl": "https://himalayas.app/companies/sequoia-connect/jobs/sr-network-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -2125,7 +2125,7 @@
           "company": "Aureus Academy",
           "location": "Singapore Singapore",
           "workMode": "Onsite",
-          "salary": "$3,000 - $4,000 (period/currency not stated)",
+          "salary": "$3k – $4k/yr",
           "applyUrl": "https://www.aureusacademy.com/careers/network-systems-admins",
           "source": "Aureus Academy Careers",
           "hasDetailPage": true
@@ -2136,9 +2136,9 @@
           "company": "City of Kingston",
           "location": "Kingston Ontario Canada",
           "workMode": "Hybrid",
-          "salary": "$85,799.10 - $107,172.54 / year",
+          "salary": "$85,799.10 - $107,172.54 / y",
           "applyUrl": "https://fr.joboffer.com/jobs/SystemsNetwork-Administrator-Regular-Full-time-007518997928f15c",
-          "source": "JobOffer.com / City of Kingston",
+          "source": "JobOffer.com",
           "hasDetailPage": true
         },
         {
@@ -2147,7 +2147,7 @@
           "company": "Jonas und der Wolf GmbH",
           "location": "Berlin Germany",
           "workMode": "Hybrid",
-          "salary": "EUR 50,000 - 70,000 / year (40-hr week)",
+          "salary": "€50k – €70k/hr",
           "applyUrl": "https://en.devjobs.de/job/03d474cdac75204e5a19a17533a464ba",
           "source": "DEVjobs.de",
           "hasDetailPage": true
@@ -2156,7 +2156,7 @@
           "slug": "cloud-desktop-support-technician-remote-lata-atmosera-csv-arc-2078",
           "title": "Cloud Desktop Support Technician (Remote - LATAM)",
           "company": "Atmosera",
-          "location": "Argentina, Chile, Colombia, Dominican Republic, Ecuador",
+          "location": "Argentina +4",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/atmosera/jobs/cloud-desktop-support-technician-remote-latam?utm_source=api",
@@ -2178,7 +2178,7 @@
           "slug": "linux-ubuntu-24-04-specialist-ai-trainer-mercor-csv-arc-1696",
           "title": "Linux Ubuntu 24.04 Specialist - AI Trainer",
           "company": "Mercor",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "USD 60-70 / hourly",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/linux-ubuntu-24-04-specialist-ai-trainer?utm_source=api",
@@ -2200,9 +2200,9 @@
           "company": "6sense",
           "location": "Remote United States",
           "workMode": "Remote",
-          "salary": "$73,577.25 - $103,913.30 / year",
+          "salary": "$73,577.25 - $103,913.30 / y",
           "applyUrl": "https://devglobaljobs.com/jobs/detail/178434540",
-          "source": "Dev Global Jobs (via Jobicy)",
+          "source": "Direct Portal",
           "hasDetailPage": true
         },
         {
@@ -2255,7 +2255,7 @@
           "company": "ExtraHop Networks",
           "location": "United Kingdom",
           "workMode": "Remote",
-          "salary": "GBP 30000-35000 / annual",
+          "salary": "£30k – £35k/yr",
           "applyUrl": "https://himalayas.app/companies/extrahop-networks/jobs/support-engineer-i-uk?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -2350,20 +2350,20 @@
           "company": "ASA Technologies",
           "location": "Lahore Pakistan",
           "workMode": "Onsite",
-          "salary": "PKR 100,000 - 150,000 per month",
+          "salary": "PKR 100,000 - 150,000 per mo",
           "applyUrl": "https://www.rozee.pk/EN/senior-uiux-and-landing-page-designer-valencia-town-lahore-4-years-of-experience-lahore-jobs-1981278?utm_source=jobDetail&utm_medium=website&utm_content=similarJobs_1981278&utm_campaign=rozee.pk_job_search",
-          "source": "ROZEE.PK",
+          "source": "Rozee.pk",
           "hasDetailPage": true
         },
         {
-          "slug": "ui-ux-designer-a26472-activate-interactive-csv-asj-112",
-          "title": "UI/UX Designer - A26472",
+          "slug": "ui-ux-designer-activate-interactive-csv-asj-112",
+          "title": "UI/UX Designer",
           "company": "Activate Interactive Pte Ltd",
           "location": "Singapore Singapore",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "http://jobspundit.com/job/workable-bc1e633b-c7f9-4d06-856d-1803dd8e42ad/",
-          "source": "JobsPundit / Workable",
+          "source": "JobsPundit",
           "hasDetailPage": true
         },
         {
@@ -2383,9 +2383,9 @@
           "company": "Lloyds Banking Group",
           "location": "London UK",
           "workMode": "Hybrid",
-          "salary": "£72,702 - £80,780",
+          "salary": "£73k – £81k/yr",
           "applyUrl": "https://www.lloydsbankinggroup.com/careers/job-search/workday-job.167189.html",
-          "source": "Lloyds Banking Group Careers",
+          "source": "Direct Portal",
           "hasDetailPage": true
         },
         {
@@ -2396,7 +2396,7 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://pixl.ltd/jobs/b0a2754307e0076a14858e6f/product-designer-ui-ux",
-          "source": "PIXL Jobs / BambooHR",
+          "source": "PIXL Jobs",
           "hasDetailPage": true
         },
         {
@@ -2405,7 +2405,7 @@
           "company": "TP-Link Systems Inc.",
           "location": "Irvine CA USA",
           "workMode": "Onsite",
-          "salary": "$105,000 - $115,000",
+          "salary": "$105k – $115k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/ux-ui-designer-at-tp-link-systems-inc-4487997860",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -2425,9 +2425,9 @@
           "company": "ASA Technologies",
           "location": "Lahore Pakistan",
           "workMode": "Onsite",
-          "salary": "PKR 100,000 - 150,000 per month",
+          "salary": "PKR 100,000 - 150,000 per mo",
           "applyUrl": "https://www.rozee.pk/EN/senior-uiux-and-landing-page-designer-valencia-town-lahore-4-years-of-experience-lahore-jobs-1981278?utm_source=jobDetail&utm_medium=website&utm_content=similarJobs_1981278&utm_campaign=rozee.pk_job_search",
-          "source": "ROZEE.PK",
+          "source": "Rozee.pk",
           "hasDetailPage": true
         },
         {
@@ -2458,9 +2458,9 @@
           "company": "Lloyds Banking Group",
           "location": "London UK",
           "workMode": "Hybrid",
-          "salary": "£72,702 - £80,780",
+          "salary": "£73k – £81k/yr",
           "applyUrl": "https://www.lloydsbankinggroup.com/careers/job-search/workday-job.167189.html",
-          "source": "Lloyds Banking Group Careers",
+          "source": "Direct Portal",
           "hasDetailPage": true
         },
         {
@@ -2471,7 +2471,7 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://pixl.ltd/jobs/b0a2754307e0076a14858e6f/product-designer-ui-ux",
-          "source": "PIXL Jobs / BambooHR",
+          "source": "PIXL Jobs",
           "hasDetailPage": true
         },
         {
@@ -2500,7 +2500,7 @@
           "company": "ABOUT YOU",
           "location": "Berlin Germany",
           "workMode": "Hybrid",
-          "salary": "€65,000–€75,000/year",
+          "salary": "€65k – €75k/yr",
           "applyUrl": "https://corporate.aboutyou.de/en/career/jobs/senior-quality-assurance-engineer-campaign-engine-all-genders-berlin-germany",
           "source": "ABOUT YOU Careers",
           "hasDetailPage": true
@@ -2513,7 +2513,7 @@
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.rozee.pk/EN/senior-sqa-engineer-lahore-jobs-1974052?utm_source=jobSearch&utm_medium=website&utm_content=jobSearch_1974052&utm_campaign=rozee.pk_job_search",
-          "source": "ROZEE.PK",
+          "source": "Rozee.pk",
           "hasDetailPage": true
         },
         {
@@ -2555,7 +2555,7 @@
           "company": "Sokin",
           "location": "Toronto ON Canada",
           "workMode": "Hybrid",
-          "salary": "CAD 85,000–100,000/year",
+          "salary": "CA$85k – CA$100k/yr",
           "applyUrl": "https://careers.sokin.com/jobs/8799915-qa-analyst-toronto",
           "source": "Sokin Careers",
           "hasDetailPage": true
@@ -2575,7 +2575,7 @@
           "company": "ABOUT YOU",
           "location": "Berlin Germany",
           "workMode": "Hybrid",
-          "salary": "€65,000–€75,000/year",
+          "salary": "€65k – €75k/yr",
           "applyUrl": "https://corporate.aboutyou.de/en/career/jobs/senior-quality-assurance-engineer-campaign-engine-all-genders-berlin-germany",
           "source": "ABOUT YOU Careers",
           "hasDetailPage": true
@@ -2588,7 +2588,7 @@
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.rozee.pk/EN/senior-sqa-engineer-lahore-jobs-1974052?utm_source=jobSearch&utm_medium=website&utm_content=jobSearch_1974052&utm_campaign=rozee.pk_job_search",
-          "source": "ROZEE.PK",
+          "source": "Rozee.pk",
           "hasDetailPage": true
         },
         {
@@ -2619,7 +2619,7 @@
           "company": "Sokin",
           "location": "Toronto ON Canada",
           "workMode": "Hybrid",
-          "salary": "CAD 85,000–100,000/year",
+          "salary": "CA$85k – CA$100k/yr",
           "applyUrl": "https://careers.sokin.com/jobs/8799915-qa-analyst-toronto",
           "source": "Sokin Careers",
           "hasDetailPage": true
@@ -2632,7 +2632,7 @@
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "http://jobs.thermofisher.com/global/en/job/R-01372858/Engineer-II-Software-Test?refId=34jd24&rx_ch=jobpost&rx_id=644f9bf5-d2ec-11f1-8e11-331c53e23557&rx_job=R-01372858&rx_medium=post&rx_paid=0&rx_product=programmatic-ppc",
-          "source": "core&rx_r=none&rx_source=linkedin&rx_ts=20261119T164003Z&rx_viewer=d2b1df8ce44311f182ee91a760aab51d0b567341241c4851b492d6bfa5011cf8&rx_vp=linkedindirectindex",
+          "source": "LinkedIn",
           "hasDetailPage": true
         }
       ]
@@ -2670,7 +2670,7 @@
           "slug": "senior-project-manager-m-f-d-converged-security-access-control-workforce-primion-technology-gmbh-arb6",
           "title": "Senior Project Manager (m/f/d) – Converged Security, Access Control & Workforce Management",
           "company": "Primion Technology GmbH",
-          "location": "Frankfurt, Hessen, Germany",
+          "location": "Frankfurt, Germany",
           "workMode": "Hybrid",
           "salary": "Market Rate (EU/Global)",
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/primion-technology-gmbh/senior-project-manager-converged-security-access-control-workforce-management-frankfurt-244992",
@@ -2703,7 +2703,7 @@
           "slug": "software-engineering-project-manager-m-f-d-tytan-technologies-g-csv-arc-578",
           "title": "Software Engineering Project Manager (m/f/d)",
           "company": "TYTAN Technologies GmbH",
-          "location": "Munich, Bayern, Germany",
+          "location": "Munich, Germany",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/tytan-technologies-gmbh/software-engineering-project-manager-munich-65683",
@@ -2732,7 +2732,7 @@
         },
         {
           "slug": "staff-product-manager-e-commerce-web-upper-funnel-cdi-f-m-d-junior-data-scientist-downstream-demand-forecast-value-chain-arb150",
-          "title": "Staff Product Manager – E-Commerce Web Upper Funnel [CDI] (f/m/d)",
+          "title": "Staff Product Manager – E-Commerce Web Upper Funnel (f/m/d)",
           "company": "Junior Data Scientist - Downstream Demand Forecast - Value Chain ...",
           "location": "Paris, Paris",
           "workMode": "Hybrid",
@@ -2803,7 +2803,7 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/augletics-gmbh/software-qa-engineer-with-scrum-master-responsibilities-konigs-wusterhausen-39793",
           "source": "Arbeitnow",
-          "hasDetailPage": false
+          "hasDetailPage": true
         },
         {
           "slug": "technical-delivery-lead-machine-learning-wearebeyondsports-csv-arc-1459",
@@ -2814,7 +2814,7 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/wearebeyondsports/technical-delivery-lead-machine-learning-london-481887",
           "source": "Arbeitnow",
-          "hasDetailPage": false
+          "hasDetailPage": true
         }
       ]
     },
@@ -2851,7 +2851,7 @@
           "slug": "data-analyst-printful-csv-arc-1094",
           "title": "Data Analyst",
           "company": "Printful",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/printful/jobs/data-analyst?utm_source=api",
@@ -2864,7 +2864,7 @@
           "company": "Thunkable",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 90000-140000 / annual",
+          "salary": "$90k – $140k/yr",
           "applyUrl": "https://himalayas.app/companies/thunkable/jobs/senior-data-analyst-product-analyst?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -2999,18 +2999,18 @@
           "slug": "senior-java-developer-trading-exchange-platf-king-deux-search-con-csv-arc-335",
           "title": "(Senior) Java Developer, Trading / Exchange Platform (blockchain, crypto) | remo",
           "company": "King Deux Search & Consulting",
-          "location": "China, Hong Kong, Singapore",
+          "location": "China, Singapore",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/king-deux-search-consulting/jobs/senior-java-developer-trading-exchange-platform-blockchain-crypto-remo?utm_source=api",
           "source": "Himalayas",
-          "hasDetailPage": true
+          "hasDetailPage": false
         },
         {
           "slug": "binance-accelerator-program-data-scientist-a-binance-csv-arc-933",
           "title": "Binance Accelerator Program - Data Scientist, Analytics",
           "company": "Binance",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/binance/jobs/binance-accelerator-program-data-scientist-analytics?utm_source=api",
@@ -3043,7 +3043,7 @@
           "slug": "automation-qa-engineer-oracle-coinmarketcap-csv-arc-2226",
           "title": "Automation QA Engineer (Oracle)",
           "company": "CoinMarketCap",
-          "location": "Hong Kong, Malaysia, Singapore, Taiwan, United Arab Emirates",
+          "location": "Hong Kong +4",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/coinmarketcap/jobs/automation-qa-engineer-oracle?utm_source=api",
@@ -3063,7 +3063,7 @@
           "slug": "stage-of-afstuderen-interaction-design-xr-ux-voortman-steel-machi-csv-arc-2343",
           "title": "Stage of afstuderen: Interaction Design XR UX/UI",
           "company": "Voortman Steel Machinery",
-          "location": "Rijssen, Overijssel, Nederland",
+          "location": "Rijssen, Nederland",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/voortman-steel-machinery/stage-of-afstuderen-interaction-design-xr-ux-ui-rijssen-45055",
@@ -3083,7 +3083,7 @@
           "slug": "iot-embedded-systems-engineer-swisspeak-partners-g-csv-arc-1763",
           "title": "IoT Embedded Systems Engineer",
           "company": "SwissPeak Partners GmbH",
-          "location": "Bern, Berne, Switzerland",
+          "location": "Bern, Switzerland",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/iot-embedded-systems-engineer-bern-276013",
@@ -3127,7 +3127,7 @@
           "slug": "embedded-linux-field-engineer-for-devices-io-canonical-csv-arc-98",
           "title": "Embedded Linux Field Engineer for Devices/IoT",
           "company": "Canonical",
-          "location": "Anywhere",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/149535-embedded-linux-field-engineer-for-devices-iot",
@@ -3174,7 +3174,7 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/skdse/senior-machine-learning-engineer-robotics-swarming-all-genders-munich-bavaria-99686",
           "source": "Arbeitnow",
-          "hasDetailPage": false
+          "hasDetailPage": true
         },
         {
           "slug": "principal-senior-ai-engineer-audio-ai-for-hu-cerence-csv-arc-1254",
@@ -3246,7 +3246,7 @@
           "company": "CACI International",
           "location": "Aurora - CO - USA",
           "workMode": "Onsite",
-          "salary": "$69,100 - $141,500",
+          "salary": "$69k – $142k/yr",
           "applyUrl": "https://haystackapp.io/jobs/7f0d6a96-77e0-4da3-9bd5-db9b455d16b4",
           "source": "Haystack",
           "hasDetailPage": true
@@ -3257,9 +3257,9 @@
           "company": "NVIDIA",
           "location": "Santa Clara - CA - USA",
           "workMode": "Onsite",
-          "salary": "$187,500 - $364,000 (Level 4); $232,500 - $442,000 (Leve",
+          "salary": "$188k – $364k/yr",
           "applyUrl": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Vision-Language-Model-Engineer_JR2029400",
-          "source": "NVIDIA Careers (Workday)",
+          "source": "NVIDIA Careers",
           "hasDetailPage": true
         },
         {
@@ -3301,7 +3301,7 @@
           "workMode": "Hybrid",
           "salary": "Competitive",
           "applyUrl": "https://jobs.smartrecruiters.com/linkedin3/744000103110061-senior-machine-learning-engineer-",
-          "source": "SmartRecruiters / LinkedIn Careers",
+          "source": "LinkedIn",
           "hasDetailPage": true
         },
         {
@@ -3323,7 +3323,7 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://job-sea.com/jobs/remofirst-senior-ai-engineer-conversational-ai-remofirst-2",
-          "source": "Job Sea / RemoFirst",
+          "source": "Job Sea",
           "hasDetailPage": true
         },
         {
@@ -3405,8 +3405,8 @@
           "slug": "senior-software-engineer-node-search-inferen-elastic-csv-arc-232",
           "title": "Senior Software Engineer - Node - Search Inference - Platform",
           "company": "Elastic",
-          "location": "Global Remote",
-          "workMode": "Remote",
+          "location": "Global",
+          "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/elastic/senior-software-engineer-node-search-inference-platform-301591",
           "source": "Arbeitnow",
@@ -3416,7 +3416,7 @@
           "slug": "senior-ai-infrastructure-consultant-technimove-arb141",
           "title": "Senior AI Infrastructure Consultant",
           "company": "Technimove",
-          "location": "Remote",
+          "location": "Global",
           "workMode": "Hybrid",
           "salary": "Market Rate (EU/Global)",
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/technimove/remote-senior-ai-infrastructure-consultant-382438",
@@ -3458,7 +3458,7 @@
           "slug": "senior-platform-engineer-treatwell-csv-asj-69",
           "title": "Senior Platform Engineer",
           "company": "Treatwell",
-          "location": "Remote, United Kingdom",
+          "location": "United Kingdom",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://getmehired.uk/jobs/senior-platform-engineer-treatwell-remote-386330/",
@@ -3469,9 +3469,9 @@
           "slug": "senior-platform-engineer-w-m-d-remote-within-weflow-csv-asj-70",
           "title": "Senior Platform Engineer (w/m/d) (remote within the EU)",
           "company": "Weflow",
-          "location": "Berlin, Germany - Remote",
+          "location": "Berlin, Germany",
           "workMode": "Remote",
-          "salary": "€90,000-€110,000/yr",
+          "salary": "€90k – €110k/yr",
           "applyUrl": "https://remotive.com/remote/jobs/devops/platform-engineer-6733501",
           "source": "Remotive",
           "hasDetailPage": true
@@ -3491,8 +3491,8 @@
           "slug": "platform-engineer-manygroup-csv-arc-1692",
           "title": "Platform Engineer",
           "company": "Manygroup",
-          "location": "Global Remote",
-          "workMode": "Remote",
+          "location": "Global",
+          "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/manygroup/platform-engineer-448857",
           "source": "Arbeitnow",
@@ -3566,8 +3566,8 @@
           "slug": "senior-security-solutions-architect-siem-elastic-csv-arc-1500",
           "title": "Senior Security Solutions Architect- SIEM",
           "company": "Elastic",
-          "location": "Global Remote",
-          "workMode": "Remote",
+          "location": "Global",
+          "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/elastic/senior-security-solutions-architect-siem-82458",
           "source": "Arbeitnow",
@@ -3605,7 +3605,7 @@
           "slug": "106-backend-software-engineer-java-kotlin-aw-lifted-an-upwork-com-csv-arc-358",
           "title": "#106 - Backend Software Engineer - Java/Kotlin, AWS & GraphQL",
           "company": "Lifted (an Upwork Company)",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/lifted-an-upwork-company/jobs/106-backend-software-engineer-java-kotlin-aws-graphql?utm_source=api",
@@ -3613,26 +3613,26 @@
           "hasDetailPage": true
         },
         {
-          "slug": "frontend-software-engineer-data-nominal-csv-asj-15",
-          "title": "Frontend Software Engineer, Data",
-          "company": "Nominal",
-          "location": "New York, NY, USA",
-          "workMode": "Onsite",
-          "salary": "$225,000–$275,000/yr",
-          "applyUrl": "https://www.linkedin.com/jobs/view/frontend-software-engineer-data-at-nominal-4441851019",
-          "source": "LinkedIn",
-          "hasDetailPage": true
-        },
-        {
           "slug": "data-api-engineer-supabase-csv-arc-537",
           "title": "Data API Engineer",
           "company": "Supabase",
-          "location": "Anywhere",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/156939-data-api-engineer",
           "source": "Jobicy",
-          "hasDetailPage": false
+          "hasDetailPage": true
+        },
+        {
+          "slug": "frontend-software-engineer-data-nominal-csv-asj-15",
+          "title": "Frontend Software Engineer, Data",
+          "company": "Nominal",
+          "location": "New York, USA",
+          "workMode": "Onsite",
+          "salary": "$225k – $275k/yr",
+          "applyUrl": "https://www.linkedin.com/jobs/view/frontend-software-engineer-data-at-nominal-4441851019",
+          "source": "LinkedIn",
+          "hasDetailPage": true
         }
       ]
     },
@@ -3658,7 +3658,7 @@
           "slug": "multigres-deployment-engineer-supabase-csv-arc-1758",
           "title": "Multigres Deployment Engineer",
           "company": "Supabase",
-          "location": "Anywhere",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/165129-multigres-deployment-engineer-2",
@@ -3680,7 +3680,7 @@
           "slug": "software-engineer-secure-container-images-canonical-csv-arc-1814",
           "title": "Software Engineer - Secure Container Images",
           "company": "Canonical",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/canonical/jobs/software-engineer-secure-container-images?utm_source=api",
@@ -3722,7 +3722,7 @@
           "company": "Cognyte",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 75000-90000 / annual",
+          "salary": "$75k – $90k/yr",
           "applyUrl": "https://himalayas.app/companies/cognyte/jobs/spg-threat-intelligence-analyst?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -3733,7 +3733,7 @@
           "company": "Mercor",
           "location": "United Kingdom",
           "workMode": "Remote",
-          "salary": "USD 1750-2150 / weekly",
+          "salary": "$2k – $2k/yr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/cyber-security-analyst-upto-2150-part-time?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -3755,7 +3755,7 @@
           "company": "SentinelOne",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 132000-182000 / annual",
+          "salary": "$132k – $182k/yr",
           "applyUrl": "https://himalayas.app/companies/sentinelone/jobs/communications-specialist-security-communications-threat-content?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -3775,7 +3775,7 @@
           "slug": "threat-intelligence-lead-canonical-csv-arc-1816",
           "title": "Threat Intelligence Lead",
           "company": "Canonical",
-          "location": "Anywhere",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/149542-threat-intelligence-lead",
@@ -3823,22 +3823,22 @@
           "slug": "cloud-security-engineer-apj-clickhouse-csv-asj-72",
           "title": "Cloud Security Engineer - APJ",
           "company": "ClickHouse",
-          "location": "Remote from Australia, Japan, Singapore",
+          "location": "Remote from Australia, Singapore",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobs.ashbyhq.com/clickhouse/7c25b401-3ea0-4dd4-aae0-bd19abf91bdd",
-          "source": "Ashby / ClickHouse",
+          "source": "Ashby",
           "hasDetailPage": true
         },
         {
           "slug": "staff-security-engineer-security-operations-league-csv-asj-76",
           "title": "Staff Security Engineer (Security Operations)",
           "company": "League",
-          "location": "Toronto, ON, Canada",
+          "location": "Toronto, Canada",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://job-boards.greenhouse.io/leagueinc/jobs/6254203004",
-          "source": "Greenhouse / League",
+          "source": "Greenhouse",
           "hasDetailPage": true
         },
         {
@@ -3850,17 +3850,6 @@
           "salary": "Competitive",
           "applyUrl": "https://careers.wipro.com/job/Bengaluru-CYBER-SECURITY-ANALYST-VULNERABILITY-ASSESMENT-AND-PENETRATION-TESTING-L2-IND-560035/220356-en_US/",
           "source": "Wipro Careers",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "cloud-security-engineer-m-f-d-2-quantum-systems-gmbh-csv-arc-1956",
-          "title": "Cloud Security Engineer (m/f/d) (2)",
-          "company": "Quantum-Systems GmbH",
-          "location": "Gilching, Bayern, Germany",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/cloud-security-engineer-2-gilching-481936",
-          "source": "Arbeitnow",
           "hasDetailPage": true
         },
         {
@@ -3878,11 +3867,22 @@
           "slug": "senior-azure-cloud-engineer-epam-systems-csv-asj-52",
           "title": "Senior Azure Cloud Engineer",
           "company": "EPAM Systems",
-          "location": "Remote - location in posting",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://careers.epam.com/en/vacancy/senior-azure-cloud-engineer-blt4kgu440ahc8cy3ge_en",
           "source": "EPAM Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "haken-cloud-architect-aws-azure-tokyo-morgan-mckinley-clie-csv-asj-57",
+          "title": "Haken Cloud Architect - AWS & Azure - Tokyo",
+          "company": "Morgan McKinley (client: e-commerce technology company)",
+          "location": "Tokyo - Japan",
+          "workMode": "Remote",
+          "salary": "JPY 6,000 - 7,000/hr",
+          "applyUrl": "https://www.morganmckinley.com/jp/jobs/tokyo/haken-cloud-architect-aws-azure-tokyo/1105784",
+          "source": "Morgan McKinley",
           "hasDetailPage": true
         }
       ]
@@ -3911,7 +3911,7 @@
           "company": "Datavant",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 184000-230000 / annual",
+          "salary": "$184k – $230k/yr",
           "applyUrl": "https://himalayas.app/companies/datavant/jobs/sr-application-security-architect-fedramp?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -3922,7 +3922,7 @@
           "company": "Figma",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 153000-376000 / annual",
+          "salary": "$153k – $376k/yr",
           "applyUrl": "https://himalayas.app/companies/figma/jobs/security-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -3933,7 +3933,7 @@
           "company": "Muon Space",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 154000-207000 / annual",
+          "salary": "$154k – $207k/yr",
           "applyUrl": "https://himalayas.app/companies/muon-space/jobs/senior-security-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -3944,7 +3944,7 @@
           "company": "Shakepay",
           "location": "Canada",
           "workMode": "Remote",
-          "salary": "CAD 170000-230000 / annual",
+          "salary": "CA$170k – CA$230k/yr",
           "applyUrl": "https://himalayas.app/companies/shakepay/jobs/senior-security-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -3975,9 +3975,9 @@
           "company": "6sense",
           "location": "Remote United States",
           "workMode": "Remote",
-          "salary": "$73,577.25 - $103,913.30 / year",
+          "salary": "$73,577.25 - $103,913.30 / y",
           "applyUrl": "https://devglobaljobs.com/jobs/detail/178434540",
-          "source": "Dev Global Jobs (via Jobicy)",
+          "source": "Direct Portal",
           "hasDetailPage": true
         },
         {
@@ -3992,17 +3992,6 @@
           "hasDetailPage": true
         },
         {
-          "slug": "associate-ml-data-operations-go-ai-operations-amazon-gh1",
-          "title": "Associate - ML Data Operations - GO-AI Operations",
-          "company": "Amazon",
-          "location": "Hyderabad, India",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10611254/apply",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
           "slug": "associate-data-scientist-causal-machine-learning-decision-science-system-google-gh6",
           "title": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English",
           "company": "Google",
@@ -4010,6 +3999,17 @@
           "workMode": "Onsite",
           "salary": "FAANG+ / Top Tier Band",
           "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91377141089739462",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "associate-ml-data-operations-go-ai-operations-amazon-gh1",
+          "title": "Associate - ML Data Operations - GO-AI Operations",
+          "company": "Amazon",
+          "location": "Hyderabad, India",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.amazon.jobs/jobs/10611254/apply",
           "source": "GitHub Jobs",
           "hasDetailPage": true
         },
@@ -4105,7 +4105,7 @@
           "company": "The Campbell's Company",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 127900-175900 / annual",
+          "salary": "$128k – $176k/yr",
           "applyUrl": "https://himalayas.app/companies/the-campbell-s-company/jobs/data-solutions-architect?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4125,9 +4125,9 @@
           "company": "Emirates Group",
           "location": "Dubai - UAE",
           "workMode": "Onsite",
-          "salary": "Not listed - tax-free salary stated without figure",
+          "salary": "Tax-free package",
           "applyUrl": "https://www.gulftalent.com/uae/jobs/senior-data-scientist-537434",
-          "source": "GulfTalent / Emirates Group",
+          "source": "GulfTalent",
           "hasDetailPage": true
         },
         {
@@ -4158,7 +4158,7 @@
           "company": "beehiiv",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "$160,000 - $220,000",
+          "salary": "$160k – $220k/yr",
           "applyUrl": "https://getdataengineeringjobs.com/jobs/15874-data-engineer-global-beehiiv/",
           "source": "Get Data Engineering Jobs",
           "hasDetailPage": true
@@ -4222,7 +4222,7 @@
           "company": "Valiant Solutions",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 115000-135000 / annual",
+          "salary": "$115k – $135k/yr",
           "applyUrl": "https://himalayas.app/companies/valiant-solutions/jobs/senior-data-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -4284,7 +4284,7 @@
           "slug": "ai-safety-expert-fully-remote-up-to-37-task-mercor-csv-arc-1911",
           "title": "AI Safety Expert - Fully Remote | Up to $37/task",
           "company": "Mercor",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/ai-safety-expert-fully-remote-up-to-37-task?utm_source=api",
@@ -4350,7 +4350,7 @@
           "company": "Groundswell",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 88177-171637 / annual",
+          "salary": "$88k – $172k/yr",
           "applyUrl": "https://himalayas.app/companies/groundswell/jobs/applied-ai-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4361,7 +4361,7 @@
           "company": "Groundswell",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 88177-171637 / annual",
+          "salary": "$88k – $172k/yr",
           "applyUrl": "https://himalayas.app/companies/groundswell/jobs/associate-applied-ai-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4423,7 +4423,7 @@
           "slug": "linux-software-engineer-ubuntu-for-next-gen--canonical-csv-arc-106",
           "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)",
           "company": "Canonical",
-          "location": "Anywhere",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/156997-linux-software-engineer-ubuntu-for-next-gen-silicon-multiple-roles-and-seniority-levels",
@@ -4434,7 +4434,7 @@
           "slug": "ubuntu-linux-kernel-engineer-silicon-enablem-canonical-csv-arc-121",
           "title": "Ubuntu Linux Kernel Engineer - Silicon Enablement",
           "company": "Canonical",
-          "location": "Anywhere",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/149533-ubuntu-linux-kernel-engineer-silicon-enablement",
@@ -4467,7 +4467,7 @@
           "company": "Clear Capital",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 114000-139000 / annual",
+          "salary": "$114k – $139k/yr",
           "applyUrl": "https://himalayas.app/companies/clear-capital/jobs/grc-security-analyst?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -4478,7 +4478,7 @@
           "company": "Datavant",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 184000-230000 / annual",
+          "salary": "$184k – $230k/yr",
           "applyUrl": "https://himalayas.app/companies/datavant/jobs/sr-application-security-architect-fedramp?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -4496,7 +4496,7 @@
           "slug": "binance-accelerator-program-techops-engineer-binance-csv-arc-1586",
           "title": "Binance Accelerator Program - TechOps Engineer (APAC Timezone)",
           "company": "Binance",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/binance/jobs/binance-accelerator-program-techops-engineer-apac-timezone?utm_source=api",
@@ -4596,7 +4596,7 @@
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/165202-regional-data-center-security-manager",
           "source": "Jobicy",
-          "hasDetailPage": true
+          "hasDetailPage": false
         },
         {
           "slug": "vp-data-center-power-site-development-lambda-csv-arc-1681",
@@ -4644,7 +4644,7 @@
           "slug": "cloud-desktop-support-technician-remote-lata-atmosera-csv-arc-2078",
           "title": "Cloud Desktop Support Technician (Remote - LATAM)",
           "company": "Atmosera",
-          "location": "Argentina, Chile, Colombia, Dominican Republic, Ecuador",
+          "location": "Argentina +4",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/atmosera/jobs/cloud-desktop-support-technician-remote-latam?utm_source=api",
@@ -4703,7 +4703,7 @@
         },
         {
           "slug": "technical-product-manager-gnss-denied-navigation-all-genders-skdse-arb99",
-          "title": "Technical Product Manager - GNSS-Denied Navigation  (All Genders)",
+          "title": "Technical Product Manager - GNSS-Denied Navigation (All Genders)",
           "company": "Skdse",
           "location": "Berlin; Munich, Bavaria",
           "workMode": "Hybrid",
@@ -4718,7 +4718,7 @@
           "company": "CENTRL",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 115000-130000 / annual",
+          "salary": "$115k – $130k/yr",
           "applyUrl": "https://himalayas.app/companies/centrl/jobs/technical-product-manager-data-science?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4729,7 +4729,7 @@
           "company": "Parallel Partners",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 150000-185000 / annual",
+          "salary": "$150k – $185k/yr",
           "applyUrl": "https://himalayas.app/companies/parallel-partners/jobs/product-engineer-ai-email-applications-artificial-intelligence-ai-required?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4864,7 +4864,7 @@
           "company": "Instacart",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 196000-263000 / annual",
+          "salary": "$196k – $263k/yr",
           "applyUrl": "https://himalayas.app/companies/instacart/jobs/senior-machine-learning-engineer-ii-marketing?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -4999,7 +4999,7 @@
           "slug": "e-invoicing-edi-integration-engineer-f-m-d-w-ecosio-csv-arc-231",
           "title": "E-invoicing & EDI Integration Engineer (f/m/d) - with German & English",
           "company": "ecosio",
-          "location": "Austria, Croatia, France, Germany, Hungary, Italy, Poland, Portugal, Spain, UK",
+          "location": "Europe (10 countries)",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/165214-e-invoicing-edi-integration-engineer-f-m-d-with-german-english",
@@ -5010,7 +5010,7 @@
           "slug": "senior-kafka-aws-integration-engineer-oowlish-technology-csv-arc-451",
           "title": "Senior Kafka/AWS Integration Engineer",
           "company": "Oowlish Technology",
-          "location": "Argentina, Brazil, Mexico",
+          "location": "Argentina, Mexico",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/158065-senior-kafka-aws-integration-engineer",
@@ -5067,16 +5067,16 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobs.lever.co/jobgether/3abfccf4-e2be-4fb9-85e0-88c96952b40d",
-          "source": "Lever / Jobgether",
+          "source": "Lever",
           "hasDetailPage": true
         },
         {
           "slug": "senior-infrastructure-engineer-azure-active--kd-pharma-csv-asj-84",
           "title": "Senior Infrastructure Engineer - Azure, Active Directory & Hybrid Infrastructure",
           "company": "KD Pharma",
-          "location": "Remote within Germany or Switzerland (Bexbach, Germany)",
+          "location": "Remote within Germany or Switzerland (Bexb",
           "workMode": "Remote",
-          "salary": "€60,000-€80,000 gross/yr",
+          "salary": "€60k – €80k/yr",
           "applyUrl": "https://firstmonday.ai/jobs/senior-infrastructure-engineer-azure-active-directory-hybrid-infrastructure-kd-pharma-911f5a13",
           "source": "FirstMonday",
           "hasDetailPage": true
@@ -5087,7 +5087,7 @@
           "company": "City of Sydney",
           "location": "Sydney NSW Australia",
           "workMode": "Onsite",
-          "salary": "$117,487.00 per annum plus superannuation",
+          "salary": "$117,487.00 per annum plus s",
           "applyUrl": "https://au.seek.com/job/96085715?type=standard&ref=search-standalone",
           "source": "SEEK",
           "hasDetailPage": true
@@ -5107,7 +5107,7 @@
           "slug": "centrale-lyon-post-doctoral-open-and-flexible-system-level-evaluation-fr-centrale-lyon-arb164",
           "title": "CENTRALE LYON - Post Doctoral Open and Flexible System-Level Evaluation Framework for Emerging AI Computing Architectures",
           "company": "CENTRALE LYON",
-          "location": "Ecully, Auvergne-Rhône-Alpes, France",
+          "location": "Ecully, France",
           "workMode": "Hybrid",
           "salary": "Market Rate (EU/Global)",
           "applyUrl": "https://www.arbeitnow.fr/jobs/companies/centrale-lyon/centrale-lyon-post-doctoral-open-and-flexible-system-level-evaluation-framework-for-emerging-ai-computing-architectures-ecully-152497",
@@ -5146,7 +5146,7 @@
           "slug": "chief-information-security-officer-lefebvre-sdu-csv-arc-1905",
           "title": "Chief Information Security Officer",
           "company": "Lefebvre Sdu",
-          "location": "Den Haag, Zuid-Holland, Nederland",
+          "location": "Den Haag, Nederland",
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/lefebvre-sdu/chief-information-security-officer-den-haag-58850",
@@ -5170,7 +5170,7 @@
           "company": "RapidFort, Inc.",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 200000-245000 / annual",
+          "salary": "$200k – $245k/yr",
           "applyUrl": "https://himalayas.app/companies/rapidfort-inc/jobs/director-of-cyber-security?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5190,7 +5190,7 @@
           "slug": "head-of-security-operations-canonical-csv-arc-1810",
           "title": "Head of Security Operations",
           "company": "Canonical",
-          "location": "Anywhere",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/149541-head-of-security-operations",
@@ -5230,7 +5230,7 @@
           "slug": "engineering-manager-digital-payment-f-m-d-decathlontechnology-arb153",
           "title": "Engineering Manager - Digital Payment (f/m/d)",
           "company": "Decathlontechnology",
-          "location": "Lille, Upline, Nord",
+          "location": "Lille, Nord",
           "workMode": "Hybrid",
           "salary": "Market Rate (EU/Global)",
           "applyUrl": "https://www.arbeitnow.fr/jobs/companies/decathlontechnology/engineering-manager-digital-payment-lille-upline-nord-491780",
@@ -5282,15 +5282,15 @@
           "hasDetailPage": true
         },
         {
-          "slug": "engineering-manager-bjak-csv-arc-67",
-          "title": "Engineering Manager",
-          "company": "BJAK",
-          "location": "Hong Kong",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://jobicy.com/jobs/165280-engineering-manager-18",
-          "source": "Jobicy",
-          "hasDetailPage": true
+          "slug": "engineering-manager-serverless-containers-mistral-ai-arb192",
+          "title": "Engineering Manager, Serverless Containers",
+          "company": "Mistral.ai",
+          "location": "Paris",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU/Global)",
+          "applyUrl": "https://www.arbeitnow.fr/jobs/companies/mistralai/engineering-manager-serverless-containers-paris-210638",
+          "source": "Arbeitnow",
+          "hasDetailPage": false
         }
       ]
     },
@@ -5307,7 +5307,7 @@
           "company": "Zayo Group",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 142600-219400 / annual",
+          "salary": "$143k – $219k/yr",
           "applyUrl": "https://himalayas.app/companies/zayo-group/jobs/director-software-engineering-network-automation-and-ai-solutions?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -5318,7 +5318,7 @@
           "company": "Capital One",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 244700-307200 / annual",
+          "salary": "$245k – $307k/yr",
           "applyUrl": "https://himalayas.app/companies/capital-one/jobs/director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -5329,7 +5329,7 @@
           "company": "Capital One",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 286200-326700 / annual",
+          "salary": "$286k – $327k/yr",
           "applyUrl": "https://himalayas.app/companies/capital-one/jobs/sr-director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5340,7 +5340,7 @@
           "company": "Egen",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 218000-265000 / annual",
+          "salary": "$218k – $265k/yr",
           "applyUrl": "https://himalayas.app/companies/egen-ai/jobs/director-of-engineering-artificial-intelligence-ai?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5508,7 +5508,7 @@
           "salary": "Competitive",
           "applyUrl": "https://www.workingnomads.com/job/go/2007930/",
           "source": "WorkingNomads",
-          "hasDetailPage": false
+          "hasDetailPage": true
         }
       ]
     },
@@ -5578,13 +5578,13 @@
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/arista-networks/jobs/software-engineer-kernel-and-bios-dublin-ireland?utm_source=api",
           "source": "Himalayas",
-          "hasDetailPage": true
+          "hasDetailPage": false
         },
         {
           "slug": "embedded-systems-engineer-fpga-expert-mercor-csv-arc-2039",
           "title": "Embedded Systems Engineer - FPGA Expert",
           "company": "Mercor",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "USD 100-120 / hourly",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/embedded-systems-engineer-fpga-expert?utm_source=api",
@@ -5637,9 +5637,9 @@
           "slug": "senior-engineer-software-microchip-technology-csv-asj-6",
           "title": "Senior Engineer - Software",
           "company": "Microchip Technology",
-          "location": "Toronto, Ontario, Canada",
+          "location": "Toronto, Canada",
           "workMode": "Onsite",
-          "salary": "CA$90,000–CA$140,000/yr",
+          "salary": "CA$90k – CA$140k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/senior-engineer-software-at-microchip-technology-inc-4441673782",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -5661,7 +5661,7 @@
           "company": "NVIDIA",
           "location": "Santa Clara - CA - USA",
           "workMode": "Onsite",
-          "salary": "$108,750 - $214,500 (Level 2); $138,750 - $266,500 (Leve",
+          "salary": "$109k – $215k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/applied-machine-learning-engineer-ai-for-vlsi-design-new-college-grad-2026-at-nvidia-4471973424",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -5670,7 +5670,7 @@
           "slug": "embedded-systems-engineer-fpga-expert-mercor-csv-arc-2039",
           "title": "Embedded Systems Engineer - FPGA Expert",
           "company": "Mercor",
-          "location": "Remote - Worldwide",
+          "location": "Worldwide",
           "workMode": "Remote",
           "salary": "USD 100-120 / hourly",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/embedded-systems-engineer-fpga-expert?utm_source=api",
@@ -5722,7 +5722,7 @@
           "company": "Lockheed Martin Corporation",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 106600-198000 / annual",
+          "salary": "$107k – $198k/yr",
           "applyUrl": "https://himalayas.app/companies/lockheed-martin-corporation/jobs/data-engineer-sr-etl-alteryx?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5815,7 +5815,7 @@
           "slug": "senior-infrastructure-engineer-nine-csv-asj-87",
           "title": "Senior Infrastructure Engineer",
           "company": "Nine",
-          "location": "Australia - Hybrid (city not stated)",
+          "location": "Australia - Hybrid",
           "workMode": "Hybrid",
           "salary": "Competitive",
           "applyUrl": "https://builtin.com/job/senior-infrastructure-engineer/12492987",
@@ -5890,7 +5890,7 @@
           "slug": "senior-infrastructure-engineer-nine-csv-asj-87",
           "title": "Senior Infrastructure Engineer",
           "company": "Nine",
-          "location": "Australia - Hybrid (city not stated)",
+          "location": "Australia - Hybrid",
           "workMode": "Hybrid",
           "salary": "Competitive",
           "applyUrl": "https://builtin.com/job/senior-infrastructure-engineer/12492987",
@@ -5914,7 +5914,7 @@
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.rozee.pk/EN/senior-sqa-engineer-lahore-jobs-1974052?utm_source=jobSearch&utm_medium=website&utm_content=jobSearch_1974052&utm_campaign=rozee.pk_job_search",
-          "source": "ROZEE.PK",
+          "source": "Rozee.pk",
           "hasDetailPage": true
         },
         {
@@ -5923,7 +5923,7 @@
           "company": "Sokin",
           "location": "Toronto ON Canada",
           "workMode": "Hybrid",
-          "salary": "CAD 85,000–100,000/year",
+          "salary": "CA$85k – CA$100k/yr",
           "applyUrl": "https://careers.sokin.com/jobs/8799915-qa-analyst-toronto",
           "source": "Sokin Careers",
           "hasDetailPage": true
@@ -5943,7 +5943,7 @@
           "company": "Mercor",
           "location": "United Kingdom",
           "workMode": "Remote",
-          "salary": "USD 1750-2150 / weekly",
+          "salary": "$2k – $2k/yr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/cyber-security-analyst-upto-2150-part-time?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -6038,7 +6038,7 @@
           "company": "ustwo",
           "location": "London UK",
           "workMode": "Onsite",
-          "salary": "£50,000–£70,000/year",
+          "salary": "£50k – £70k/yr",
           "applyUrl": "https://builtinlondon.uk/job/senior-qa-engineer/12369536",
           "source": "Built In London",
           "hasDetailPage": true
@@ -6049,9 +6049,9 @@
           "company": "ASA Technologies",
           "location": "Lahore Pakistan",
           "workMode": "Onsite",
-          "salary": "PKR 100,000 - 150,000 per month",
+          "salary": "PKR 100,000 - 150,000 per mo",
           "applyUrl": "https://www.rozee.pk/EN/senior-uiux-and-landing-page-designer-valencia-town-lahore-4-years-of-experience-lahore-jobs-1981278?utm_source=jobDetail&utm_medium=website&utm_content=similarJobs_1981278&utm_campaign=rozee.pk_job_search",
-          "source": "ROZEE.PK",
+          "source": "Rozee.pk",
           "hasDetailPage": true
         },
         {
@@ -6060,7 +6060,7 @@
           "company": "TP-Link Systems Inc.",
           "location": "Irvine CA USA",
           "workMode": "Onsite",
-          "salary": "$105,000 - $115,000",
+          "salary": "$105k – $115k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/ux-ui-designer-at-tp-link-systems-inc-4487997860",
           "source": "LinkedIn",
           "hasDetailPage": true

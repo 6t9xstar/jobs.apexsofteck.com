@@ -702,6 +702,105 @@ async function fetchWorkingNomads(): Promise<NormalizedJob[]> {
   }).filter((j) => j.title && j.applyUrl.startsWith('http'));
 }
 
+function cleanSourceLabel(raw: string): string {
+  const s = String(raw || '').trim();
+  if (!s) return 'Career Portal';
+  if (/&rx_|linkedin/i.test(s)) return 'LinkedIn';
+  if (/amazon\.jobs/i.test(s)) return 'Amazon Jobs';
+  if (/nvidia/i.test(s)) return 'NVIDIA Careers';
+  if (/anthropic/i.test(s)) return 'Anthropic';
+  if (/openai/i.test(s)) return 'OpenAI';
+  if (/smartrecruiters/i.test(s)) return 'SmartRecruiters';
+  if (/rozee/i.test(s)) return 'Rozee.pk';
+  if (/gulftalent/i.test(s)) return 'GulfTalent';
+  if (/naukrigulf/i.test(s)) return 'NaukriGulf';
+  if (/builtin/i.test(s)) return 'Built In';
+  if (/workingnomads/i.test(s)) return 'WorkingNomads';
+  if (s.includes(' / ')) return s.split(' / ')[0].trim().slice(0, 24);
+  if (s.length > 26 || s.includes('=')) return 'Direct Portal';
+  return s;
+}
+
+function cleanLocationLabel(rawLoc: string, workMode: string): string {
+  let loc = String(rawLoc || '').trim();
+  loc = loc
+    .replace(/\([^)]*(?:city not stated|location in posting|remote-eligible)[^)]*\)/gi, '')
+    .replace(/\s*[-–]\s*(?:location in posting|city not stated|remote)\b/gi, '')
+    .replace(/^(?:not stated|not listed|n\/a)$/i, '')
+    .trim();
+
+  loc = loc.replace(/\(also ([^)]+)\)/gi, (_m, list: string) => {
+    const cnt = list.split(',').filter(Boolean).length;
+    return cnt > 0 ? `+${cnt}` : '';
+  });
+
+  const remParen = loc.match(/^(?:remote|hybrid)\s*\(([^)]+)\)$/i);
+  if (remParen?.[1]) loc = remParen[1].trim();
+  loc = loc.replace(/^(?:remote|hybrid)\s*[,\-/]\s*/i, '').trim();
+
+  if (loc.split(',').length >= 5) {
+    const first = loc.split(',')[0].trim();
+    loc = /uk|ireland|germany|poland|france|spain|bulgaria|romania/i.test(loc)
+      ? `Europe (${loc.split(',').length} countries)`
+      : `${first} +${loc.split(',').length - 1}`;
+  }
+
+  const parts = loc.split(',').map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 3 && parts[2].length <= 16) {
+    loc = `${parts[0]}, ${parts[2]}`;
+  }
+
+  loc = loc.replace(/\s{2,}/g, ' ').replace(/^[,/-\s]+|[,/-\s]+$/g, '').trim();
+  if (!loc || /^(remote|hybrid|onsite|anywhere|worldwide remote)$/i.test(loc)) {
+    return workMode === 'Remote' ? 'Worldwide' : 'Global';
+  }
+  return loc.slice(0, 42);
+}
+
+function cleanSalaryLabel(rawSal: string): string {
+  let s = String(rawSal || '').trim();
+  if (!s || /^not (listed|stated|shown)$/i.test(s)) return 'Competitive';
+  if (/tax-free/i.test(s)) return 'Tax-free package';
+
+  s = s.split(';')[0].trim();
+  s = s.replace(/\((?:Seattle|Austin[^)]*|Zone \d|per [^)]+|Level \d[^)]*)\)/gi, '').trim();
+
+  const m = s.match(/^(USD|EUR|GBP|CAD|CA\$|A\$|SGD|CHF|\$|€|£)?\s*\$?\s*([\d,]{4,7})\s*[-–to]+\s*(?:USD|EUR|GBP|CAD|CA\$|A\$|SGD|CHF|\$|€|£)?\s*\$?\s*([\d,]{4,7})(.*)$/i);
+  if (m) {
+    const curRaw = (m[1] || '$').toUpperCase();
+    const cur = curRaw === 'USD' ? '$' : curRaw === 'CAD' ? 'CA$' : curRaw === 'EUR' ? '€' : curRaw === 'GBP' ? '£' : m[1] || '$';
+    const minK = Math.round(Number(m[2].replace(/,/g, '')) / 1000);
+    const maxK = Math.round(Number(m[3].replace(/,/g, '')) / 1000);
+    const suffix = /hour|hr/i.test(m[4] || '') ? '/hr' : /month|mo\b/i.test(m[4] || '') ? '/mo' : '/yr';
+    if (minK > 0 && maxK >= minK) {
+      return `${cur}${minK}k – ${cur}${maxK}k${suffix}`;
+    }
+  }
+
+  return s.replace(/\s+\/ annual/gi, '/yr').replace(/\s+per year/gi, '/yr').replace(/\s+per hour/gi, '/hr').slice(0, 28);
+}
+
+function cleanTitleLabel(raw: string): string {
+  return String(raw || '')
+    .replace(/\s*\[[A-Z0-9-]{3,10}\](?:\s*\([A-Z]{2}\))?/g, '')
+    .replace(/\s*-\s*[A-Z0-9]{6,10}$/, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function cleanCleanExcerpt(rawExcerpt: string, fallbackSummary: string, skills: string[]): string {
+  let text = String(rawExcerpt || '').replace(/\s+/g, ' ').trim();
+  const lastOpen = text.lastIndexOf('(');
+  const lastClose = text.lastIndexOf(')');
+  if (lastOpen > lastClose) {
+    text = text.slice(0, lastOpen).trim();
+  }
+  if (!text || text.length < 24) {
+    text = `${fallbackSummary}${skills.length ? ` Core tools: ${skills.slice(0, 3).join(', ')}.` : ''}`;
+  }
+  return text.slice(0, 200);
+}
+
 async function fetchCsvArchiveJobs(): Promise<NormalizedJob[]> {
   const csvDir = path.join(ROOT, 'jobs');
   let files: string[] = [];
@@ -720,55 +819,55 @@ async function fetchCsvArchiveJobs(): Promise<NormalizedJob[]> {
     const hdr = rows[0].map((h) => h.trim());
     const col = (name: string) => hdr.indexOf(name);
 
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    if (r.length < hdr.length) continue;
-    const get = (name: string) => stripHtml(r[col(name)] || '');
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i];
+      if (r.length < hdr.length) continue;
+      const get = (name: string) => stripHtml(r[col(name)] || '');
 
-    const idRaw = get('id') || `row-${i}`;
-    const title = get('job_title');
-    const company = get('company') || 'Global Tech Employer';
-    const csvField = get('field');
-    const location = get('location').replace(/^not stated$/i, 'Global Remote') || 'Global Remote';
-    const applyUrl = (r[col('apply_link')] || '').trim();
-    if (!title || !applyUrl.startsWith('http')) continue;
+      const idRaw = get('id') || `row-${i}`;
+      const title = cleanTitleLabel(get('job_title'));
+      const company = get('company') || 'Global Tech Employer';
+      const csvField = get('field');
+      const rawLoc = get('location');
+      const workMode = cleanCsvWorkMode(get('work_mode'), rawLoc);
+      const location = cleanLocationLabel(rawLoc, workMode);
+      const applyUrl = (r[col('apply_link')] || '').trim();
+      if (!title || !applyUrl.startsWith('http')) continue;
 
-    const rawSkills = get('key_skills');
-    const skills = cleanCsvSkills(rawSkills, title);
-    const rawSalary = get('salary');
-    const salary = !rawSalary || /^not (listed|stated|shown)$/i.test(rawSalary) ? 'Competitive' : rawSalary.slice(0, 56);
-    const workMode = cleanCsvWorkMode(get('work_mode'), location);
-    const employmentType = cleanCsvEmployment(get('employment_type'));
-    const source = get('source') || 'ApexSofteck CSV';
-    const publishedAt = cleanCsvDate(get('posted_date'), get('synced_date'));
+      const rawSkills = get('key_skills');
+      const skills = cleanCsvSkills(rawSkills, title);
+      const salary = cleanSalaryLabel(get('salary'));
+      const employmentType = cleanCsvEmployment(get('employment_type'));
+      const source = cleanSourceLabel(get('source'));
+      const publishedAt = cleanCsvDate(get('posted_date'), get('synced_date'));
 
-    const mappedSlug = CSV_FIELD_MAP[csvField] || 'software-engineering';
-    const inferredField = classifyField(title, csvField, rawSkills, skills);
-    const fieldObj = IT_FIELDS.find((f) => f.slug === (inferredField.slug !== IT_FIELDS[0].slug ? inferredField.slug : mappedSlug)) || inferredField;
-    const region = classifyRegion(location);
+      const mappedSlug = CSV_FIELD_MAP[csvField] || 'software-engineering';
+      const inferredField = classifyField(title, csvField, rawSkills, skills);
+      const fieldObj = IT_FIELDS.find((f) => f.slug === (inferredField.slug !== IT_FIELDS[0].slug ? inferredField.slug : mappedSlug)) || inferredField;
+      const region = classifyRegion(rawLoc || location);
 
-    const prefix = isCuratedTop120 ? 'csv-asj' : 'csv-arc';
-    jobs.push({
-      id: `${prefix}-${idRaw.toLowerCase()}`,
-      slug: `${slugify(title).slice(0, 44)}-${slugify(company).slice(0, 20)}-${prefix}-${i}`,
-      title,
-      company,
-      fieldSlug: fieldObj.slug,
-      fieldName: fieldObj.name,
-      regionSlug: region.slug,
-      location,
-      workMode,
-      employmentType,
-      seniority: inferSeniority(title),
-      salary,
-      skills,
-      excerpt: `${title} at ${company} (${location}). ${skills.length ? `Key stack: ${skills.slice(0, 4).join(', ')}.` : fieldObj.summary}`.slice(0, 180),
-      source,
-      applyUrl,
-      publishedAt,
-      visaFriendly: /visa|relocation|blue card|sponsor/i.test(`${title} ${location}`),
-    });
-  }
+      const prefix = isCuratedTop120 ? 'csv-asj' : 'csv-arc';
+      jobs.push({
+        id: `${prefix}-${idRaw.toLowerCase()}`,
+        slug: `${slugify(title).slice(0, 44)}-${slugify(company).slice(0, 20)}-${prefix}-${i}`,
+        title,
+        company,
+        fieldSlug: fieldObj.slug,
+        fieldName: fieldObj.name,
+        regionSlug: region.slug,
+        location,
+        workMode,
+        employmentType,
+        seniority: inferSeniority(title),
+        salary,
+        skills,
+        excerpt: `${fieldObj.summary.split('.')[0]}. Focused on ${skills.slice(0, 3).join(', ') || fieldObj.shortName} within ${region.name}.`.slice(0, 180),
+        source,
+        applyUrl,
+        publishedAt,
+        visaFriendly: /visa|relocation|blue card|sponsor/i.test(`${title} ${rawLoc}`),
+      });
+    }
   }
   return jobs;
 }
@@ -812,7 +911,18 @@ function dedupeAndBalanceJobs(allJobs: NormalizedJob[]): {
     }
     usedSlugs.add(safeSlug);
 
-    unique.push({ ...job, slug: safeSlug, hasDetailPage: false });
+    const cleanJob: NormalizedJob = {
+      ...job,
+      title: cleanTitleLabel(job.title),
+      location: cleanLocationLabel(job.location, job.workMode),
+      salary: cleanSalaryLabel(job.salary),
+      source: cleanSourceLabel(job.source),
+      excerpt: cleanCleanExcerpt(job.excerpt, job.fieldName, job.skills),
+      slug: safeSlug,
+      hasDetailPage: false,
+    };
+
+    unique.push(cleanJob);
   }
 
   unique.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
