@@ -21,6 +21,7 @@ export const GET: APIRoute = async () => {
     '',
     `> Canonical URL: ${SITE.url} | Operator: ${SITE.brandLegalName} (${SITE.parentUrl}) | Synced: ${jobsBundle.syncedAt}`,
     `> Indexed Global IT Catalog: ${catalogTotal.toLocaleString()} active jobs across ${IT_FIELDS.length} disciplines, ${IT_ROLES.length} specialized roles, ${COMPARE_SUITES.length} GitHub stack benchmarks, and ${JOB_PLATFORMS.length} vetted worldwide job boards.`,
+    `> No-Login Employer Studio: ${SITE.url}/post-job/ (Single job quick post, bulk CSV validator/exporter, Schema.org JobPosting JSON-LD generator, and Greenhouse/Ashby/Lever ATS detector).`,
     '',
     '## 12 IT Career Disciplines & Salary Ranges',
     ...IT_FIELDS.map(

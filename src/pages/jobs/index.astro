@@ -87,6 +87,7 @@ const fieldShortMap = Object.fromEntries(IT_FIELDS.map((f) => [f.slug, f.shortNa
         <button type="button" class="filter-pill quick-chip" data-quick="remote">Remote only</button>
         <button type="button" class="filter-pill quick-chip" data-quick="salary">Salary disclosed</button>
         <a href="/roles/" class="filter-pill no-underline">107 role tracks &rarr;</a>
+        <a href="/post-job/" class="filter-pill !border-[var(--accent)]/40 text-[var(--accent)] no-underline">+ Post a Job</a>
       </div>
     </div>
 
@@ -137,11 +138,21 @@ const fieldShortMap = Object.fromEntries(IT_FIELDS.map((f) => [f.slug, f.shortNa
         });
       }
 
+      function readEmployerDrafts() {
+        try {
+          var drafts = JSON.parse(localStorage.getItem('apex_employer_drafts') || '[]');
+          return Array.isArray(drafts) ? drafts : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
       async function ensureJobsLoaded() {
         if (allJobsCache) return allJobsCache;
         var res = await fetch('/api/jobs.json');
         var data = await res.json();
-        allJobsCache = data.jobs || [];
+        var drafts = readEmployerDrafts();
+        allJobsCache = drafts.concat(data.jobs || []);
         return allJobsCache;
       }
 
@@ -219,7 +230,8 @@ const fieldShortMap = Object.fromEntries(IT_FIELDS.map((f) => [f.slug, f.shortNa
           if (mode && j.workMode !== mode) return false;
           if (salaryOnly && (!j.salary || /^(Competitive|Market Rate|Remote Package)/i.test(j.salary))) return false;
           if (terms.length) {
-            var blob = (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + j.fieldName + ' ' + (j.excerpt || '')).toLowerCase();
+            var fText = jobFieldText(j);
+            var blob = (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + fText).toLowerCase();
             if (!blob.includes(q) && !terms.every(function (t) { return blob.includes(t); })) return false;
           }
           return true;
@@ -235,8 +247,12 @@ const fieldShortMap = Object.fromEntries(IT_FIELDS.map((f) => [f.slug, f.shortNa
         }
       }
 
+      function jobFieldText(j) {
+        return j.fieldName || fieldShortMap[j.fieldSlug] || j.fieldSlug || '';
+      }
+
       var params = new URLSearchParams(window.location.search);
-      var hadParams = false;
+      var hadParams = readEmployerDrafts().length > 0;
       if (params.get('q') && qInput) { qInput.value = params.get('q'); hadParams = true; }
       if (params.get('field') && fieldSelect) { fieldSelect.value = params.get('field'); hadParams = true; }
       if (params.get('region') && regionSelect) { regionSelect.value = params.get('region'); hadParams = true; }

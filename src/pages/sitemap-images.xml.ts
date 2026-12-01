@@ -45,6 +45,16 @@ export const GET: APIRoute = async () => {
       ],
     },
     {
+      loc: `${SITE.url}/post-job/`,
+      images: [
+        {
+          loc: `${SITE.url}/images/cover-software-ai.webp`,
+          title: 'Fast IT Job Upload Studio',
+          caption: 'Post IT roles instantly without account signup via single-job studio, bulk CSV validator, or Greenhouse/Ashby/Lever ATS detection.',
+        },
+      ],
+    },
+    {
       loc: `${SITE.url}/roles/`,
       images: [
         {

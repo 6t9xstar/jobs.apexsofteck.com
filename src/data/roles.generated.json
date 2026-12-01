@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-01T20:39:11.791Z",
+  "syncedAt": "2026-12-01T20:45:16.363Z",
   "totalRoles": 107,
-  "catalogTotal": 8342,
+  "catalogTotal": 8344,
   "roles": [
     {
       "slug": "frontend-developer",
@@ -16,7 +16,7 @@
           "company": "Zaelot",
           "location": "Latin America",
           "workMode": "Remote",
-          "salary": "$4k – $7k/mo",
+          "salary": "$4k – $6.5k/mo",
           "applyUrl": "https://www.linkedin.com/jobs/view/4469494895",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -97,7 +97,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "ai-application-architect-engineer-ai-lead-backend-architecture-contract-bounteous-wwr6",
+          "slug": "ai-application-architect-engineer-ai-lead-backend-architecture-contract-bounteous-wwr7",
           "title": "AI Application Architect/Engineer (AI Lead & Backend Architecture) - (Contract)",
           "company": "Bounteous",
           "location": "USA Only",
@@ -308,7 +308,7 @@
       "title": "Software Engineer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 1236,
+      "matchedCount": 1235,
       "sampleJobs": [
         {
           "slug": "senior-integration-software-engineer-simulat-chevron-csv-asj-2",
@@ -338,7 +338,7 @@
           "company": "LinkedIn",
           "location": "Global",
           "workMode": "Hybrid",
-          "salary": "$109k – $147k/yr",
+          "salary": "$108.9k – $147.4k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000149086949-software-engineer-applications-",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -349,7 +349,7 @@
           "company": "Zaelot",
           "location": "Latin America",
           "workMode": "Remote",
-          "salary": "$4k – $7k/mo",
+          "salary": "$4k – $6.5k/mo",
           "applyUrl": "https://www.linkedin.com/jobs/view/4469494895",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -424,7 +424,7 @@
           "company": "Texas State Technical College",
           "location": "Texas, USA - Hybrid/Telework eligible",
           "workMode": "Hybrid",
-          "salary": "$76k – $87k/yr",
+          "salary": "$75.6k – $87k/yr",
           "applyUrl": "https://builtin.com/job/xr-developer/11798817",
           "source": "Built In",
           "hasDetailPage": true
@@ -458,8 +458,30 @@
       "title": "Embedded Systems Engineer",
       "track": "Software & Web Development",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 122,
+      "matchedCount": 124,
       "sampleJobs": [
+        {
+          "slug": "embedded-software-entwickler-energie-smart-grid-m-w-d-salz-automation-gmbh-arb1",
+          "title": "Embedded Software Entwickler – Energie & Smart Grid (m/w/d)",
+          "company": "SALZ Automation GmbH",
+          "location": "Bad Salzuflen",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU/Global)",
+          "applyUrl": "https://www.arbeitnow.com/jobs/companies/salz-automation-gmbh/embedded-software-entwickler-energie-smart-grid-bad-salzuflen-370053",
+          "source": "Arbeitnow",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "embedded-software-entwickler-technical-lead-m-w-d-salz-automation-gmbh-arb2",
+          "title": "Embedded Software Entwickler / Technical Lead (m/w/d)",
+          "company": "SALZ Automation GmbH",
+          "location": "Bad Salzuflen",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU/Global)",
+          "applyUrl": "https://www.arbeitnow.com/jobs/companies/salz-automation-gmbh/embedded-software-entwickler-technical-lead-bad-salzuflen-82349",
+          "source": "Arbeitnow",
+          "hasDetailPage": true
+        },
         {
           "slug": "iot-embedded-systems-engineer-swisspeak-partners-g-csv-f1-1763",
           "title": "IoT Embedded Systems Engineer",
@@ -502,28 +524,6 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/k-tronik-gmbh/embedded-softwareentwickler-audio-voip-berlin-162701",
           "source": "Arbeitnow",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "software-engineer-kernel-and-bios-dublin-ire-arista-networks-csv-f1-41",
-          "title": "Software Engineer, Kernel and BIOS - Dublin, Ireland",
-          "company": "Arista Networks",
-          "location": "Ireland",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/arista-networks/jobs/software-engineer-kernel-and-bios-dublin-ireland?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "embedded-systems-engineer-fpga-expert-mercor-csv-f1-2039",
-          "title": "Embedded Systems Engineer - FPGA Expert",
-          "company": "Mercor",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "USD 100-120 / hourly",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/embedded-systems-engineer-fpga-expert?utm_source=api",
-          "source": "Himalayas",
           "hasDetailPage": false
         }
       ]
@@ -585,7 +585,7 @@
           "company": "Berry Virtual | MedVirtual | AI Virtual",
           "location": "Colombia +4",
           "workMode": "Remote",
-          "salary": "USD 10-13 / hourly",
+          "salary": "$10 – $13/hr",
           "applyUrl": "https://himalayas.app/companies/berry-virtual-medvirtual-ai-virtual/jobs/webflow-developer-1378872554?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -810,7 +810,7 @@
           "company": "OPTrust",
           "location": "Toronto - Canada",
           "workMode": "Hybrid",
-          "salary": "CA$105k – CA$129k/yr",
+          "salary": "CA$104.5k – CA$128.8k/yr",
           "applyUrl": "https://publicjobs.ca/jobs/optrust/senior-data-analyst/",
           "source": "PublicJobs.ca",
           "hasDetailPage": true
@@ -847,28 +847,6 @@
           "hasDetailPage": true
         },
         {
-          "slug": "data-engineer-i-scot-fo-science-tech-network-design-amazon-gh20",
-          "title": "Data Engineer I - SCOT FO Science & Tech - Network Design",
-          "company": "Amazon",
-          "location": "Luxembourg, Luxembourg",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10616299/apply",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "data-engineer-i-business-data-technologies-amazon-gh12",
-          "title": "Data Engineer I - Business Data Technologies",
-          "company": "Amazon",
-          "location": "Hyderabad, India",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10602774/apply",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
           "slug": "data-engineer-i-spiv-data-engineering-amazon-gh15",
           "title": "Data Engineer I - SPIV Data Engineering",
           "company": "Amazon",
@@ -891,13 +869,35 @@
           "hasDetailPage": true
         },
         {
-          "slug": "data-engineer-midas-digital-acceleration-amazon-gh8",
-          "title": "Data Engineer - MIDAS - Digital Acceleration",
+          "slug": "data-engineer-i-scot-fo-science-tech-network-design-amazon-gh20",
+          "title": "Data Engineer I - SCOT FO Science & Tech - Network Design",
           "company": "Amazon",
-          "location": "Chennai, India",
+          "location": "Luxembourg, Luxembourg",
           "workMode": "Onsite",
           "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10602226/apply",
+          "applyUrl": "https://www.amazon.jobs/jobs/10616299/apply",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "data-engineer-google-gh4",
+          "title": "Data Engineer",
+          "company": "Google",
+          "location": "Bengaluru, India",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/96475915810153158",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "data-engineer-finops-fp-a-amazon-gh5",
+          "title": "Data Engineer - FinOps FP&A",
+          "company": "Amazon",
+          "location": "Bengaluru, India",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.amazon.jobs/jobs/10609447/apply",
           "source": "GitHub Jobs",
           "hasDetailPage": true
         }
@@ -1077,7 +1077,7 @@
           "company": "OPTrust",
           "location": "Toronto - Canada",
           "workMode": "Hybrid",
-          "salary": "CA$105k – CA$129k/yr",
+          "salary": "CA$104.5k – CA$128.8k/yr",
           "applyUrl": "https://publicjobs.ca/jobs/optrust/senior-data-analyst/",
           "source": "PublicJobs.ca",
           "hasDetailPage": true
@@ -1216,7 +1216,7 @@
           "company": "DLA Piper",
           "location": "Washington DC / Atlanta / Austin / Baltimo",
           "workMode": "Hybrid",
-          "salary": "$94k – $131k/yr",
+          "salary": "$94.5k – $131.2k/yr",
           "applyUrl": "https://likeremote.com/jobs/baltimore-md-senior-information-security-analyst-r2026-2619-01a07e56",
           "source": "LikeRemote (DLA Piper)",
           "hasDetailPage": true
@@ -1260,7 +1260,7 @@
           "company": "Mercor",
           "location": "United Kingdom",
           "workMode": "Remote",
-          "salary": "$2k – $2k/yr",
+          "salary": "$1.8k – $2.1k/yr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/cyber-security-analyst-upto-2150-part-time?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1302,7 +1302,7 @@
           "company": "DLA Piper",
           "location": "Washington DC / Atlanta / Austin / Baltimo",
           "workMode": "Hybrid",
-          "salary": "$94k – $131k/yr",
+          "salary": "$94.5k – $131.2k/yr",
           "applyUrl": "https://likeremote.com/jobs/baltimore-md-senior-information-security-analyst-r2026-2619-01a07e56",
           "source": "LikeRemote (DLA Piper)",
           "hasDetailPage": true
@@ -1366,7 +1366,7 @@
           "company": "Alignerr",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "$60-$120/hour",
+          "salary": "$60 – $120/hr",
           "applyUrl": "https://www.aitrainingpay.com/jobs/ai-penetration-testing-expert-alignerr",
           "source": "AITrainingPay",
           "hasDetailPage": true
@@ -1527,7 +1527,7 @@
           "company": "Cloud Software Group",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "CA$158k – CA$208k/yr",
+          "salary": "CA$157.7k – CA$207.7k/yr",
           "applyUrl": "https://himalayas.app/companies/cloud-software-group/jobs/principal-security-technology-strategist-5054621000?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -1560,7 +1560,7 @@
           "company": "FIS",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$172k – $292k/yr",
+          "salary": "$171.7k – $291.8k/yr",
           "applyUrl": "https://himalayas.app/companies/fis/jobs/principal-cybersecurity-architect?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -1591,7 +1591,7 @@
           "company": "Elastic",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$133k – $167k/yr",
+          "salary": "$133.1k – $166.7k/yr",
           "applyUrl": "https://wantremote.com/job/site-reliability-engineer-platform-infrastructure-91377",
           "source": "WantRemote",
           "hasDetailPage": true
@@ -1602,7 +1602,7 @@
           "company": "DLA Piper",
           "location": "Washington DC / Atlanta / Austin / Baltimo",
           "workMode": "Hybrid",
-          "salary": "$94k – $131k/yr",
+          "salary": "$94.5k – $131.2k/yr",
           "applyUrl": "https://likeremote.com/jobs/baltimore-md-senior-information-security-analyst-r2026-2619-01a07e56",
           "source": "LikeRemote (DLA Piper)",
           "hasDetailPage": true
@@ -1958,7 +1958,7 @@
       "title": "Site Reliability Engineer (SRE)",
       "track": "Cloud, Networking & Infrastructure",
       "fieldSlug": "devops-sre",
-      "matchedCount": 446,
+      "matchedCount": 445,
       "sampleJobs": [
         {
           "slug": "staff-engineer-site-reliability-babylist-csv-asj-61",
@@ -1966,7 +1966,7 @@
           "company": "Babylist",
           "location": "US & Canada",
           "workMode": "Remote",
-          "salary": "$227k – $272k/yr",
+          "salary": "$226.7k – $272k/yr",
           "applyUrl": "https://builtin.com/job/staff-engineer-site-reliability/11995954",
           "source": "Built In",
           "hasDetailPage": true
@@ -1988,7 +1988,7 @@
           "company": "Elastic",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$133k – $167k/yr",
+          "salary": "$133.1k – $166.7k/yr",
           "applyUrl": "https://wantremote.com/job/site-reliability-engineer-platform-infrastructure-91377",
           "source": "WantRemote",
           "hasDetailPage": true
@@ -2116,7 +2116,7 @@
           "company": "City of Kingston",
           "location": "Kingston Ontario Canada",
           "workMode": "Hybrid",
-          "salary": "$85,799.10 - $107,172.54 / y",
+          "salary": "$85.8k – $107.2k/yr",
           "applyUrl": "https://fr.joboffer.com/jobs/SystemsNetwork-Administrator-Regular-Full-time-007518997928f15c",
           "source": "JobOffer.com",
           "hasDetailPage": true
@@ -2160,7 +2160,7 @@
           "company": "Sequoia Connect",
           "location": "Mexico",
           "workMode": "Remote",
-          "salary": "$100k – $100k/yr",
+          "salary": "$100k/yr",
           "applyUrl": "https://himalayas.app/companies/sequoia-connect/jobs/sr-network-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -2202,7 +2202,7 @@
           "company": "City of Kingston",
           "location": "Kingston Ontario Canada",
           "workMode": "Hybrid",
-          "salary": "$85,799.10 - $107,172.54 / y",
+          "salary": "$85.8k – $107.2k/yr",
           "applyUrl": "https://fr.joboffer.com/jobs/SystemsNetwork-Administrator-Regular-Full-time-007518997928f15c",
           "source": "JobOffer.com",
           "hasDetailPage": true
@@ -2213,7 +2213,7 @@
           "company": "Jonas und der Wolf GmbH",
           "location": "Berlin Germany",
           "workMode": "Hybrid",
-          "salary": "€50k – €70k/hr",
+          "salary": "€50000 – €70000/hr",
           "applyUrl": "https://en.devjobs.de/job/03d474cdac75204e5a19a17533a464ba",
           "source": "DEVjobs.de",
           "hasDetailPage": true
@@ -2246,7 +2246,7 @@
           "company": "Mercor",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "USD 60-70 / hourly",
+          "salary": "$60 – $70/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/linux-ubuntu-24-04-specialist-ai-trainer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -2266,7 +2266,7 @@
           "company": "6sense",
           "location": "Remote United States",
           "workMode": "Remote",
-          "salary": "$73,577.25 - $103,913.30 / y",
+          "salary": "$73.6k – $103.9k/yr",
           "applyUrl": "https://devglobaljobs.com/jobs/detail/178434540",
           "source": "Direct Portal",
           "hasDetailPage": true
@@ -2352,7 +2352,7 @@
           "company": "DLH",
           "location": "Bethesda Maryland USA",
           "workMode": "Onsite",
-          "salary": "$28.84 - $31.25 / hour",
+          "salary": "$29 – $31/hr",
           "applyUrl": "https://onetapapply.com/jobs/354208",
           "source": "OneTapApply",
           "hasDetailPage": true
@@ -2449,7 +2449,7 @@
           "company": "Lloyds Banking Group",
           "location": "London UK",
           "workMode": "Hybrid",
-          "salary": "£73k – £81k/yr",
+          "salary": "£72.7k – £80.8k/yr",
           "applyUrl": "https://www.lloydsbankinggroup.com/careers/job-search/workday-job.167189.html",
           "source": "Direct Portal",
           "hasDetailPage": true
@@ -2524,7 +2524,7 @@
           "company": "Lloyds Banking Group",
           "location": "London UK",
           "workMode": "Hybrid",
-          "salary": "£73k – £81k/yr",
+          "salary": "£72.7k – £80.8k/yr",
           "applyUrl": "https://www.lloydsbankinggroup.com/careers/job-search/workday-job.167189.html",
           "source": "Direct Portal",
           "hasDetailPage": true
@@ -2588,7 +2588,7 @@
           "company": "ArrowCore Group",
           "location": "Fremont CA USA",
           "workMode": "Onsite",
-          "salary": "$55.00–$60.00/hr",
+          "salary": "$55 – $60/hr",
           "applyUrl": "https://www.linkedin.com/jobs/view/qa-engineer-at-arrowcore-group-4465815796",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -2599,7 +2599,7 @@
           "company": "Department of Government Services (DGS) Victoria",
           "location": "Melbourne (Western suburbs) VIC Australia",
           "workMode": "Hybrid",
-          "salary": "AUD $100,894–$114,476/year",
+          "salary": "A$100.9k – A$114.5k/yr",
           "applyUrl": "https://www.careers.vic.gov.au/job/salesforce-quality-engineer-97359",
           "source": "Careers Victoria",
           "hasDetailPage": true
@@ -2663,7 +2663,7 @@
           "company": "Department of Government Services (DGS) Victoria",
           "location": "Melbourne (Western suburbs) VIC Australia",
           "workMode": "Hybrid",
-          "salary": "AUD $100,894–$114,476/year",
+          "salary": "A$100.9k – A$114.5k/yr",
           "applyUrl": "https://www.careers.vic.gov.au/job/salesforce-quality-engineer-97359",
           "source": "Careers Victoria",
           "hasDetailPage": true
@@ -2711,7 +2711,7 @@
       "matchedCount": 413,
       "sampleJobs": [
         {
-          "slug": "project-manager-oncology-neurology-ergomed-wwr1",
+          "slug": "project-manager-oncology-neurology-ergomed-wwr2",
           "title": "Project Manager (Oncology/Neurology)",
           "company": "Ergomed",
           "location": "USA Only",
@@ -2797,7 +2797,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "product-manager-financial-operations-warner-music-group-wwr3",
+          "slug": "product-manager-financial-operations-warner-music-group-wwr4",
           "title": "Product Manager, Financial Operations",
           "company": "Warner Music Group",
           "location": "Canada Only",
@@ -3016,7 +3016,7 @@
           "company": "DLH",
           "location": "Bethesda Maryland USA",
           "workMode": "Onsite",
-          "salary": "$28.84 - $31.25 / hour",
+          "salary": "$29 – $31/hr",
           "applyUrl": "https://onetapapply.com/jobs/354208",
           "source": "OneTapApply",
           "hasDetailPage": true
@@ -3038,7 +3038,7 @@
           "company": "Mercor",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 65-75 / hourly",
+          "salary": "$65 – $75/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/forensic-chemist-casework-specialist-ai-trainer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -3049,7 +3049,7 @@
           "company": "Mercor",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "USD 130-130 / hourly",
+          "salary": "$130/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/go-engineer-codebase-expert?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -3060,7 +3060,7 @@
           "company": "Mercor",
           "location": "Canada, United States",
           "workMode": "Remote",
-          "salary": "USD 70-90 / hourly",
+          "salary": "$70 – $90/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/cad-engineer-fully-remote-upto-90-hr-1611853976?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -3091,7 +3091,7 @@
           "company": "Department of Government Services (DGS) Victoria",
           "location": "Melbourne (Western suburbs) VIC Australia",
           "workMode": "Hybrid",
-          "salary": "AUD $100,894–$114,476/year",
+          "salary": "A$100.9k – A$114.5k/yr",
           "applyUrl": "https://www.careers.vic.gov.au/job/salesforce-quality-engineer-97359",
           "source": "Careers Victoria",
           "hasDetailPage": true
@@ -3252,7 +3252,7 @@
           "company": "Texas State Technical College",
           "location": "Texas, USA - Hybrid/Telework eligible",
           "workMode": "Hybrid",
-          "salary": "$76k – $87k/yr",
+          "salary": "$75.6k – $87k/yr",
           "applyUrl": "https://builtin.com/job/xr-developer/11798817",
           "source": "Built In",
           "hasDetailPage": true
@@ -3285,7 +3285,7 @@
           "company": "Apple",
           "location": "Boulder, CO / Sunnyvale, CA, USA - Onsite",
           "workMode": "Onsite",
-          "salary": "$116k – $175k/yr",
+          "salary": "$116.4k – $175.2k/yr",
           "applyUrl": "https://app.rvc.global/vacancy/view/apple-ar-vr-software-engineer-spatial-system-ui-vision-products-software-jobs-careers-at-apple-689784",
           "source": "RVC",
           "hasDetailPage": false
@@ -3371,7 +3371,7 @@
           "company": "intent",
           "location": "Poland",
           "workMode": "Remote",
-          "salary": "PLN 90-180 / hourly",
+          "salary": "PLN 90 – PLN 180/hr",
           "applyUrl": "https://himalayas.app/companies/intent/jobs/senior-flutter-developer-freelance?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -3488,7 +3488,7 @@
           "company": "CACI International",
           "location": "Aurora - CO - USA",
           "workMode": "Onsite",
-          "salary": "$69k – $142k/yr",
+          "salary": "$69.1k – $141.5k/yr",
           "applyUrl": "https://haystackapp.io/jobs/7f0d6a96-77e0-4da3-9bd5-db9b455d16b4",
           "source": "Haystack",
           "hasDetailPage": true
@@ -3499,7 +3499,7 @@
           "company": "NVIDIA",
           "location": "Santa Clara - CA - USA",
           "workMode": "Onsite",
-          "salary": "$188k – $364k/yr",
+          "salary": "$187.5k – $364k/yr",
           "applyUrl": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Vision-Language-Model-Engineer_JR2029400",
           "source": "NVIDIA Careers",
           "hasDetailPage": true
@@ -3563,7 +3563,7 @@
           "company": "Roblox",
           "location": "San Mateo, USA - Onsite",
           "workMode": "Onsite",
-          "salary": "$193k – $239k/yr",
+          "salary": "$192.9k – $238.5k/yr",
           "applyUrl": "https://hitmarker.net/jobs/roblox-2026-senior-machine-learning-engineer-natural-language-processing-phd-early-career-funnel-1581611",
           "source": "Hitmarker",
           "hasDetailPage": true
@@ -3644,7 +3644,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "ai-application-architect-engineer-ai-lead-backend-architecture-contract-bounteous-wwr6",
+          "slug": "ai-application-architect-engineer-ai-lead-backend-architecture-contract-bounteous-wwr7",
           "title": "AI Application Architect/Engineer (AI Lead & Backend Architecture) - (Contract)",
           "company": "Bounteous",
           "location": "USA Only",
@@ -3783,7 +3783,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "solutions-architect-digital-native-business-healthtech-databricks-wwr26",
+          "slug": "solutions-architect-digital-native-business-healthtech-databricks-wwr27",
           "title": "Solutions Architect - Digital Native Business (Healthtech)",
           "company": "Databricks",
           "location": "Anywhere in the World",
@@ -3794,7 +3794,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "solutions-architect-digital-native-business-geo-databricks-wwr28",
+          "slug": "solutions-architect-digital-native-business-geo-databricks-wwr29",
           "title": "Solutions Architect - Digital Native Business (Geo)",
           "company": "Databricks",
           "location": "Anywhere in the World",
@@ -3885,7 +3885,7 @@
           "company": "Colliers",
           "location": "Canada",
           "workMode": "Remote",
-          "salary": "CA$150k – CA$165k/yr",
+          "salary": "CA$149.8k – CA$165k/yr",
           "applyUrl": "https://himalayas.app/companies/colliers/jobs/global-security-architect?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4013,7 +4013,7 @@
           "company": "Alter Solutions",
           "location": "Poland",
           "workMode": "Remote",
-          "salary": "PLN 150-150 / hourly",
+          "salary": "PLN 150/hr",
           "applyUrl": "https://himalayas.app/companies/alter-solutions/jobs/devops-engineer-sp-2492800314?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -4077,7 +4077,7 @@
           "company": "Alter Solutions",
           "location": "Poland",
           "workMode": "Remote",
-          "salary": "PLN 150-150 / hourly",
+          "salary": "PLN 150/hr",
           "applyUrl": "https://himalayas.app/companies/alter-solutions/jobs/devops-engineer-sp-2492800314?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -4088,7 +4088,7 @@
           "company": "Robotics and AI Institute",
           "location": "United States - Onsite",
           "workMode": "Onsite",
-          "salary": "$176k – $372k/yr",
+          "salary": "$175.6k – $371.8k/yr",
           "applyUrl": "https://jobs.lever.co/rai/d5ec83ad-1c03-406c-9d23-ceaad9ccb3a3",
           "source": "Lever",
           "hasDetailPage": false
@@ -4152,7 +4152,7 @@
           "company": "Mercor",
           "location": "United Kingdom",
           "workMode": "Remote",
-          "salary": "$2k – $2k/yr",
+          "salary": "$1.8k – $2.1k/yr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/cyber-security-analyst-upto-2150-part-time?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -4280,7 +4280,7 @@
           "company": "The MITRE Corporation",
           "location": "Hill AFB +5",
           "workMode": "Onsite",
-          "salary": "$159k – $238k/yr",
+          "salary": "$158.8k – $238.2k/yr",
           "applyUrl": "https://www.onetonline.org/link/jobinfo?id=6702EB1277B240BF8EC32C678D89F512206",
           "source": "O*NET",
           "hasDetailPage": true
@@ -4425,7 +4425,7 @@
       "matchedCount": 86,
       "sampleJobs": [
         {
-          "slug": "staff-software-engineer-product-security-maven-clinic-wwr10",
+          "slug": "staff-software-engineer-product-security-maven-clinic-wwr11",
           "title": "Staff Software Engineer - Product Security",
           "company": "Maven Clinic",
           "location": "Anywhere in the World",
@@ -4497,7 +4497,7 @@
       "title": "IAM (Identity and Access Management) Specialist",
       "track": "Cybersecurity & Forensics",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 203,
+      "matchedCount": 204,
       "sampleJobs": [
         {
           "slug": "it-support-specialist-6sense-csv-asj-91",
@@ -4505,7 +4505,7 @@
           "company": "6sense",
           "location": "Remote United States",
           "workMode": "Remote",
-          "salary": "$73,577.25 - $103,913.30 / y",
+          "salary": "$73.6k – $103.9k/yr",
           "applyUrl": "https://devglobaljobs.com/jobs/detail/178434540",
           "source": "Direct Portal",
           "hasDetailPage": true
@@ -4533,17 +4533,6 @@
           "hasDetailPage": true
         },
         {
-          "slug": "associate-data-scientist-causal-machine-learning-decision-science-system-google-gh6",
-          "title": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English",
-          "company": "Google",
-          "location": "Tokyo, Japan",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91377141089739462",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
           "slug": "associate-ml-data-operations-go-ai-operations-amazon-gh1",
           "title": "Associate - ML Data Operations - GO-AI Operations",
           "company": "Amazon",
@@ -4555,14 +4544,25 @@
           "hasDetailPage": true
         },
         {
-          "slug": "manager-site-reliability-engineer-okta-ghb8432323",
-          "title": "Manager, Site Reliability Engineer",
-          "company": "Okta",
-          "location": "Bengaluru",
+          "slug": "associate-data-scientist-causal-machine-learning-decision-science-system-google-gh6",
+          "title": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English",
+          "company": "Google",
+          "location": "Tokyo, Japan",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91377141089739462",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "associate-process-engineer-psiquantum-ghb8207424003",
+          "title": "Associate Process Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
           "workMode": "Onsite",
           "salary": "Direct Employer Band",
-          "applyUrl": "https://www.okta.com/company/careers/opportunity/8432323?gh_jid=8432323",
-          "source": "Okta Careers",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8207424003",
+          "source": "PsiQuantum Careers",
           "hasDetailPage": true
         }
       ]
@@ -4635,7 +4635,7 @@
           "company": "The Campbell's Company",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$128k – $176k/yr",
+          "salary": "$127.9k – $175.9k/yr",
           "applyUrl": "https://himalayas.app/companies/the-campbell-s-company/jobs/data-solutions-architect?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4816,7 +4816,7 @@
           "company": "Alignerr",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "$40-$120/hr",
+          "salary": "$40 – $120/hr",
           "applyUrl": "https://aitrainer.work/jobs/alignerr/ai-ethics-reviewer",
           "source": "AITrainer.work",
           "hasDetailPage": true
@@ -4880,7 +4880,7 @@
           "company": "Mercor",
           "location": "United Kingdom",
           "workMode": "Remote",
-          "salary": "USD 140-200 / hourly",
+          "salary": "$140 – $200/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/data-engineering-expert-ai-trainer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -4902,7 +4902,7 @@
           "company": "Groundswell",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$88k – $172k/yr",
+          "salary": "$88.2k – $171.6k/yr",
           "applyUrl": "https://himalayas.app/companies/groundswell/jobs/applied-ai-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4913,7 +4913,7 @@
           "company": "Groundswell",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$88k – $172k/yr",
+          "salary": "$88.2k – $171.6k/yr",
           "applyUrl": "https://himalayas.app/companies/groundswell/jobs/associate-applied-ai-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4924,7 +4924,7 @@
           "company": "Mercor",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 80-80 / hourly",
+          "salary": "$80/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/data-engineer-ai-coding-expert-ai-trainer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4935,7 +4935,7 @@
           "company": "Mercor",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 50-50 / hourly",
+          "salary": "$50/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/english-linguistic-expert-evaluator-ai-trainer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4966,7 +4966,7 @@
           "company": "Mercor",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "USD 100-120 / hourly",
+          "salary": "$100 – $120/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/hardware-engineer-rf-specialist?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -4999,7 +4999,7 @@
           "company": "Mercor",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "USD 55-65 / hourly",
+          "salary": "$55 – $65/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/fpga-design-expert-quartus-ii-ai-trainer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5010,7 +5010,7 @@
           "company": "Mercor",
           "location": "Canada, United States",
           "workMode": "Remote",
-          "salary": "USD 100-175 / hourly",
+          "salary": "$100 – $175/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/design-verification-engineer-fully-remote-upto-175-hr?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5063,7 +5063,7 @@
           "company": "Velera",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$96k – $153k/yr",
+          "salary": "$95.8k – $153.2k/yr",
           "applyUrl": "https://himalayas.app/companies/velera/jobs/senior-it-security-compliance-analyst-pci-nist?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -5149,7 +5149,7 @@
           "company": "Mercor",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "USD 80-120 / hourly",
+          "salary": "$80 – $120/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/sre-evaluator-incident-management?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5299,7 +5299,7 @@
           "company": "Mercor",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 100-140 / hourly",
+          "salary": "$100 – $140/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/data-center-aec-review-specialist?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5341,7 +5341,7 @@
           "company": "Zillow Group",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 27.3-45.9 / hourly",
+          "salary": "$27 – $46/hr",
           "applyUrl": "https://himalayas.app/companies/zillow-group/jobs/it-support-specialist?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5599,7 +5599,7 @@
           "company": "Upstart",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$162k – $225k/yr",
+          "salary": "$162.1k – $224.5k/yr",
           "applyUrl": "https://himalayas.app/companies/upstart/jobs/senior-technical-program-manager?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5641,7 +5641,7 @@
           "company": "GitLab",
           "location": "Canada, United States",
           "workMode": "Remote",
-          "salary": "$115k – $194k/yr",
+          "salary": "$115.2k – $194.4k/yr",
           "applyUrl": "https://himalayas.app/companies/gitlab-com/jobs/senior-developer-advocate?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -5700,7 +5700,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "stage-charg-de-seo-geo-x-f-m-janvier-2027-doctolib-arb158",
+          "slug": "stage-charg-de-seo-geo-x-f-m-janvier-2027-doctolib-arb162",
           "title": "Stage - Chargé de SEO/GEO (x/f/m) - janvier 2027",
           "company": "Doctolib",
           "location": "Paris",
@@ -5914,17 +5914,6 @@
       "matchedCount": 405,
       "sampleJobs": [
         {
-          "slug": "software-development-engineer-aws-forward-deployed-engineering-amazon-gh39",
-          "title": "Software Development Engineer - AWS Forward Deployed Engineering",
-          "company": "Amazon",
-          "location": "Seoul, South Korea",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10603982/apply",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
           "slug": "forward-deployed-engineer-data-cloud-google-cloud-emea-google-gh31",
           "title": "Forward Deployed Engineer - Data Cloud - Google Cloud EMEA",
           "company": "Google",
@@ -5932,6 +5921,17 @@
           "workMode": "Onsite",
           "salary": "FAANG+ / Top Tier Band",
           "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91928705084859078",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "software-development-engineer-aws-forward-deployed-engineering-amazon-gh39",
+          "title": "Software Development Engineer - AWS Forward Deployed Engineering",
+          "company": "Amazon",
+          "location": "Seoul, South Korea",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.amazon.jobs/jobs/10603982/apply",
           "source": "GitHub Jobs",
           "hasDetailPage": true
         },
@@ -5989,7 +5989,7 @@
       "matchedCount": 58,
       "sampleJobs": [
         {
-          "slug": "customer-success-engineer-west-cribl-wwr16",
+          "slug": "customer-success-engineer-west-cribl-wwr17",
           "title": "Customer Success Engineer, West",
           "company": "Cribl",
           "location": "Anywhere in the World",
@@ -6119,7 +6119,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "centrale-lyon-post-doctoral-open-and-flexible-system-level-evaluation-fr-centrale-lyon-arb164",
+          "slug": "centrale-lyon-post-doctoral-open-and-flexible-system-level-evaluation-fr-centrale-lyon-arb168",
           "title": "CENTRALE LYON - Post Doctoral Open and Flexible System-Level Evaluation Framework for Emerging AI Computing Architectures",
           "company": "CENTRALE LYON",
           "location": "Ecully, France",
@@ -6144,7 +6144,7 @@
           "company": "Gartner",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$172k – $203k/yr",
+          "salary": "$172k – $202.5k/yr",
           "applyUrl": "https://himalayas.app/companies/gartner/jobs/senior-director-analyst-cio-market-and-technology-platforms-infrastructure-and-8341583643?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -6166,7 +6166,7 @@
           "company": "TECDATA ENGINEERING",
           "location": "Spain",
           "workMode": "Remote",
-          "salary": "EUR 36.19-36.19 / hourly",
+          "salary": "€36/hr",
           "applyUrl": "https://himalayas.app/companies/tecdata-engineering/jobs/analista-senior-mainframe?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -6263,7 +6263,7 @@
           "company": "Xerox",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$209k – $209k/yr",
+          "salary": "$209.1k/yr",
           "applyUrl": "https://himalayas.app/companies/xerox/jobs/chief-information-security-officer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -6294,7 +6294,7 @@
           "company": "Performacentric",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 90-120 / hourly",
+          "salary": "$90 – $120/hr",
           "applyUrl": "https://himalayas.app/companies/performacentric/jobs/fractional-part-time-cto?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -6305,7 +6305,7 @@
           "company": "Performacentric",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 200-300 / hourly",
+          "salary": "$200 – $300/hr",
           "applyUrl": "https://himalayas.app/companies/performacentric/jobs/fractional-cto-chicago?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -6364,7 +6364,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "engineering-manager-government-cloud-tines-wwr31",
+          "slug": "engineering-manager-government-cloud-tines-wwr32",
           "title": "Engineering Manager - Government Cloud",
           "company": "Tines",
           "location": "Anywhere in the World",
@@ -6444,7 +6444,7 @@
           "company": "Zayo Group",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$143k – $219k/yr",
+          "salary": "$142.6k – $219.4k/yr",
           "applyUrl": "https://himalayas.app/companies/zayo-group/jobs/director-software-engineering-network-automation-and-ai-solutions?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -6455,7 +6455,7 @@
           "company": "Capital One",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$245k – $307k/yr",
+          "salary": "$244.7k – $307.2k/yr",
           "applyUrl": "https://himalayas.app/companies/capital-one/jobs/director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -6466,7 +6466,7 @@
           "company": "Capital One",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$286k – $327k/yr",
+          "salary": "$286.2k – $326.7k/yr",
           "applyUrl": "https://himalayas.app/companies/capital-one/jobs/sr-director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -6488,7 +6488,7 @@
           "company": "Lifelancer",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$144k – $288k/yr",
+          "salary": "$144.2k – $288.4k/yr",
           "applyUrl": "https://himalayas.app/companies/lifelancer/jobs/lead-director-artificial-intelligence-machine-learning-and-data-engineering-6580438059?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -6500,7 +6500,7 @@
       "title": "Tech Lead / Team Lead",
       "track": "Leadership & Executive",
       "fieldSlug": "software-engineering",
-      "matchedCount": 220,
+      "matchedCount": 219,
       "sampleJobs": [
         {
           "slug": "senior-security-engineer-splunk-siem-ncs-pte-ltd-csv-asj-78",
@@ -6525,7 +6525,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "staff-software-engineer-product-security-maven-clinic-wwr10",
+          "slug": "staff-software-engineer-product-security-maven-clinic-wwr11",
           "title": "Staff Software Engineer - Product Security",
           "company": "Maven Clinic",
           "location": "Anywhere in the World",
@@ -6536,7 +6536,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "staff-software-engineer-infrastructure-maven-clinic-wwr12",
+          "slug": "staff-software-engineer-infrastructure-maven-clinic-wwr13",
           "title": "Staff Software Engineer, Infrastructure",
           "company": "Maven Clinic",
           "location": "Anywhere in the World",
@@ -6594,7 +6594,7 @@
           "company": "Groundswell",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$105k – $186k/yr",
+          "salary": "$104.9k – $185.7k/yr",
           "applyUrl": "https://himalayas.app/companies/groundswell/jobs/uipath-solution-architect?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -6605,7 +6605,7 @@
           "company": "ManTech",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$64k – $106k/yr",
+          "salary": "$63.5k – $105.9k/yr",
           "applyUrl": "https://himalayas.app/companies/mantech/jobs/junior-rpa-developer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -6616,7 +6616,7 @@
           "company": "Chimes",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 56.09-85.11 / hourly",
+          "salary": "$56 – $85/hr",
           "applyUrl": "https://himalayas.app/companies/chimes/jobs/rpa-developer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7002,7 +7002,7 @@
           "company": "Chickasaw Nation Industries, Inc.",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$74k – $81k/yr",
+          "salary": "$74k – $80.5k/yr",
           "applyUrl": "https://himalayas.app/companies/chickasaw-nation-industries-inc/jobs/sharepoint-developer-analyst-ii-8206898441?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7025,8 +7025,19 @@
       "title": "Firmware Engineer",
       "track": "Deep Tech, Hardware & Telecom",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 101,
+      "matchedCount": 103,
       "sampleJobs": [
+        {
+          "slug": "associate-process-engineer-psiquantum-ghb8207424003",
+          "title": "Associate Process Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8207424003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
         {
           "slug": "equipment-controls-engineer-psiquantum-ghb8203717003",
           "title": "Equipment Controls Engineer",
@@ -7039,14 +7050,25 @@
           "hasDetailPage": true
         },
         {
-          "slug": "sr-hpc-engineer-platforms-psiquantum-ghb8052209003",
-          "title": "Sr. HPC Engineer - Platforms",
-          "company": "PsiQuantum",
-          "location": "Palo Alto, California",
-          "workMode": "Onsite",
-          "salary": "Direct Employer Band",
-          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8052209003",
-          "source": "PsiQuantum Careers",
+          "slug": "embedded-software-entwickler-energie-smart-grid-m-w-d-salz-automation-gmbh-arb1",
+          "title": "Embedded Software Entwickler – Energie & Smart Grid (m/w/d)",
+          "company": "SALZ Automation GmbH",
+          "location": "Bad Salzuflen",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU/Global)",
+          "applyUrl": "https://www.arbeitnow.com/jobs/companies/salz-automation-gmbh/embedded-software-entwickler-energie-smart-grid-bad-salzuflen-370053",
+          "source": "Arbeitnow",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "embedded-software-entwickler-technical-lead-m-w-d-salz-automation-gmbh-arb2",
+          "title": "Embedded Software Entwickler / Technical Lead (m/w/d)",
+          "company": "SALZ Automation GmbH",
+          "location": "Bad Salzuflen",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU/Global)",
+          "applyUrl": "https://www.arbeitnow.com/jobs/companies/salz-automation-gmbh/embedded-software-entwickler-technical-lead-bad-salzuflen-82349",
+          "source": "Arbeitnow",
           "hasDetailPage": true
         },
         {
@@ -7061,36 +7083,14 @@
           "hasDetailPage": false
         },
         {
-          "slug": "software-engineer-kernel-and-bios-dublin-ire-arista-networks-csv-f1-41",
-          "title": "Software Engineer, Kernel and BIOS - Dublin, Ireland",
-          "company": "Arista Networks",
-          "location": "Ireland",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/arista-networks/jobs/software-engineer-kernel-and-bios-dublin-ireland?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "embedded-systems-engineer-fpga-expert-mercor-csv-f1-2039",
-          "title": "Embedded Systems Engineer - FPGA Expert",
-          "company": "Mercor",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "USD 100-120 / hourly",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/embedded-systems-engineer-fpga-expert?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "embedded-systems-engineer-fpga-expert-ai-tra-mercor-csv-f2-529",
-          "title": "Embedded Systems Engineer - FPGA Expert - AI Trainer",
-          "company": "Mercor",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "USD 100-120 / hourly",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/embedded-systems-engineer-fpga-expert-ai-trainer?utm_source=api",
-          "source": "Himalayas",
+          "slug": "sr-hpc-engineer-platforms-psiquantum-ghb8052209003",
+          "title": "Sr. HPC Engineer - Platforms",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8052209003",
+          "source": "PsiQuantum Careers",
           "hasDetailPage": false
         }
       ]
@@ -7125,6 +7125,17 @@
           "hasDetailPage": true
         },
         {
+          "slug": "associate-process-engineer-psiquantum-ghb8207424003",
+          "title": "Associate Process Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8207424003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
           "slug": "equipment-controls-engineer-psiquantum-ghb8203717003",
           "title": "Equipment Controls Engineer",
           "company": "PsiQuantum",
@@ -7136,23 +7147,12 @@
           "hasDetailPage": true
         },
         {
-          "slug": "sr-hpc-engineer-platforms-psiquantum-ghb8052209003",
-          "title": "Sr. HPC Engineer - Platforms",
-          "company": "PsiQuantum",
-          "location": "Palo Alto, California",
-          "workMode": "Onsite",
-          "salary": "Direct Employer Band",
-          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8052209003",
-          "source": "PsiQuantum Careers",
-          "hasDetailPage": true
-        },
-        {
           "slug": "applied-machine-learning-engineer-ai-for-vls-nvidia-csv-asj-48",
           "title": "Applied Machine Learning Engineer - AI for VLSI Design - New College Grad 2026",
           "company": "NVIDIA",
           "location": "Santa Clara - CA - USA",
           "workMode": "Onsite",
-          "salary": "$109k – $215k/yr",
+          "salary": "$108.8k – $214.5k/yr",
           "applyUrl": "https://www.linkedin.com/jobs/view/applied-machine-learning-engineer-ai-for-vlsi-design-new-college-grad-2026-at-nvidia-4471973424",
           "source": "LinkedIn",
           "hasDetailPage": true
@@ -7178,6 +7178,17 @@
       "matchedCount": 102,
       "sampleJobs": [
         {
+          "slug": "associate-process-engineer-psiquantum-ghb8207424003",
+          "title": "Associate Process Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8207424003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
           "slug": "equipment-controls-engineer-psiquantum-ghb8203717003",
           "title": "Equipment Controls Engineer",
           "company": "PsiQuantum",
@@ -7185,17 +7196,6 @@
           "workMode": "Onsite",
           "salary": "Direct Employer Band",
           "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8203717003",
-          "source": "PsiQuantum Careers",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "sr-hpc-engineer-platforms-psiquantum-ghb8052209003",
-          "title": "Sr. HPC Engineer - Platforms",
-          "company": "PsiQuantum",
-          "location": "Palo Alto, California",
-          "workMode": "Onsite",
-          "salary": "Direct Employer Band",
-          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8052209003",
           "source": "PsiQuantum Careers",
           "hasDetailPage": true
         },
@@ -7209,6 +7209,17 @@
           "applyUrl": "https://himalayas.app/companies/mks2-technologies/jobs/quantum-computing-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
+        },
+        {
+          "slug": "sr-hpc-engineer-platforms-psiquantum-ghb8052209003",
+          "title": "Sr. HPC Engineer - Platforms",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8052209003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": false
         },
         {
           "slug": "senior-quantum-fault-tolerance-architect-f-m-eleqtron-gmbh-csv-f2-4227",
@@ -7227,19 +7238,8 @@
           "company": "Mercor",
           "location": "Germany",
           "workMode": "Remote",
-          "salary": "USD 70-70 / hourly",
+          "salary": "$70/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/quantum-chemistry-phd-coding-expert?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "physics-phd-quantum-computing-expert-mercor-csv-f2-4220",
-          "title": "Physics PhD - Quantum Computing Expert",
-          "company": "Mercor",
-          "location": "Germany",
-          "workMode": "Remote",
-          "salary": "USD 70-70 / hourly",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/physics-phd-quantum-computing-expert-3983699263?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
         }
@@ -7291,7 +7291,7 @@
           "company": "Lockheed Martin Corporation",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$107k – $198k/yr",
+          "salary": "$106.6k – $198k/yr",
           "applyUrl": "https://himalayas.app/companies/lockheed-martin-corporation/jobs/data-engineer-sr-etl-alteryx?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7313,7 +7313,7 @@
           "company": "D2B",
           "location": "New Zealand",
           "workMode": "Remote",
-          "salary": "NZD 2500-2500 / monthly",
+          "salary": "NZD 2.5k/mo",
           "applyUrl": "https://himalayas.app/companies/d2b/jobs/isp-network-engineer-bgp-mikrotik-carrier-networks-nz?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7538,7 +7538,7 @@
           "company": "MetroSys",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 70-110 / hourly",
+          "salary": "$70 – $110/hr",
           "applyUrl": "https://himalayas.app/companies/metrosys/jobs/vmware-cloud-foundation-vcf-deployment-architect?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7633,7 +7633,7 @@
           "company": "Mercor",
           "location": "United Kingdom",
           "workMode": "Remote",
-          "salary": "$2k – $2k/yr",
+          "salary": "$1.8k – $2.1k/yr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/cyber-security-analyst-upto-2150-part-time?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -7666,7 +7666,7 @@
           "company": "Mercor",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "USD 24-35 / hourly",
+          "salary": "$24 – $35/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/ai-safety-specialist-fully-remote-upto-35-hr?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7677,7 +7677,7 @@
           "company": "Mercor",
           "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "USD 17-25 / hourly",
+          "salary": "$17 – $25/hr",
           "applyUrl": "https://himalayas.app/companies/mercor/jobs/ai-red-team-specialist-remote-upto-25-hr-7535161343?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7752,7 +7752,7 @@
           "company": "Flying Bisons",
           "location": "Poland",
           "workMode": "Remote",
-          "salary": "PLN 10000-12000 / monthly",
+          "salary": "PLN 10k – PLN 12k/mo",
           "applyUrl": "https://himalayas.app/companies/flying-bisons/jobs/ux-researcher?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7763,7 +7763,7 @@
           "company": "Blue State",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 85-110 / hourly",
+          "salary": "$85 – $110/hr",
           "applyUrl": "https://himalayas.app/companies/blue-state/jobs/contract-ux-designer-evergreen?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7827,7 +7827,7 @@
           "company": "TestPros",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 40-75 / hourly",
+          "salary": "$40 – $75/hr",
           "applyUrl": "https://himalayas.app/companies/testpros/jobs/stem-and-complex-document-accessibility-specialist-part-time-remote?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7838,7 +7838,7 @@
           "company": "TestPros",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "USD 40-75 / hourly",
+          "salary": "$40 – $75/hr",
           "applyUrl": "https://himalayas.app/companies/testpros/jobs/senior-document-accessibility-remediation-specialist-ads-certified-part-time?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
@@ -7869,7 +7869,7 @@
           "company": "Velera",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$96k – $153k/yr",
+          "salary": "$95.8k – $153.2k/yr",
           "applyUrl": "https://himalayas.app/companies/velera/jobs/senior-it-security-compliance-analyst-pci-nist?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
@@ -7891,7 +7891,7 @@
           "company": "Entrust",
           "location": "United States",
           "workMode": "Remote",
-          "salary": "$119k – $175k/yr",
+          "salary": "$119.1k – $174.6k/yr",
           "applyUrl": "https://himalayas.app/companies/entrust/jobs/sr-security-compliance-analyst-pci-dss-soc-2-east-coast?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false

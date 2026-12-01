@@ -41,6 +41,7 @@ async function main() {
   const requiredFiles = [
     'index.html',
     'jobs/index.html',
+    'post-job/index.html',
     'roles/index.html',
     'compare/index.html',
     'compare/ai-agent-frameworks/index.html',

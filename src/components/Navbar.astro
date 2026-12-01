@@ -77,6 +77,12 @@ const jobCount = (jobsBundle as { catalogTotal?: number; jobs?: unknown[] }).cat
 
     <div class="flex items-center gap-2 shrink-0">
       <a
+        href="/post-job/"
+        class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-white/20 bg-white/10 text-white text-xs font-medium no-underline hover:bg-white/20 transition-colors"
+      >
+        <span>+ Post Job</span>
+      </a>
+      <a
         href="/jobs/"
         class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-white/15 bg-white/5 text-white/90 text-xs tabular no-underline hover:bg-white/10"
       >
@@ -164,6 +170,7 @@ const jobCount = (jobsBundle as { catalogTotal?: number; jobs?: unknown[] }).cat
       <li><a href="/companies/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Remote Companies</a></li>
       <li><a href="/certifications/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">IT Certifications</a></li>
       <li><a href="/articles/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Career Blog</a></li>
+      <li><a href="/post-job/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--accent)] font-medium no-underline">Post a Job (No Login)</a></li>
     </ul>
   </nav>
 </header>

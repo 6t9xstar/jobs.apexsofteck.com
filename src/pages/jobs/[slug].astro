@@ -33,17 +33,27 @@ const recommendedRepos = allRepos
 const publishedIso = new Date(job.publishedAt || Date.now()).toISOString().slice(0, 10);
 const validThrough = new Date(Date.now() + 45 * 86400000).toISOString().slice(0, 10);
 
-const salMatch = job.salary.match(/^(\$|CA\$|€|£|EUR|GBP|CAD|USD)?\s*(\d+)k\s*[–-]\s*(?:\$|CA\$|€|£|EUR|GBP|CAD|USD)?\s*(\d+)k(\/hr|\/mo|\/yr)?/i);
+const salMatch = job.salary.match(/^(\$|CA\$|AU\$|NZ\$|€|£|EUR|GBP|CAD|AUD|NZD|USD)?\s*(\d+(?:\.\d+)?)(k?)\s*[–-]\s*(?:\$|CA\$|AU\$|NZ\$|€|£|EUR|GBP|CAD|AUD|NZD|USD)?\s*(\d+(?:\.\d+)?)(k?)(\/hr|\/mo|\/yr)?/i);
 const baseSalarySchema = salMatch
   ? {
       baseSalary: {
         '@type': 'MonetaryAmount',
-        currency: /€|EUR/i.test(salMatch[1] || '') ? 'EUR' : /£|GBP/i.test(salMatch[1] || '') ? 'GBP' : /CA\$|CAD/i.test(salMatch[1] || '') ? 'CAD' : 'USD',
+        currency: /€|EUR/i.test(salMatch[1] || '')
+          ? 'EUR'
+          : /£|GBP/i.test(salMatch[1] || '')
+            ? 'GBP'
+            : /CA\$|CAD/i.test(salMatch[1] || '')
+              ? 'CAD'
+              : /AU\$|AUD/i.test(salMatch[1] || '')
+                ? 'AUD'
+                : /NZ\$|NZD/i.test(salMatch[1] || '')
+                  ? 'NZD'
+                  : 'USD',
         value: {
           '@type': 'QuantitativeValue',
-          minValue: Number(salMatch[2]) * 1000,
-          maxValue: Number(salMatch[3]) * 1000,
-          unitText: /\/hr/i.test(salMatch[4] || '') ? 'HOUR' : /\/mo/i.test(salMatch[4] || '') ? 'MONTH' : 'YEAR',
+          minValue: Math.round(Number(salMatch[2]) * (salMatch[3] ? 1000 : 1)),
+          maxValue: Math.round(Number(salMatch[4]) * (salMatch[5] ? 1000 : 1)),
+          unitText: /\/hr/i.test(salMatch[6] || '') ? 'HOUR' : /\/mo/i.test(salMatch[6] || '') ? 'MONTH' : 'YEAR',
         },
       },
     }

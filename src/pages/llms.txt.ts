@@ -19,6 +19,7 @@ export const GET: APIRoute = async () => {
     '## Core Sections',
     `- [Live Worldwide IT Jobs Explorer](${SITE.url}/jobs/): Filter ${catalogTotal.toLocaleString()} synchronized global tech jobs across 12 IT fields.`,
     `- [107 Specialized IT Roles Matrix](${SITE.url}/roles/): All ${IT_ROLES.length} IT roles across ${ROLE_TRACKS.length} career tracks with salary ranges and live match counts.`,
+    `- [No-Login Employer Job Upload Studio](${SITE.url}/post-job/): Fast IT job posting, bulk CSV validation/export, and Greenhouse/Ashby/Lever ATS onboarding without account signup.`,
     `- [IT Stack & GitHub Star Compare](${SITE.url}/compare/): Side-by-side GitHub repository benchmarks across ${COMPARE_SUITES.length} suites.`,
     `- [All 12 IT Disciplines](${SITE.url}/fields/): Salary bands, skills, certifications, and open roles per discipline.`,
     `- [Global Regions & Visa Hubs](${SITE.url}/regions/): Worldwide Remote, USA, Europe EU Blue Card, UK, APAC, MENA, LATAM.`,

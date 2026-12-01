@@ -61,6 +61,7 @@ describe('Built Static Dist Verification', () => {
     const required = [
       'index.html',
       'jobs/index.html',
+      'post-job/index.html',
       'roles/index.html',
       'compare/index.html',
       'compare/ai-agent-frameworks/index.html',
@@ -157,5 +158,9 @@ describe('Built Static Dist Verification', () => {
     const rolesHtml = readFileSync(path.join(DIST, 'roles/index.html'), 'utf8');
     expect(rolesHtml).toContain('Deep Tech, Hardware &amp; Telecom');
     expect(rolesHtml).toContain('Quantum Computing Researcher');
+
+    const postJobHtml = readFileSync(path.join(DIST, 'post-job/index.html'), 'utf8');
+    expect(postJobHtml).toContain('Fast IT Job Upload Studio');
+    expect(postJobHtml).toContain('Bulk CSV Uploader');
   });
 });

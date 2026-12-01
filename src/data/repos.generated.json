@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T20:39:11.791Z",
+  "syncedAt": "2026-12-01T20:45:16.363Z",
   "total": 41,
   "repos": [
     {
@@ -144,7 +144,7 @@
       "category": "Engineering Mastery",
       "summary": "Master programming by recreating your favorite technologies from scratch.",
       "whyUseIt": "Deep systems portfolio projects consistently stand out in Staff and Backend interviews.",
-      "stars": 566784,
+      "stars": 566785,
       "forks": 52948,
       "openIssues": 653,
       "license": "Open Source",
@@ -172,7 +172,7 @@
       "category": "Engineering Mastery",
       "summary": "A collective list of free APIs",
       "whyUseIt": "Fuel data pipelines, ETL demos, and dashboards with real live datasets.",
-      "stars": 502437,
+      "stars": 502439,
       "forks": 56659,
       "openIssues": 3097,
       "license": "MIT",
@@ -284,7 +284,7 @@
       "category": "Toolbox & Certifications",
       "summary": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev",
       "whyUseIt": "Deploy real Terraform, Cloudflare, D1, and monitoring labs without spending cloud credits.",
-      "stars": 144594,
+      "stars": 144595,
       "forks": 15653,
       "openIssues": 13,
       "license": "Open Source",
@@ -362,7 +362,7 @@
       "category": "Cloud & DevOps",
       "summary": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
       "whyUseIt": "Shipping fast edge APIs (Hono + Workers + D1) proves full-stack cloud maturity with zero hosting overhead.",
-      "stars": 129663,
+      "stars": 129665,
       "forks": 11449,
       "openIssues": 1750,
       "license": "MIT",
@@ -390,7 +390,7 @@
       "category": "Cloud & DevOps",
       "summary": "Production-Grade Container Scheduling and Management",
       "whyUseIt": "Production Kubernetes troubleshooting (CKA/CKS) paired with reproducible IaC pipelines drives SRE offers.",
-      "stars": 129459,
+      "stars": 129460,
       "forks": 45041,
       "openIssues": 3295,
       "license": "Apache-2.0",
@@ -442,7 +442,7 @@
       "summary": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
       "whyUseIt": "Go and Rust unlock Staff infrastructure & FinTech openings; FastAPI remains standard in AI service backends.",
       "stars": 105153,
-      "forks": 10420,
+      "forks": 10421,
       "openIssues": 53,
       "license": "MIT",
       "language": "Python",
@@ -471,7 +471,7 @@
       "whyUseIt": "React and TypeScript dominate total job volume while Astro leads content/SEO performance engineering roles.",
       "stars": 90097,
       "forks": 5994,
-      "openIssues": 1076,
+      "openIssues": 1074,
       "license": "MIT",
       "language": "JavaScript",
       "topics": [
@@ -482,7 +482,7 @@
       "url": "https://github.com/sveltejs/svelte",
       "homepage": "https://svelte.dev",
       "createdAt": "2016-11-20T18:13:05Z",
-      "updatedAt": "2026-12-01T18:47:50Z",
+      "updatedAt": "2026-12-01T20:44:48Z",
       "featuredOwner": false
     },
     {
@@ -494,7 +494,7 @@
       "category": "Interview",
       "summary": ":octocat: A curated awesome list of lists of interview questions. Feel free to contribute! :mortar_board: ",
       "whyUseIt": "Quick pre-interview refresher across Go, Rust, Python, SQL, Kubernetes, and React.",
-      "stars": 85848,
+      "stars": 85849,
       "forks": 9613,
       "openIssues": 48,
       "license": "Open Source",
@@ -580,7 +580,7 @@
       "whyUseIt": "React and TypeScript dominate total job volume while Astro leads content/SEO performance engineering roles.",
       "stars": 64392,
       "forks": 3944,
-      "openIssues": 136,
+      "openIssues": 138,
       "license": "NOASSERTION",
       "language": "TypeScript",
       "topics": [
@@ -594,7 +594,7 @@
       "url": "https://github.com/withastro/astro",
       "homepage": "https://astro.build",
       "createdAt": "2021-03-15T17:19:47Z",
-      "updatedAt": "2026-12-01T19:25:38Z",
+      "updatedAt": "2026-12-01T20:44:26Z",
       "featuredOwner": false
     },
     {
@@ -643,7 +643,7 @@
       "url": "https://github.com/run-llama/llama_index",
       "homepage": "https://developers.llamaindex.ai",
       "createdAt": "2022-11-02T04:24:54Z",
-      "updatedAt": "2026-12-01T18:31:21Z",
+      "updatedAt": "2026-12-01T20:41:41Z",
       "featuredOwner": false
     },
     {
@@ -682,7 +682,7 @@
       "whyUseIt": "Combine dimensional SQL/dbt modeling with executive financial BI reporting (Power BI DAX / BigQuery).",
       "stars": 47784,
       "forks": 18460,
-      "openIssues": 2016,
+      "openIssues": 2017,
       "license": "Apache-2.0",
       "language": "Python",
       "topics": [
@@ -696,7 +696,7 @@
       "url": "https://github.com/apache/airflow",
       "homepage": "https://airflow.apache.org/",
       "createdAt": "2015-04-13T18:04:58Z",
-      "updatedAt": "2026-12-01T20:34:25Z",
+      "updatedAt": "2026-12-01T20:41:09Z",
       "featuredOwner": false
     },
     {
@@ -1072,7 +1072,7 @@
       "url": "https://github.com/cloudflare/workers-sdk",
       "homepage": "https://developers.cloudflare.com/workers/",
       "createdAt": "2021-11-10T14:45:40Z",
-      "updatedAt": "2026-12-01T19:55:49Z",
+      "updatedAt": "2026-12-01T20:39:33Z",
       "featuredOwner": false
     },
     {

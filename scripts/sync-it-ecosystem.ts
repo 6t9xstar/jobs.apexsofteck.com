@@ -993,19 +993,42 @@ function cleanSalaryLabel(rawSal: string): string {
   s = s.split(';')[0].trim();
   s = s.replace(/\((?:Seattle|Austin[^)]*|Zone \d|per [^)]+|Level \d[^)]*)\)/gi, '').trim();
 
-  const m = s.match(/^(USD|EUR|GBP|CAD|CA\$|A\$|SGD|CHF|\$|€|£)?\s*\$?\s*([\d,]{4,7})\s*[-–to]+\s*(?:USD|EUR|GBP|CAD|CA\$|A\$|SGD|CHF|\$|€|£)?\s*\$?\s*([\d,]{4,7})(.*)$/i);
+  const curMap = (rawCur: string): string => {
+    const c = (rawCur || '$').toUpperCase().trim();
+    if (c === 'USD' || c === '$') return '$';
+    if (c === 'CAD' || c === 'CA$') return 'CA$';
+    if (c === 'AUD' || c === 'A$') return 'A$';
+    if (c === 'EUR' || c === '€') return '€';
+    if (c === 'GBP' || c === '£') return '£';
+    return `${c} `;
+  };
+
+  const fmtNum = (n: number, isHourly: boolean): string => {
+    if (isHourly) return String(Math.round(n));
+    if (n >= 1000) {
+      const k = n / 1000;
+      return `${Number.isInteger(k) ? k : Number(k.toFixed(1))}k`;
+    }
+    return String(Math.round(n));
+  };
+
+  const m = s.match(/^(USD|EUR|GBP|CAD|CA\$|AUD|A\$|NZD|PLN|SGD|CHF|\$|€|£)?\s*\$?\s*([\d,]+(?:\.\d+)?)\s*(?:[-–]|to)+\s*(?:USD|EUR|GBP|CAD|CA\$|AUD|A\$|NZD|PLN|SGD|CHF|\$|€|£)?\s*\$?\s*([\d,]+(?:\.\d+)?)(.*)$/i);
   if (m) {
-    const curRaw = (m[1] || '$').toUpperCase();
-    const cur = curRaw === 'USD' ? '$' : curRaw === 'CAD' ? 'CA$' : curRaw === 'EUR' ? '€' : curRaw === 'GBP' ? '£' : m[1] || '$';
-    const minK = Math.round(Number(m[2].replace(/,/g, '')) / 1000);
-    const maxK = Math.round(Number(m[3].replace(/,/g, '')) / 1000);
-    const suffix = /hour|hr/i.test(m[4] || '') ? '/hr' : /month|mo\b/i.test(m[4] || '') ? '/mo' : '/yr';
-    if (minK > 0 && maxK >= minK) {
-      return `${cur}${minK}k – ${cur}${maxK}k${suffix}`;
+    const cur = curMap(m[1] || '$');
+    const minN = Number(m[2].replace(/,/g, ''));
+    const maxN = Number(m[3].replace(/,/g, ''));
+    const tail = m[4] || '';
+    const isHourly = /hour|hr\b/i.test(tail) || (maxN > 0 && maxN <= 350 && !/month|mo\b|year|yr|annual/i.test(tail));
+    const isMonthly = /month|mo\b/i.test(tail);
+    const suffix = isHourly ? '/hr' : isMonthly ? '/mo' : '/yr';
+    if (minN > 0 && maxN >= minN) {
+      const a = fmtNum(minN, isHourly);
+      const b = fmtNum(maxN, isHourly);
+      return a === b ? `${cur}${a}${suffix}` : `${cur}${a} – ${cur}${b}${suffix}`;
     }
   }
 
-  return s.replace(/\s+\/ annual/gi, '/yr').replace(/\s+per year/gi, '/yr').replace(/\s+per hour/gi, '/hr').slice(0, 28);
+  return s.replace(/\s+\/ annual/gi, '/yr').replace(/\s+per year/gi, '/yr').replace(/\s+\/ hourly|\s+per hour/gi, '/hr').slice(0, 28);
 }
 
 function cleanTitleLabel(raw: string): string {
@@ -1312,7 +1335,23 @@ async function main() {
   await writeFile(reposOutPath, JSON.stringify({ syncedAt, total: repos.length, repos }, null, 2));
   await writeFile(companiesOutPath, JSON.stringify({ syncedAt, total: finalCompanies.length, companies: finalCompanies }, null, 2));
 
-  const publicJobsCompact = allCatalog.map(({ excerpt: _omit, ...rest }) => rest);
+  const publicJobsCompact = allCatalog.map((j) => ({
+    id: j.id,
+    ...(j.hasDetailPage ? { slug: j.slug, hasDetailPage: true } : {}),
+    title: j.title,
+    company: j.company,
+    fieldSlug: j.fieldSlug,
+    regionSlug: j.regionSlug,
+    location: j.location,
+    workMode: j.workMode,
+    employmentType: j.employmentType,
+    seniority: j.seniority,
+    salary: j.salary,
+    skills: (j.skills || []).slice(0, 4),
+    source: j.source,
+    applyUrl: j.applyUrl,
+    publishedAt: String(j.publishedAt || '').slice(0, 10),
+  }));
   await writeFile(
     path.join(PUBLIC_API_DIR, 'jobs.json'),
     JSON.stringify({ syncedAt, total: allCatalog.length, detailCount: detailJobs.length, sourceCounts, jobs: publicJobsCompact })

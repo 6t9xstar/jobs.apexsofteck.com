@@ -1,0 +1,635 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import { IT_FIELDS, GLOBAL_REGIONS } from '../../data/taxonomy';
+import { ROLE_TRACKS, IT_ROLES } from '../../data/roles';
+import { SITE } from '../../config/site';
+
+const fieldShortMap = Object.fromEntries(IT_FIELDS.map((f) => [f.slug, f.shortName]));
+const presetsByTrack = ROLE_TRACKS.map((t) => ({
+  track: t.track,
+  roles: IT_ROLES.filter((r) => r.track === t.track),
+}));
+
+const quickSkills = [
+  'TypeScript', 'React', 'Python', 'Go', 'Rust', 'Kubernetes',
+  'AWS', 'Azure', 'Terraform', 'PostgreSQL', 'Power BI', 'PyTorch',
+  'MLOps', 'Zero Trust', 'Playwright', 'Flutter',
+];
+---
+<BaseLayout
+  title="Post an IT Job Fast — No Login Required"
+  description="Employers and recruiters: publish an IT role, bulk-import from CSV, or connect your public Greenhouse/Ashby/Lever board in seconds with zero account signup."
+  canonicalPath="/post-job/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Jobs', url: '/jobs/' },
+    { name: 'Post a Job', url: '/post-job/' },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <header class="space-y-2 max-w-3xl">
+      <p class="text-xs text-[var(--muted)] m-0">
+        No login required &middot; Instant preview &middot; CSV bulk import &middot; Direct ATS feed sync
+      </p>
+      <h1 class="text-2xl sm:text-4xl font-semibold text-[var(--text)] m-0">Fast IT Job Upload Studio</h1>
+      <p class="text-sm text-[var(--secondary)] m-0 leading-relaxed">
+        Preview a structured job card with valid Schema.org <code>JobPosting</code> markup, import roles in bulk via CSV, or connect your public Greenhouse, Ashby, or Lever board with zero signup friction.
+      </p>
+    </header>
+
+    <!-- Studio Mode Switcher -->
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Job upload modes">
+      <button type="button" role="tab" aria-selected="true" data-mode-tab="single" class="filter-pill is-active studio-tab">
+        Single Job Quick Post
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-mode-tab="csv" class="filter-pill studio-tab">
+        Bulk CSV Uploader
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-mode-tab="ats" class="filter-pill studio-tab">
+        Connect ATS Board (Greenhouse / Ashby / Lever)
+      </button>
+    </div>
+
+    <!-- MODE 1: Single Job Form + Live Preview -->
+    <div data-mode-panel="single" class="grid lg:grid-cols-12 gap-6 items-start">
+      <form id="quick-post-form" class="lg:col-span-7 surface-panel p-5 sm:p-6 space-y-4">
+        <div class="border-b border-[var(--border)] pb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold text-[var(--text)] m-0">1. Role Details</h2>
+          <span class="text-xs text-[var(--muted)]">Auto-updates preview on right</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="pj-preset" class="text-xs font-medium text-[var(--secondary)]">Quick role preset (optional — 107 IT roles)</label>
+          <select id="pj-preset" class="field-control w-full">
+            <option value="">Choose a role preset to auto-fill defaults...</option>
+            {presetsByTrack.map((g) => (
+              <optgroup label={g.track}>
+                {g.roles.map((r) => (
+                  <option
+                    value={r.slug}
+                    data-title={r.title}
+                    data-field={r.fieldSlug}
+                    data-salary={r.salaryBand}
+                    data-skills={r.focusSkill.replace(/\s*\/\s*/g, ', ')}
+                  >
+                    {r.title} ({r.salaryBand})
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="pj-title" class="text-xs font-medium text-[var(--secondary)]">Job title *</label>
+            <input id="pj-title" type="text" required value="Senior Platform Engineer (Kubernetes)" class="field-control" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="pj-company" class="text-xs font-medium text-[var(--secondary)]">Company name *</label>
+            <input id="pj-company" type="text" required value="Apex Partner Labs" class="field-control" />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="pj-url" class="text-xs font-medium text-[var(--secondary)]">Direct apply link or careers URL *</label>
+          <input id="pj-url" type="url" required value="https://jobs.apexsofteck.com/about/" placeholder="https://company.com/careers/role" class="field-control" />
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="pj-field" class="text-xs font-medium text-[var(--secondary)]">IT discipline</label>
+            <select id="pj-field" class="field-control">
+              {IT_FIELDS.map((f) => <option value={f.slug} selected={f.slug === 'devops-sre'}>{f.shortName}</option>)}
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="pj-region" class="text-xs font-medium text-[var(--secondary)]">Region hub</label>
+            <select id="pj-region" class="field-control">
+              {GLOBAL_REGIONS.map((r) => <option value={r.slug}>{r.badge}</option>)}
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="pj-mode" class="text-xs font-medium text-[var(--secondary)]">Work mode</label>
+            <select id="pj-mode" class="field-control">
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Onsite">Onsite</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="pj-location" class="text-xs font-medium text-[var(--secondary)]">City / country</label>
+            <input id="pj-location" type="text" value="Worldwide" class="field-control" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="pj-salary" class="text-xs font-medium text-[var(--secondary)]">Salary or hourly band</label>
+            <input id="pj-salary" type="text" value="$130k – $185k/yr" class="field-control" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="pj-seniority" class="text-xs font-medium text-[var(--secondary)]">Seniority</label>
+            <select id="pj-seniority" class="field-control">
+              <option value="Mid – Senior">Mid – Senior</option>
+              <option value="Senior" selected>Senior</option>
+              <option value="Staff / Principal">Staff / Principal</option>
+              <option value="Junior / New Grad">Junior / New Grad</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="pj-skills" class="text-xs font-medium text-[var(--secondary)]">Key skills (comma separated, up to 6)</label>
+          <input id="pj-skills" type="text" value="Kubernetes, Terraform, Go, OpenTelemetry" class="field-control" />
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            {quickSkills.map((sk) => (
+              <button type="button" class="filter-pill !min-block-size-[26px] !px-2 text-[11px] skill-add-chip" data-skill={sk}>
+                + {sk}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="pj-summary" class="text-xs font-medium text-[var(--secondary)]">Role scope summary (plain text)</label>
+          <textarea id="pj-summary" rows="2" class="field-control !py-2.5 !min-block-size-[68px]">Build multi-cluster Kubernetes platform tooling, CI/CD runners, and reliability automation for global engineering teams.</textarea>
+        </div>
+      </form>
+
+      <!-- Sticky Live Preview & Zero-Login Publish Actions -->
+      <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
+        <div class="space-y-2">
+          <p class="text-xs font-medium text-[var(--secondary)] m-0">Live Card Preview</p>
+          <div id="live-card-preview"></div>
+        </div>
+
+        <div class="surface-panel p-5 space-y-3">
+          <h2 class="text-base font-semibold text-[var(--text)] m-0">2. Publish Without Login</h2>
+          <p class="text-xs text-[var(--secondary)] m-0 leading-relaxed">
+            Test locally right away or send your structured listing straight into our publishing queue—no employer account needed.
+          </p>
+
+          <div class="grid gap-2.5 pt-1">
+            <button type="button" id="btn-save-local" class="btn-primary w-full justify-between">
+              <span>Preview Inside /jobs/ Board Now</span>
+              <Icon name="arrow-right" size={15} />
+            </button>
+            <a id="btn-submit-github" href="https://github.com/6t9xstar/jobs.apexsofteck.com/issues/new" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full justify-between">
+              <span>Submit Direct to GitHub Sync Queue</span>
+              <Icon name="external-link" size={14} />
+            </a>
+            <a id="btn-submit-email" href={`mailto:${SITE.email}`} class="btn-secondary w-full justify-between">
+              <span>Send via Email ({SITE.email})</span>
+              <Icon name="globe" size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border)]">
+            <button type="button" id="btn-copy-csv" class="btn-secondary !min-block-size-[34px] !px-2 text-xs">Copy CSV</button>
+            <button type="button" id="btn-copy-json" class="btn-secondary !min-block-size-[34px] !px-2 text-xs">Copy JSON</button>
+            <button type="button" id="btn-dl-jsonld" class="btn-secondary !min-block-size-[34px] !px-2 text-xs">JSON-LD</button>
+          </div>
+
+          <p id="post-action-status" role="status" aria-live="polite" class="text-xs font-medium text-[var(--accent)] m-0 min-h-[1rem]"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE 2: Bulk CSV Uploader -->
+    <div data-mode-panel="csv" hidden class="space-y-5">
+      <div class="surface-panel p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+          <div>
+            <h2 class="text-base font-semibold text-[var(--text)] m-0">Bulk CSV Job Importer (No Login)</h2>
+            <p class="text-xs text-[var(--secondary)] mt-1 mb-0">
+              Drop any CSV matching our column format (<code>job_title, company, location, work_mode, salary, key_skills, apply_link</code>) to validate URLs, auto-tag IT disciplines, and export or preview locally.
+            </p>
+          </div>
+          <button type="button" id="btn-dl-csv-template" class="btn-secondary !min-block-size-[36px] text-xs shrink-0">
+            Download CSV Template
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="csv-file-input" class="text-xs font-medium text-[var(--secondary)]">Upload .csv file from computer</label>
+            <input id="csv-file-input" type="file" accept=".csv,text/csv" class="field-control !py-2 text-xs" />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="csv-paste-input" class="text-xs font-medium text-[var(--secondary)]">Or paste CSV rows directly</label>
+            <textarea id="csv-paste-input" rows="3" placeholder="job_title,company,location,work_mode,salary,key_skills,apply_link" class="field-control !py-2 !min-block-size-[76px] text-xs mono"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="btn-parse-csv" class="btn-primary !min-block-size-[36px] text-xs">Validate &amp; Preview CSV</button>
+          <button type="button" id="btn-publish-csv-local" class="btn-secondary !min-block-size-[36px] text-xs" disabled>Add Valid Rows to /jobs/ Preview</button>
+          <button type="button" id="btn-dl-clean-csv" class="btn-secondary !min-block-size-[36px] text-xs" disabled>Download Normalized CSV</button>
+          <span id="csv-status" role="status" class="text-xs text-[var(--accent)]"></span>
+        </div>
+
+        <div id="csv-preview-wrap" hidden class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Job Title</th>
+                <th scope="col">Company</th>
+                <th scope="col">Location</th>
+                <th scope="col">Discipline</th>
+                <th scope="col">Salary</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="csv-preview-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE 3: ATS Feed Detector -->
+    <div data-mode-panel="ats" hidden class="surface-panel p-6 space-y-4">
+      <div class="border-b border-[var(--border)] pb-3 space-y-1">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">Connect Public ATS Board (Automatic Sync)</h2>
+        <p class="text-xs text-[var(--secondary)] m-0">
+          Already use Greenhouse, Ashby, or Lever? Enter your company board URL to inspect live public JSON roles and request automatic 6-hour indexing.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <label for="ats-url-input" class="visually-hidden">Public ATS board URL</label>
+        <input
+          id="ats-url-input"
+          type="url"
+          placeholder="https://boards.greenhouse.io/cloudflare or https://jobs.ashbyhq.com/linear"
+          class="field-control flex-1"
+        />
+        <button type="button" id="btn-check-ats" class="btn-primary shrink-0">Inspect Public Feed</button>
+      </div>
+
+      <p id="ats-status" role="status" class="text-xs text-[var(--secondary)] m-0"></p>
+      <div id="ats-results" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+
+    <AdSlot placement="in-feed" />
+  </section>
+
+  <script is:inline define:vars={{ fieldShortMap, contactEmail: SITE.email }}>
+    (function () {
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      // Studio Tabs
+      document.querySelectorAll('.studio-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var mode = tab.getAttribute('data-mode-tab');
+          document.querySelectorAll('.studio-tab').forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-mode-panel]').forEach(function (p) {
+            p.hidden = p.getAttribute('data-mode-panel') !== mode;
+          });
+        });
+      });
+
+      // Single Post Form & Live Preview
+      var preset = document.getElementById('pj-preset');
+      var fTitle = document.getElementById('pj-title');
+      var fCompany = document.getElementById('pj-company');
+      var fUrl = document.getElementById('pj-url');
+      var fField = document.getElementById('pj-field');
+      var fRegion = document.getElementById('pj-region');
+      var fMode = document.getElementById('pj-mode');
+      var fLoc = document.getElementById('pj-location');
+      var fSalary = document.getElementById('pj-salary');
+      var fSen = document.getElementById('pj-seniority');
+      var fSkills = document.getElementById('pj-skills');
+      var fSum = document.getElementById('pj-summary');
+      var previewEl = document.getElementById('live-card-preview');
+      var statusEl = document.getElementById('post-action-status');
+      var ghBtn = document.getElementById('btn-submit-github');
+      var mailBtn = document.getElementById('btn-submit-email');
+
+      function readFormJob() {
+        var title = (fTitle?.value || 'Software Engineer').trim();
+        var company = (fCompany?.value || 'Company').trim();
+        var fieldSlug = fField?.value || 'software-engineering';
+        var skills = (fSkills?.value || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 6);
+        var slugBase = (title + '-' + company).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 56);
+        return {
+          id: 'emp-' + Date.now(),
+          slug: slugBase + '-local',
+          title: title,
+          company: company,
+          fieldSlug: fieldSlug,
+          fieldName: fieldShortMap[fieldSlug] || fieldSlug,
+          regionSlug: fRegion?.value || 'worldwide',
+          location: (fLoc?.value || 'Worldwide').trim(),
+          workMode: fMode?.value || 'Remote',
+          employmentType: 'Full-Time',
+          seniority: fSen?.value || 'Senior',
+          salary: (fSalary?.value || 'Competitive').trim(),
+          skills: skills,
+          excerpt: (fSum?.value || '').trim(),
+          source: 'Employer Direct',
+          applyUrl: (fUrl?.value || 'https://jobs.apexsofteck.com').trim(),
+          publishedAt: new Date().toISOString().slice(0, 10),
+          hasDetailPage: false,
+          isLocalDraft: true,
+        };
+      }
+
+      function csvCell(v) {
+        var s = String(v || '');
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+
+      function toCsvRow(j) {
+        return [
+          'EMP-NEW', j.fieldName, j.title, j.company, j.location, j.workMode,
+          j.employmentType, j.salary, j.skills.join('; '), j.publishedAt, j.applyUrl, 'Employer Direct', j.publishedAt
+        ].map(csvCell).join(',');
+      }
+
+      function toJsonLd(j) {
+        return {
+          '@context': 'https://schema.org',
+          '@type': 'JobPosting',
+          title: j.title,
+          description: j.excerpt || (j.title + ' at ' + j.company),
+          datePosted: j.publishedAt,
+          employmentType: 'FULL_TIME',
+          hiringOrganization: { '@type': 'Organization', name: j.company },
+          ...(j.workMode === 'Remote' ? { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: j.location } } : {}),
+          directApply: true,
+        };
+      }
+
+      function renderPreview() {
+        var j = readFormJob();
+        var pills = j.skills.slice(0, 3).map(function (sk) {
+          return '<span class="text-xs px-2 py-0.5 rounded-[6px] bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--secondary)]">' + esc(sk) + '</span>';
+        }).join('');
+        var badgeCls = j.workMode === 'Remote'
+          ? 'border-[var(--accent)]/35 bg-[var(--surface-alt)] text-[var(--accent)]'
+          : 'border-[var(--border)] bg-[var(--surface-alt)] text-[var(--secondary)]';
+
+        if (previewEl) {
+          previewEl.innerHTML =
+            '<article class="surface-panel p-5 space-y-3">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="min-w-0 text-xs">' +
+                  '<span class="font-medium text-[var(--text)]">' + esc(j.company) + '</span>' +
+                  '<span class="text-[var(--muted)] mx-1">/</span>' +
+                  '<span class="text-[var(--secondary)]">' + esc(j.location) + '</span>' +
+                '</div>' +
+                '<span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-[6px] border ' + badgeCls + '">' + esc(j.workMode) + '</span>' +
+              '</div>' +
+              '<h3 class="text-base font-semibold text-[var(--text)] m-0 leading-snug">' + esc(j.title) + '</h3>' +
+              '<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">' +
+                '<span class="font-semibold tabular text-[var(--accent)]">' + esc(j.salary) + '</span>' +
+                '<span class="text-[var(--border-strong)]">/</span>' +
+                '<span class="text-[var(--secondary)]">' + esc(j.fieldName) + '</span>' +
+                '<span class="text-[var(--border-strong)]">/</span>' +
+                '<span class="text-[var(--muted)]">Today</span>' +
+              '</div>' +
+              (pills ? '<div class="flex flex-wrap gap-1.5 pt-0.5">' + pills + '</div>' : '') +
+              '<div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">' +
+                '<span class="text-[var(--muted)]">' + esc(j.seniority) + ' &middot; Direct</span>' +
+                '<a href="' + esc(j.applyUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs">Apply &nearr;</a>' +
+              '</div>' +
+            '</article>';
+        }
+
+        var issueTitle = '[Job Submission] ' + j.title + ' — ' + j.company;
+        var issueBody = '### Employer Job Submission\n\n**Apply Link:** ' + j.applyUrl + '\n**CSV Row:**\n```csv\n' + toCsvRow(j) + '\n```\n\n**Normalized JSON:**\n```json\n' + JSON.stringify(j, null, 2) + '\n```';
+        if (ghBtn) {
+          ghBtn.href = 'https://github.com/6t9xstar/jobs.apexsofteck.com/issues/new?title=' + encodeURIComponent(issueTitle) + '&body=' + encodeURIComponent(issueBody);
+        }
+        if (mailBtn) {
+          mailBtn.href = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent(issueTitle) + '&body=' + encodeURIComponent(issueBody);
+        }
+      }
+
+      preset?.addEventListener('change', function () {
+        var opt = preset.options[preset.selectedIndex];
+        if (!opt || !opt.value) return;
+        if (fTitle && opt.dataset.title) fTitle.value = opt.dataset.title;
+        if (fField && opt.dataset.field) fField.value = opt.dataset.field;
+        if (fSalary && opt.dataset.salary) fSalary.value = opt.dataset.salary;
+        if (fSkills && opt.dataset.skills) fSkills.value = opt.dataset.skills;
+        renderPreview();
+      });
+
+      document.querySelectorAll('.skill-add-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (!fSkills) return;
+          var sk = chip.getAttribute('data-skill');
+          var cur = fSkills.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          if (sk && !cur.includes(sk)) {
+            cur.push(sk);
+            fSkills.value = cur.slice(0, 6).join(', ');
+            renderPreview();
+          }
+        });
+      });
+
+      [fTitle, fCompany, fUrl, fField, fRegion, fMode, fLoc, fSalary, fSen, fSkills, fSum].forEach(function (el) {
+        el?.addEventListener('input', renderPreview);
+        el?.addEventListener('change', renderPreview);
+      });
+      renderPreview();
+
+      document.getElementById('btn-save-local')?.addEventListener('click', function () {
+        var form = document.getElementById('quick-post-form');
+        if (form && !form.reportValidity()) return;
+        var j = readFormJob();
+        try {
+          var existing = JSON.parse(localStorage.getItem('apex_employer_drafts') || '[]');
+          existing.unshift(j);
+          localStorage.setItem('apex_employer_drafts', JSON.stringify(existing.slice(0, 25)));
+          if (statusEl) statusEl.innerHTML = 'Saved locally. <a href="/jobs/" class="underline text-[var(--link)]">View your live card at the top of /jobs/ &rarr;</a>';
+        } catch (e) {}
+      });
+
+      document.getElementById('btn-copy-csv')?.addEventListener('click', function () {
+        navigator.clipboard?.writeText(toCsvRow(readFormJob())).then(function () {
+          if (statusEl) statusEl.textContent = 'Copied CSV row to clipboard.';
+        });
+      });
+
+      document.getElementById('btn-copy-json')?.addEventListener('click', function () {
+        navigator.clipboard?.writeText(JSON.stringify(readFormJob(), null, 2)).then(function () {
+          if (statusEl) statusEl.textContent = 'Copied normalized JSON to clipboard.';
+        });
+      });
+
+      document.getElementById('btn-dl-jsonld')?.addEventListener('click', function () {
+        var j = readFormJob();
+        var blob = new Blob([JSON.stringify(toJsonLd(j), null, 2)], { type: 'application/ld+json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (j.slug || 'jobposting') + '.jsonld';
+        a.click();
+        if (statusEl) statusEl.textContent = 'Downloaded Schema.org JobPosting JSON-LD.';
+      });
+
+      // Bulk CSV Logic
+      var parsedBatch = [];
+      function parseCsv(text) {
+        var rows = [], row = [], f = '', inQ = false;
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          if (inQ) {
+            if (ch === '"' && text[i + 1] === '"') { f += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else f += ch;
+          } else if (ch === '"') inQ = true;
+          else if (ch === ',') { row.push(f); f = ''; }
+          else if (ch === '\r') {}
+          else if (ch === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+          else f += ch;
+        }
+        if (f || row.length) { row.push(f); rows.push(row); }
+        return rows;
+      }
+
+      document.getElementById('btn-dl-csv-template')?.addEventListener('click', function () {
+        var sample = 'job_title,company,location,work_mode,salary,key_skills,apply_link\n' +
+          '"Senior Cybersecurity Analyst","Apex Partner Labs","Worldwide","Remote","$115k - $165k/yr","SIEM; Python; AWS Security","https://jobs.apexsofteck.com/about/"\n' +
+          '"Full-Stack Engineer","Example Cloud Co","Berlin, Germany","Hybrid","EUR 75k - 95k","TypeScript; React; PostgreSQL","https://example.com/careers"';
+        var blob = new Blob([sample], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'apexsofteck-job-upload-template.csv';
+        a.click();
+      });
+
+      var fileInput = document.getElementById('csv-file-input');
+      var pasteInput = document.getElementById('csv-paste-input');
+      fileInput?.addEventListener('change', function () {
+        var file = fileInput.files?.[0];
+        if (!file) return;
+        file.text().then(function (txt) {
+          if (pasteInput) pasteInput.value = txt;
+        });
+      });
+
+      document.getElementById('btn-parse-csv')?.addEventListener('click', function () {
+        var txt = (pasteInput?.value || '').trim();
+        var rows = parseCsv(txt);
+        var tbody = document.getElementById('csv-preview-body');
+        var wrap = document.getElementById('csv-preview-wrap');
+        var st = document.getElementById('csv-status');
+        if (rows.length < 2) {
+          if (st) st.textContent = 'Provide a header row plus at least 1 job row.';
+          return;
+        }
+        var hdr = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+        var idx = function (names) {
+          for (var n of names) { var k = hdr.indexOf(n); if (k >= 0) return k; }
+          return -1;
+        };
+        var iTitle = idx(['job_title', 'title', 'role']);
+        var iCo = idx(['company', 'company_name', 'organization']);
+        var iLoc = idx(['location', 'city']);
+        var iMode = idx(['work_mode', 'mode']);
+        var iSal = idx(['salary', 'compensation']);
+        var iSkills = idx(['key_skills', 'skills', 'tags']);
+        var iUrl = idx(['apply_link', 'apply_url', 'url']);
+
+        parsedBatch = [];
+        var htmlRows = [];
+        rows.slice(1, 101).forEach(function (r, rIdx) {
+          var title = iTitle >= 0 ? (r[iTitle] || '').trim() : '';
+          var company = iCo >= 0 ? (r[iCo] || 'Employer').trim() : 'Employer';
+          var loc = iLoc >= 0 ? (r[iLoc] || 'Worldwide').trim() : 'Worldwide';
+          var mode = iMode >= 0 && /hybrid/i.test(r[iMode] || '') ? 'Hybrid' : (/onsite/i.test(r[iMode] || '') ? 'Onsite' : 'Remote');
+          var sal = iSal >= 0 && r[iSal] ? r[iSal].trim() : 'Competitive';
+          var url = iUrl >= 0 ? (r[iUrl] || '').trim() : '';
+          var skills = iSkills >= 0 ? (r[iSkills] || '').split(/[;,]/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4) : [];
+          var valid = Boolean(title && url.startsWith('http'));
+          if (valid) {
+            parsedBatch.push({
+              id: 'csv-up-' + Date.now() + '-' + rIdx,
+              slug: (title + '-' + company).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 50) + '-up' + rIdx,
+              title: title, company: company, fieldSlug: 'software-engineering',
+              regionSlug: 'worldwide', location: loc, workMode: mode, employmentType: 'Full-Time',
+              seniority: 'Mid – Senior', salary: sal, skills: skills, source: 'CSV Upload',
+              applyUrl: url, publishedAt: new Date().toISOString().slice(0, 10), hasDetailPage: false, isLocalDraft: true,
+            });
+          }
+          htmlRows.push(
+            '<tr><td>' + esc(title || '(missing title)') + '</td><td>' + esc(company) + '</td><td>' + esc(loc) + '</td><td>IT Tech</td><td class="tabular">' + esc(sal) + '</td><td class="' + (valid ? 'text-[var(--accent)]' : 'text-red-500') + '">' + (valid ? 'Valid' : 'Missing URL') + '</td></tr>'
+          );
+        });
+        if (tbody) tbody.innerHTML = htmlRows.join('');
+        if (wrap) wrap.hidden = false;
+        if (st) st.textContent = parsedBatch.length + ' valid jobs parsed (' + htmlRows.length + ' checked).';
+        document.getElementById('btn-publish-csv-local').disabled = parsedBatch.length === 0;
+        document.getElementById('btn-dl-clean-csv').disabled = parsedBatch.length === 0;
+      });
+
+      document.getElementById('btn-publish-csv-local')?.addEventListener('click', function () {
+        if (!parsedBatch.length) return;
+        try {
+          var existing = JSON.parse(localStorage.getItem('apex_employer_drafts') || '[]');
+          localStorage.setItem('apex_employer_drafts', JSON.stringify(parsedBatch.concat(existing).slice(0, 50)));
+          document.getElementById('csv-status').innerHTML = parsedBatch.length + ' roles published locally. <a href="/jobs/" class="underline text-[var(--link)]">Inspect on /jobs/ &rarr;</a>';
+        } catch (e) {}
+      });
+
+      document.getElementById('btn-dl-clean-csv')?.addEventListener('click', function () {
+        if (!parsedBatch.length) return;
+        var out = ['id,field,job_title,company,location,work_mode,employment_type,salary,key_skills,posted_date,apply_link,source,synced_date']
+          .concat(parsedBatch.map(toCsvRow)).join('\n');
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([out], { type: 'text/csv;charset=utf-8' }));
+        a.download = 'apexsofteck-normalized-jobs.csv';
+        a.click();
+      });
+
+      // ATS Live Detector
+      document.getElementById('btn-check-ats')?.addEventListener('click', async function () {
+        var raw = (document.getElementById('ats-url-input')?.value || '').trim();
+        var st = document.getElementById('ats-status');
+        var resBox = document.getElementById('ats-results');
+        if (!raw) return;
+        var endpoint = '', label = '';
+        var ghM = raw.match(/greenhouse\.io\/(?:v1\/boards\/)?([^/?#]+)/i);
+        var ashM = raw.match(/ashbyhq\.com\/(?:posting-api\/job-board\/)?([^/?#]+)/i);
+        var levM = raw.match(/lever\.co\/([^/?#]+)/i);
+        if (ghM) { endpoint = 'https://boards-api.greenhouse.io/v1/boards/' + ghM[1] + '/jobs'; label = 'Greenhouse (' + ghM[1] + ')'; }
+        else if (ashM) { endpoint = 'https://api.ashbyhq.com/posting-api/job-board/' + ashM[1]; label = 'Ashby (' + ashM[1] + ')'; }
+        else if (levM) { endpoint = 'https://api.lever.co/v0/postings/' + levM[1] + '?mode=json'; label = 'Lever (' + levM[1] + ')'; }
+        else { if (st) st.textContent = 'Enter a public boards.greenhouse.io/<slug>, jobs.ashbyhq.com/<slug>, or jobs.lever.co/<slug> URL.'; return; }
+
+        if (st) st.textContent = 'Checking live public API for ' + label + '...';
+        try {
+          var resp = await fetch(endpoint);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          var data = await resp.json();
+          var arr = Array.isArray(data) ? data : (data.jobs || []);
+          if (st) st.innerHTML = 'Verified ' + arr.length + ' live jobs on ' + esc(label) + '. <a href="mailto:' + contactEmail + '?subject=' + encodeURIComponent('Add Public ATS Feed: ' + label) + '&body=' + encodeURIComponent('Please add ' + endpoint + ' to auto-sync.') + '" class="underline text-[var(--link)]">Request automatic 6h sync &rarr;</a>';
+          if (resBox) {
+            resBox.innerHTML = arr.slice(0, 6).map(function (it) {
+              var t = it.title || it.text || 'Role';
+              var u = it.absolute_url || it.jobUrl || it.hostedUrl || '#';
+              var loc = (it.location && (it.location.name || it.location)) || (it.categories && it.categories.location) || 'Global';
+              return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" class="surface-panel p-4 no-underline text-inherit block hover:border-[var(--border-strong)]"><p class="text-sm font-semibold text-[var(--text)] m-0">' + esc(t) + '</p><p class="text-xs text-[var(--muted)] mt-1 mb-0">' + esc(loc) + '</p></a>';
+            }).join('');
+          }
+        } catch (err) {
+          if (st) st.textContent = 'Could not read ATS feed from browser (' + err.message + '). Send URL via email for backend ingestion.';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>
