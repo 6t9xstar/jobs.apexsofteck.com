@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { IT_FIELDS, GLOBAL_REGIONS, SEED_REPOS } from '../src/data/taxonomy';
+import { COMPARE_SUITES } from '../src/data/compares';
 
 export interface NormalizedJob {
   id: string;
@@ -28,16 +30,20 @@ export interface NormalizedRepo {
   fullName: string;
   name: string;
   owner: string;
+  avatarUrl: string;
   fieldSlug: string;
   category: string;
   summary: string;
   whyUseIt: string;
   stars: number;
   forks: number;
+  openIssues: number;
+  license: string;
   language: string;
   topics: string[];
   url: string;
   homepage: string;
+  createdAt: string;
   updatedAt: string;
   featuredOwner: boolean;
 }
@@ -63,8 +69,16 @@ const headers: Record<string, string> = {
   Accept: 'application/json, text/plain, */*',
 };
 
-if (process.env.GITHUB_TOKEN) {
-  headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+let ghToken = process.env.GITHUB_TOKEN || '';
+if (!ghToken) {
+  try {
+    ghToken = execSync('gh auth token', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    ghToken = '';
+  }
+}
+if (ghToken) {
+  headers.Authorization = `Bearer ${ghToken}`;
 }
 
 function stripHtml(raw: string): string {
@@ -451,28 +465,53 @@ async function fetchGitHubJobs(): Promise<NormalizedJob[]> {
 }
 
 async function fetchGitHubRepos(): Promise<NormalizedRepo[]> {
-  const results: NormalizedRepo[] = [];
+  const seen = new Map<string, (typeof SEED_REPOS)[number]>();
   for (const seed of SEED_REPOS) {
-    const api = await fetchJson<any>(`https://api.github.com/repos/${seed.fullName}`, 8000);
-    const [owner, name] = seed.fullName.split('/');
-    results.push({
-      fullName: seed.fullName,
-      name: api?.name || name,
-      owner: api?.owner?.login || owner,
-      fieldSlug: seed.fieldSlug,
-      category: seed.category,
-      summary: api?.description || seed.summary,
-      whyUseIt: seed.whyUseIt,
-      stars: api?.stargazers_count ?? seed.defaultStars ?? 0,
-      forks: api?.forks_count ?? 0,
-      language: api?.language || 'Multi-stack',
-      topics: Array.isArray(api?.topics) ? api.topics.slice(0, 6) : [],
-      url: api?.html_url || `https://github.com/${seed.fullName}`,
-      homepage: api?.homepage || '',
-      updatedAt: api?.pushed_at || new Date().toISOString(),
-      featuredOwner: Boolean(seed.featuredOwner),
-    });
+    seen.set(seed.fullName, seed);
   }
+  for (const suite of COMPARE_SUITES) {
+    for (const fullName of suite.repos) {
+      if (!seen.has(fullName)) {
+        seen.set(fullName, {
+          fullName,
+          fieldSlug: suite.fieldSlug,
+          category: suite.category,
+          summary: `${fullName} — ${suite.title}`,
+          whyUseIt: suite.hiringNote,
+          featuredOwner: fullName.startsWith('6t9xstar/'),
+        });
+      }
+    }
+  }
+
+  const results: NormalizedRepo[] = await Promise.all(
+    Array.from(seen.values()).map(async (seed) => {
+      const api = await fetchJson<any>(`https://api.github.com/repos/${seed.fullName}`, 8000);
+      const [owner, name] = seed.fullName.split('/');
+      return {
+        fullName: seed.fullName,
+        name: api?.name || name,
+        owner: api?.owner?.login || owner,
+        avatarUrl: api?.owner?.avatar_url || `https://avatars.githubusercontent.com/${owner}?s=128`,
+        fieldSlug: seed.fieldSlug,
+        category: seed.category,
+        summary: api?.description || seed.summary,
+        whyUseIt: seed.whyUseIt,
+        stars: api?.stargazers_count ?? seed.defaultStars ?? 0,
+        forks: api?.forks_count ?? 0,
+        openIssues: api?.open_issues_count ?? 0,
+        license: api?.license?.spdx_id || 'Open Source',
+        language: api?.language || 'Multi-stack',
+        topics: Array.isArray(api?.topics) ? api.topics.slice(0, 6) : [],
+        url: api?.html_url || `https://github.com/${seed.fullName}`,
+        homepage: api?.homepage || '',
+        createdAt: api?.created_at || new Date().toISOString(),
+        updatedAt: api?.pushed_at || new Date().toISOString(),
+        featuredOwner: Boolean(seed.featuredOwner),
+      };
+    })
+  );
+
   return results.sort((a, b) => Number(b.featuredOwner) - Number(a.featuredOwner) || b.stars - a.stars);
 }
 

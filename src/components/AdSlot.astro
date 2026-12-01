@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { MONETAG } from '../config/monetag';
 
 interface Props {
@@ -9,22 +10,19 @@ interface Props {
 
 const {
   placement,
-  title = 'Explore Featured Remote Engineering & IT Certification Offers',
-  description = 'Curated partner tools, developer career platforms, and global IT hiring resources.',
+  title = 'Explore Direct Global Remote Tech Employers & Certification Tracks',
+  description = 'Compare 30+ verified IT job boards worldwide alongside hands-on labs with zero middlemen.',
 } = Astro.props;
 
 const directUrl = MONETAG.directLinkUrl.trim();
-const isActive = MONETAG.enabled && Boolean(directUrl || MONETAG.multitagZoneId || MONETAG.inPagePushZoneId);
 const slotId = `monetag-slot-${placement}`;
 ---
 <aside class="ad-slot-shell my-6" aria-label="Sponsored career resource" data-monetag-slot={placement}>
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div class="space-y-1">
-      <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
-        Sponsored • Career Partner {isActive ? '' : '(Monetag Ready)'}
-      </p>
-      <p class="text-sm font-semibold text-[var(--text)]">{title}</p>
-      <p class="text-xs text-[var(--muted)] max-w-2xl">{description}</p>
+      <p class="text-xs text-[var(--muted)] m-0">Sponsored partner resource</p>
+      <p class="text-sm font-semibold text-[var(--text)] m-0">{title}</p>
+      <p class="text-xs text-[var(--secondary)] m-0 max-w-2xl">{description}</p>
     </div>
     <div class="shrink-0" id={slotId}>
       {directUrl ? (
@@ -32,16 +30,15 @@ const slotId = `monetag-slot-${placement}`;
           href={directUrl}
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
-          class="btn-secondary text-xs"
+          class="btn-secondary !min-block-size-[36px] text-xs"
         >
-          View Partner Resource &rarr;
+          <span>Open Resource</span>
+          <Icon name="external-link" size={14} />
         </a>
       ) : (
-        <a
-          href="/platforms/"
-          class="btn-secondary text-xs"
-        >
-          Browse Global Platforms &rarr;
+        <a href="/platforms/" class="btn-secondary !min-block-size-[36px] text-xs">
+          <span>Compare Boards</span>
+          <Icon name="arrow-right" size={14} />
         </a>
       )}
     </div>

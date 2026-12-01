@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { IT_FIELDS, GLOBAL_REGIONS, JOB_PLATFORMS, CERTIFICATION_TRACKS } from '../src/data/taxonomy';
 import { EDITORIAL_ARTICLES } from '../src/data/articles';
+import { COMPARE_SUITES } from '../src/data/compares';
 import jobsBundle from '../src/data/jobs.generated.json';
 import reposBundle from '../src/data/repos.generated.json';
 import companiesBundle from '../src/data/companies.generated.json';
@@ -31,8 +32,9 @@ describe('ApexSofteck Jobs Data & Taxonomy Integrity', () => {
     }
   });
 
-  test('synced GitHub skill repos and remote companies are populated', () => {
-    expect(reposBundle.repos.length).toBeGreaterThanOrEqual(15);
+  test('synced GitHub skill repos, compare suites, and remote companies are populated', () => {
+    expect(COMPARE_SUITES.length).toBeGreaterThanOrEqual(8);
+    expect(reposBundle.repos.length).toBeGreaterThanOrEqual(30);
     expect(companiesBundle.companies.length).toBeGreaterThan(10);
     const toolbox = reposBundle.repos.find((r) => r.fullName === '6t9xstar/ultimate-it-toolbox');
     expect(toolbox).toBeDefined();
@@ -52,6 +54,8 @@ describe('Built Static Dist Verification', () => {
     const required = [
       'index.html',
       'jobs/index.html',
+      'compare/index.html',
+      'compare/ai-agent-frameworks/index.html',
       'fields/index.html',
       'fields/ai-ml/index.html',
       'fields/cybersecurity/index.html',
@@ -78,13 +82,24 @@ describe('Built Static Dist Verification', () => {
     }
   });
 
-  test('homepage renders valid Schema.org JSON-LD @graph, color-scheme meta, and Monetag hooks', () => {
+  test('homepage renders valid Schema.org JSON-LD @graph, unslopped tokens, and Monetag hooks', () => {
     const html = readFileSync(path.join(DIST, 'index.html'), 'utf8');
     expect(html).toContain('<meta name="color-scheme" content="light dark">');
     expect(html).toContain('application/ld+json');
     expect(html).toContain('apexLoadMonetag');
     expect(html).toContain('SearchAction');
     expect(html).toContain('<main id="main-content"');
+    expect(html).toContain('Figtree');
+    expect(html).toContain('star-compare-preview');
+    expect(html).not.toContain('surface-card');
+    expect(html).not.toContain('font-extrabold');
+  });
+
+  test('compare pages render comparison tables, charts, and GitHub avatars', () => {
+    const html = readFileSync(path.join(DIST, 'compare/ai-agent-frameworks/index.html'), 'utf8');
+    expect(html).toContain('<table');
+    expect(html).toContain('star-compare-chart');
+    expect(html).toContain('github');
   });
 
   test('sitemap-images.xml contains Google image schema tags', () => {

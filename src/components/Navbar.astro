@@ -1,118 +1,131 @@
 ---
+import Icon from './Icon.astro';
+import jobsBundle from '../data/jobs.generated.json';
 import { IT_FIELDS } from '../data/taxonomy';
+
 const currentPath = Astro.url.pathname;
+const jobCount = (jobsBundle.jobs || []).length;
 ---
 <header class="site-header">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-    <a href="/" class="flex items-center gap-2.5 text-[var(--text)] no-underline shrink-0">
-      <img
-        src="/favicon-logo/logo.webp"
-        alt="ApexSofteck Jobs Logo"
-        width="36"
-        height="36"
-        class="rounded-lg object-contain"
-        fetchpriority="high"
-      />
-      <span class="font-bold tracking-tight text-base sm:text-lg">
-        ApexSofteck <span class="text-[var(--brand)]">Jobs</span>
-      </span>
-    </a>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-5 shrink-0">
+      <a href="/" class="flex items-center gap-2.5 text-white no-underline font-medium text-base tracking-tight">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <span>ApexSofteck Jobs</span>
+      </a>
+      <a
+        href="/about/"
+        class={`hidden sm:inline-block text-sm no-underline transition-colors ${currentPath.startsWith('/about') ? 'text-white' : 'text-white/75 hover:text-white'}`}
+      >
+        How it works
+      </a>
+    </div>
 
-    <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-2 text-sm">
       <a
         href="/jobs/"
-        class={`px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors ${currentPath.startsWith('/jobs') ? 'bg-sky-500/15 text-[var(--brand)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}
+        class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/jobs') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
       >
-        Live IT Jobs
+        Live Jobs
       </a>
+      <span class="text-white/35" aria-hidden="true">&middot;</span>
       <button
         type="button"
         popovertarget="fields-popover"
-        class="px-3 py-2 rounded-lg text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] bg-transparent border-0 cursor-pointer flex items-center gap-1"
+        class="px-2.5 py-1.5 rounded-md text-sm text-white/80 hover:text-white bg-transparent border-0 cursor-pointer inline-flex items-center gap-1"
       >
-        12 IT Fields
-        <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-        </svg>
+        <span>12 IT Fields</span>
       </button>
+      <span class="text-white/35" aria-hidden="true">&middot;</span>
+      <a
+        href="/compare/"
+        class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/compare') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
+      >
+        Star Compare
+      </a>
+      <span class="text-white/35" aria-hidden="true">&middot;</span>
       <a
         href="/skills/"
-        class={`px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors ${currentPath.startsWith('/skills') ? 'bg-sky-500/15 text-[var(--brand)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}
+        class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/skills') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
       >
-        GitHub Skills
+        Skills
       </a>
+      <span class="text-white/35" aria-hidden="true">&middot;</span>
       <a
         href="/platforms/"
-        class={`px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors ${currentPath.startsWith('/platforms') ? 'bg-sky-500/15 text-[var(--brand)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}
+        class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/platforms') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
       >
-        Global Platforms
+        Platforms
       </a>
-      <a
-        href="/certifications/"
-        class={`px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors ${currentPath.startsWith('/certifications') ? 'bg-sky-500/15 text-[var(--brand)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}
-      >
-        Certifications
-      </a>
+      <span class="text-white/35" aria-hidden="true">&middot;</span>
       <a
         href="/articles/"
-        class={`px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors ${currentPath.startsWith('/articles') ? 'bg-sky-500/15 text-[var(--brand)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}
+        class={`px-2.5 py-1.5 rounded-md no-underline transition-colors ${currentPath.startsWith('/articles') ? 'text-white bg-white/10' : 'text-white/80 hover:text-white'}`}
       >
-        Career Blog
+        Blog
       </a>
     </nav>
 
     <div class="flex items-center gap-2 shrink-0">
-      <button
-        type="button"
-        id="theme-toggle-btn"
-        class="btn-secondary !min-block-size-[40px] !px-3 !py-1.5 text-xs"
-        aria-label="Toggle color theme"
+      <a
+        href="/jobs/"
+        class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-white/15 bg-white/5 text-white/90 text-xs tabular no-underline hover:bg-white/10"
       >
-        <span class="theme-label-dark items-center gap-1.5">
-          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span class="hidden sm:inline">Dark</span>
-        </span>
-        <span class="theme-label-light items-center gap-1.5">
-          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          <span class="hidden sm:inline">Light</span>
-        </span>
-      </button>
-
-      <a href="/jobs/#saved" class="hidden sm:inline-flex btn-secondary !min-block-size-[40px] !px-3 !py-1.5 text-xs">
-        Saved Jobs
+        <Icon name="briefcase" size={14} />
+        <span>{jobCount} live</span>
       </a>
 
       <button
         type="button"
-        popovertarget="mobile-drawer"
-        class="lg:hidden btn-secondary !min-block-size-[40px] !px-3 !py-1.5 text-xs"
-        aria-label="Open navigation menu"
+        id="theme-toggle-btn"
+        class="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-md border border-white/15 bg-white/5 text-white/90 text-xs cursor-pointer hover:bg-white/10"
+        aria-label="Toggle color theme"
       >
-        Menu
+        <span class="theme-label-dark items-center gap-1.5">
+          <Icon name="moon" size={14} />
+          <span class="hidden sm:inline">Dark</span>
+        </span>
+        <span class="theme-label-light items-center gap-1.5">
+          <Icon name="sun" size={14} />
+          <span class="hidden sm:inline">Light</span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        popovertarget="mobile-drawer"
+        class="lg:hidden inline-flex items-center justify-center h-8 px-2.5 rounded-md border border-white/15 bg-white/5 text-white text-xs cursor-pointer hover:bg-white/10"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" size={16} />
       </button>
     </div>
   </div>
 
-  <!-- Desktop 12 IT Fields Popover -->
+  <!-- 12 IT Fields Popover -->
   <nav
     id="fields-popover"
     popover="auto"
-    aria-label="IT career fields"
-    class="max-w-3xl w-[92vw] mx-auto mt-16 p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-2xl"
+    aria-label="All 12 IT fields"
+    class="max-w-3xl w-[92vw] mx-auto mt-14 p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-lg"
   >
     <div class="flex items-center justify-between mb-3 pb-2 border-b border-[var(--border)]">
-      <p class="text-xs font-bold uppercase tracking-wider text-[var(--muted)] m-0">All 12 IT Disciplines</p>
-      <a href="/fields/" class="text-xs font-semibold text-[var(--brand)] no-underline">View All Fields &rarr;</a>
+      <span class="text-xs font-medium text-[var(--secondary)]">Browse by IT discipline</span>
+      <a href="/fields/" class="text-xs font-medium text-[var(--accent)] no-underline inline-flex items-center gap-1">
+        All 12 fields <Icon name="arrow-right" size={13} />
+      </a>
     </div>
     <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 list-none p-0 m-0">
       {IT_FIELDS.map((field) => (
         <li>
           <a
             href={`/fields/${field.slug}/`}
-            class="flex items-center justify-between p-2.5 rounded-xl bg-[var(--surface-alt)] hover:border-[var(--brand)] border border-transparent text-xs font-medium text-[var(--text)] no-underline"
+            class="flex items-center justify-between px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-alt)] text-xs text-[var(--text)] no-underline"
           >
             <span>{field.shortName}</span>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-[var(--brand)]">{field.code}</span>
+            <span class="tabular text-[var(--muted)]">{field.code}</span>
           </a>
         </li>
       ))}
@@ -123,25 +136,26 @@ const currentPath = Astro.url.pathname;
   <nav
     id="mobile-drawer"
     popover="auto"
-    aria-label="Mobile navigation"
-    class="w-[min(22rem,92vw)] ms-auto h-full m-0 p-6 bg-[var(--surface)] text-[var(--text)] border-s border-[var(--border)] shadow-2xl"
+    aria-label="Mobile menu"
+    class="w-[min(20rem,90vw)] ms-auto h-full m-0 p-5 bg-[var(--surface)] text-[var(--text)] border-s border-[var(--border)] shadow-xl"
   >
-    <div class="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border)]">
-      <span class="font-bold text-base">ApexSofteck Jobs</span>
-      <button type="button" popovertarget="mobile-drawer" popovertargetaction="hide" class="btn-secondary !min-block-size-[36px] !px-3 text-xs">
-        Close
+    <div class="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border)]">
+      <span class="font-semibold text-sm">ApexSofteck Jobs</span>
+      <button type="button" popovertarget="mobile-drawer" popovertargetaction="hide" class="btn-secondary !min-block-size-[32px] !px-2 text-xs" aria-label="Close menu">
+        <Icon name="x" size={14} />
       </button>
     </div>
-    <ul class="space-y-2 list-none p-0 m-0">
-      <li><a href="/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">Home</a></li>
-      <li><a href="/jobs/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">Live Worldwide IT Jobs</a></li>
-      <li><a href="/fields/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">All 12 IT Fields</a></li>
-      <li><a href="/regions/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">Global Regions &amp; Visa Hubs</a></li>
-      <li><a href="/skills/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">GitHub Skill Repos</a></li>
-      <li><a href="/platforms/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">Job Platforms Directory</a></li>
-      <li><a href="/companies/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">Remote Companies List</a></li>
-      <li><a href="/certifications/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">IT Certifications Map</a></li>
-      <li><a href="/articles/" class="block p-3 rounded-xl bg-[var(--surface-alt)] text-sm font-medium text-[var(--text)] no-underline">IT Career Blog</a></li>
+    <ul class="space-y-1 list-none p-0 m-0 text-sm">
+      <li><a href="/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Overview</a></li>
+      <li><a href="/jobs/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Live Worldwide IT Jobs</a></li>
+      <li><a href="/compare/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Star Compare</a></li>
+      <li><a href="/fields/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">All 12 IT Fields</a></li>
+      <li><a href="/regions/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Global Regions</a></li>
+      <li><a href="/skills/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">GitHub Skill Repos</a></li>
+      <li><a href="/platforms/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Global Job Platforms</a></li>
+      <li><a href="/companies/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Remote Companies</a></li>
+      <li><a href="/certifications/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">IT Certifications</a></li>
+      <li><a href="/articles/" class="block px-3 py-2 rounded-lg hover:bg-[var(--surface-alt)] text-[var(--text)] no-underline">Career Blog</a></li>
     </ul>
   </nav>
 </header>

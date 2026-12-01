@@ -22,9 +22,9 @@ const counts = jobs.reduce<Record<string, number>>((acc, j) => {
 >
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
     <div class="space-y-2">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">All 12 IT Disciplines Worldwide</h1>
-      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0">
-        IT extends far beyond generic web coding. Every discipline below tracks live international openings, core technical skills, certification labs, and top GitHub study repositories.
+      <h1 class="text-3xl font-semibold text-[var(--text)] m-0">All 12 IT Career Disciplines</h1>
+      <p class="text-sm text-[var(--secondary)] max-w-2xl m-0">
+        Every branch of enterprise IT mapped to active openings, salary benchmarks, certifications, and GitHub preparation paths.
       </p>
     </div>
 
@@ -32,50 +32,48 @@ const counts = jobs.reduce<Record<string, number>>((acc, j) => {
       <table class="data-table">
         <thead>
           <tr>
-            <th scope="col">Field</th>
+            <th scope="col">Discipline</th>
             <th scope="col">Demand</th>
             <th scope="col">Remote Salary Band</th>
             <th scope="col">Open Roles</th>
-            <th scope="col">Core Skills &amp; Certs</th>
+            <th scope="col">Anchor Skills</th>
           </tr>
         </thead>
         <tbody>
           {IT_FIELDS.map((f) => (
             <tr>
               <td>
-                <a href={`/fields/${f.slug}/`} class="font-bold text-[var(--brand)] no-underline hover:underline">{f.name}</a>
+                <a href={`/fields/${f.slug}/`} class="font-medium text-[var(--link)] no-underline hover:underline">{f.name}</a>
               </td>
-              <td><span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-[var(--accent)]">{f.demandLevel}</span></td>
-              <td class="font-mono text-xs">{f.salaryRangeUsd}</td>
-              <td class="font-bold">{counts[f.slug] || 0}</td>
-              <td class="text-xs text-[var(--muted)]">{f.coreSkills.slice(0, 3).join(' • ')}</td>
+              <td class="text-xs text-[var(--secondary)]">{f.demandLevel}</td>
+              <td class="tabular text-xs text-[var(--text)]">{f.salaryRangeUsd}</td>
+              <td class="tabular font-semibold text-[var(--accent)]">{counts[f.slug] || 0}</td>
+              <td class="text-xs text-[var(--secondary)]">{f.coreSkills.slice(0, 3).join(' · ')}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="hairline-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       {IT_FIELDS.map((field) => (
-        <article class="surface-card p-6 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-sky-500/15 text-[var(--brand)]">{field.code}</span>
-              <span class="text-xs font-semibold text-[var(--accent)]">{counts[field.slug] || 0} live jobs</span>
+        <a href={`/fields/${field.slug}/`} class="hairline-cell no-underline text-inherit flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="tabular font-medium text-[var(--muted)]">{field.code}</span>
+              <span class="tabular text-[var(--accent)]">{counts[field.slug] || 0} live roles</span>
             </div>
-            <h2 class="text-lg font-bold text-[var(--text)] m-0">
-              <a href={`/fields/${field.slug}/`} class="no-underline text-inherit hover:text-[var(--brand)]">{field.name}</a>
-            </h2>
-            <p class="text-xs text-[var(--muted)] m-0 leading-relaxed">{field.summary}</p>
-            <ul class="space-y-1 text-xs text-[var(--text)] ps-4 m-0">
-              {field.coreSkills.slice(0, 4).map((s) => <li>{s}</li>)}
+            <h2 class="text-base font-semibold text-[var(--text)] m-0">{field.name}</h2>
+            <p class="text-xs text-[var(--secondary)] m-0 leading-relaxed">{field.summary}</p>
+            <ul class="space-y-1 text-xs text-[var(--muted)] ps-4 m-0 pt-1">
+              {field.coreSkills.slice(0, 3).map((s) => <li>{s}</li>)}
             </ul>
           </div>
           <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
-            <span class="font-mono text-[var(--muted)]">{field.salaryRangeUsd}</span>
-            <a href={`/fields/${field.slug}/`} class="btn-secondary !min-block-size-[34px] !px-3 text-xs">Open Hub &rarr;</a>
+            <span class="tabular text-[var(--text)]">{field.salaryRangeUsd}</span>
+            <span class="text-[var(--link)]">Open hub &rarr;</span>
           </div>
-        </article>
+        </a>
       ))}
     </div>
 

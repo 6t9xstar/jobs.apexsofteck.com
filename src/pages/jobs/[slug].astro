@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import JobCard from '../../components/JobCard.astro';
+import Icon from '../../components/Icon.astro';
 import { IT_FIELDS, GLOBAL_REGIONS } from '../../data/taxonomy';
 import jobsBundle from '../../data/jobs.generated.json';
 import reposBundle from '../../data/repos.generated.json';
@@ -75,38 +76,34 @@ const jobPostingSchema = {
   ]}
   extraSchemas={[jobPostingSchema]}
 >
-  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <nav aria-label="Breadcrumb" class="text-xs text-[var(--muted)] mb-5 flex flex-wrap gap-1.5">
-      <a href="/" class="text-[var(--muted)] no-underline hover:text-[var(--brand)]">Home</a>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-[var(--muted)] flex flex-wrap gap-1.5">
+      <a href="/" class="text-[var(--muted)] no-underline hover:text-[var(--text)]">Home</a>
       <span>/</span>
-      <a href="/jobs/" class="text-[var(--muted)] no-underline hover:text-[var(--brand)]">Jobs</a>
+      <a href="/jobs/" class="text-[var(--muted)] no-underline hover:text-[var(--text)]">Jobs</a>
       <span>/</span>
-      <a href={`/fields/${field.slug}/`} class="text-[var(--brand)] no-underline">{field.name}</a>
+      <a href={`/fields/${field.slug}/`} class="text-[var(--text)] no-underline">{field.name}</a>
     </nav>
 
-    <div class="surface-card p-6 sm:p-8 space-y-6">
+    <div class="surface-panel p-6 sm:p-8 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div class="space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)] m-0">
-            {job.company} &bull; Verified via {job.source}
+          <p class="text-xs text-[var(--secondary)] m-0">
+            {job.company} &middot; <span class="tabular text-[var(--muted)]">{job.source}</span>
           </p>
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-[var(--text)] m-0 leading-tight">{job.title}</h1>
-          <div class="flex flex-wrap gap-2 pt-1 text-xs">
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-[var(--accent)] font-semibold">{job.workMode}</span>
-            <span class="px-2.5 py-1 rounded-full bg-[var(--surface-alt)] text-[var(--text)]">{job.location}</span>
-            <span class="px-2.5 py-1 rounded-full bg-[var(--surface-alt)] text-[var(--text)]">{job.salary}</span>
-            <span class="px-2.5 py-1 rounded-full bg-[var(--surface-alt)] text-[var(--muted)]">{job.seniority}</span>
-          </div>
+          <h1 class="text-2xl sm:text-3xl font-semibold text-[var(--text)] m-0 leading-tight">{job.title}</h1>
+          <dl class="flex flex-wrap gap-x-5 gap-y-1 text-xs m-0 pt-2">
+            <div><dt class="inline text-[var(--muted)]">Mode: </dt><dd class="inline m-0 font-medium">{job.workMode}</dd></div>
+            <div><dt class="inline text-[var(--muted)]">Location: </dt><dd class="inline m-0">{job.location}</dd></div>
+            <div><dt class="inline text-[var(--muted)]">Band: </dt><dd class="inline m-0 tabular">{job.salary}</dd></div>
+            <div><dt class="inline text-[var(--muted)]">Level: </dt><dd class="inline m-0">{job.seniority}</dd></div>
+          </dl>
         </div>
 
         <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
-          <a
-            href={job.applyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-primary text-center"
-          >
-            Apply on {job.source} &rarr;
+          <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <span>Apply on {job.source}</span>
+            <Icon name="external-link" size={15} />
           </a>
           <button
             type="button"
@@ -116,71 +113,60 @@ const jobPostingSchema = {
             data-job-company={job.company}
             data-job-slug={job.slug}
           >
-            Save
+            <Icon name="bookmark" size={15} />
+            <span>Save</span>
           </button>
         </div>
       </div>
 
-      <!-- Role Summary -->
-      <section class="pt-4 border-t border-[var(--border)] space-y-3">
-        <h2 class="text-lg font-bold text-[var(--text)] m-0">Role Overview &amp; Technical Focus</h2>
-        <p class="text-sm sm:text-base text-[var(--text)] leading-relaxed m-0">{job.excerpt}</p>
-        <p class="text-sm text-[var(--muted)] m-0">
-          Region intelligence for <strong>{region.name}</strong>: {region.salaryNote}. {region.visaNote}
+      <section class="pt-5 border-t border-[var(--border)] space-y-3">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">Role Summary &amp; Region Context</h2>
+        <p class="text-sm text-[var(--secondary)] leading-relaxed m-0 max-w-[65ch]">{job.excerpt}</p>
+        <p class="text-xs text-[var(--muted)] m-0">
+          {region.name}: {region.salaryNote} &middot; {region.visaNote}
         </p>
       </section>
 
-      <!-- Matched Skills + Roadmap -->
-      <section class="pt-4 border-t border-[var(--border)] space-y-3">
-        <h2 class="text-lg font-bold text-[var(--text)] m-0">Key Skills &amp; Preparation Checklist</h2>
-        <div class="flex flex-wrap gap-2">
-          {(job.skills.length ? job.skills : field.coreSkills).map((skill) => (
-            <span class="text-xs font-mono px-3 py-1 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)]">
-              {skill}
-            </span>
-          ))}
-        </div>
-        <div class="p-4 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section class="pt-5 border-t border-[var(--border)] space-y-3">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">Technical Stack &amp; Roadmap</h2>
+        <p class="tabular text-xs text-[var(--text)] m-0">
+          {(job.skills.length ? job.skills : field.coreSkills).join(' · ')}
+        </p>
+        <div class="p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="text-xs font-bold text-[var(--brand)] m-0">Structured Field Roadmap</p>
-            <p class="text-xs text-[var(--muted)] mt-0.5 mb-0">
-              Benchmark your skills for {field.name} with certifications ({field.certifications.join(', ')}).
-            </p>
+            <p class="text-xs font-medium text-[var(--text)] m-0">{field.name} Preparation</p>
+            <p class="text-xs text-[var(--muted)] mt-0.5 mb-0">Recommended certs: {field.certifications.join(', ')}</p>
           </div>
-          <a href={field.roadmapUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs shrink-0">
-            Open roadmap.sh &rarr;
+          <a href={field.roadmapUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary !min-block-size-[34px] text-xs shrink-0">
+            <span>View roadmap</span>
+            <Icon name="external-link" size={14} />
           </a>
         </div>
       </section>
 
-      <!-- GitHub Prep Repos for this Field -->
-      <section class="pt-4 border-t border-[var(--border)] space-y-3">
-        <h2 class="text-lg font-bold text-[var(--text)] m-0">Top GitHub Repos to Prepare for This Role</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <section class="pt-5 border-t border-[var(--border)] space-y-3">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">GitHub Practice Repositories</h2>
+        <div class="hairline-grid grid-cols-1 sm:grid-cols-2">
           {recommendedRepos.map((r) => (
-            <a href={r.url} target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] no-underline text-inherit hover:border-[var(--brand)]">
+            <a href={r.url} target="_blank" rel="noopener noreferrer" class="hairline-cell !p-4 no-underline text-inherit block">
               <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-[var(--brand)]">{r.fullName}</span>
-                <span class="font-mono text-[var(--muted)]">&#9733; {r.stars.toLocaleString()}</span>
+                <span class="font-semibold text-[var(--link)]">{r.fullName}</span>
+                <span class="tabular text-[var(--muted)]">{r.stars.toLocaleString()} stars</span>
               </div>
-              <p class="text-xs text-[var(--muted)] m-0">{r.whyUseIt}</p>
+              <p class="text-xs text-[var(--secondary)] m-0">{r.whyUseIt}</p>
             </a>
           ))}
         </div>
       </section>
     </div>
 
-    <AdSlot
-      placement="article-mid"
-      title={`Explore All ${field.name} Resources & Partner Career Links`}
-      description="Compare salaries, GitHub study repos, and worldwide remote boards hiring in your stack."
-    />
+    <AdSlot placement="article-mid" title={`Explore All ${field.name} Tools & Global Boards`} />
 
     {relatedJobs.length > 0 && (
-      <section class="mt-10">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-bold text-[var(--text)] m-0">More {field.shortName} Roles</h2>
-          <a href={`/fields/${field.slug}/`} class="text-xs font-semibold text-[var(--brand)] no-underline">View Field Hub &rarr;</a>
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold text-[var(--text)] m-0">Related {field.shortName} Positions</h2>
+          <a href={`/fields/${field.slug}/`} class="text-xs text-[var(--link)] no-underline hover:underline">View field hub &rarr;</a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           {relatedJobs.map((rj) => <JobCard job={rj} />)}

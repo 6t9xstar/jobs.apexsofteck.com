@@ -12,28 +12,32 @@ import { SITE } from '../../config/site';
   ]}
 >
   <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">About ApexSofteck Jobs</h1>
-    <p class="text-base text-[var(--muted)] leading-relaxed">
-      <strong>ApexSofteck Jobs</strong> (<code>jobs.apexsofteck.com</code>) is the global IT career intelligence and open-source skill platform operated by <a href={SITE.parentUrl} class="text-[var(--brand)] underline">{SITE.brandLegalName}</a>.
+    <header class="space-y-2 border-b border-[var(--border)] pb-6">
+      <h1 class="text-2xl sm:text-3xl font-semibold text-[var(--text)] m-0">About ApexSofteck Jobs</h1>
+      <p class="text-base text-[var(--secondary)] leading-relaxed m-0">
+        <strong class="font-medium text-[var(--text)]">ApexSofteck Jobs</strong> (<code>jobs.apexsofteck.com</code>) is the global IT career intelligence and open-source skill benchmark operated by <a href={SITE.parentUrl} class="text-[var(--link)] underline">{SITE.brandLegalName}</a>.
+      </p>
+    </header>
+
+    <p class="text-sm sm:text-base text-[var(--secondary)] leading-relaxed m-0">
+      Instead of mixing non-technical listings with noise, we synchronize public tech hiring feeds (Remotive, Arbeitnow, Himalayas, Jobicy, RemoteOK, We Work Remotely, and GitHub trackers) across all 12 core IT disciplines—pairing roles directly with <a href="/compare/" class="text-[var(--link)] underline">GitHub repository star benchmarks</a>, certification rigs from <strong class="font-medium text-[var(--text)]">6t9xstar/ultimate-it-toolbox</strong>, and regional job boards worldwide.
     </p>
-    <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-      Instead of mixing non-technical gig spam with vague listings, we synchronize verified public tech hiring APIs (Remotive, Arbeitnow, Himalayas, Jobicy, RemoteOK, We Work Remotely, and GitHub trackers) across all 12 core IT disciplines—pairing every role directly with structured GitHub roadmaps, certification rigs from <strong>6t9xstar/ultimate-it-toolbox</strong>, and regional job boards worldwide.
-    </p>
-    <div class="surface-card p-6 grid sm:grid-cols-2 gap-4">
+
+    <div class="surface-panel p-6 grid sm:grid-cols-2 gap-6">
       <div>
-        <h2 class="text-base font-bold text-[var(--text)] m-0">Editorial &amp; Open-Source Leads</h2>
-        <ul class="mt-3 space-y-2 text-xs text-[var(--muted)] ps-4">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">Editorial and Open-Source Leads</h2>
+        <ul class="mt-3 space-y-2 text-xs text-[var(--secondary)] ps-4 m-0">
           {SITE.authors.map((a) => (
-            <li><strong class="text-[var(--text)]">{a.name}</strong> — {a.role}</li>
+            <li><strong class="font-medium text-[var(--text)]">{a.name}</strong> — {a.role}</li>
           ))}
         </ul>
       </div>
       <div>
-        <h2 class="text-base font-bold text-[var(--text)] m-0">Contact &amp; Headquarters</h2>
-        <p class="text-xs text-[var(--muted)] mt-3 leading-relaxed">
+        <h2 class="text-base font-semibold text-[var(--text)] m-0">Contact and Headquarters</h2>
+        <p class="text-xs text-[var(--secondary)] mt-3 leading-relaxed m-0">
           {SITE.headquarters.street}, {SITE.headquarters.city}, {SITE.headquarters.region} {SITE.headquarters.postalCode}<br />
-          Email: <a href={`mailto:${SITE.email}`} class="text-[var(--brand)] underline">{SITE.email}</a><br />
-          GitHub: <a href={SITE.githubProfile} target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">@6t9xstar</a>
+          Email: <a href={`mailto:${SITE.email}`} class="text-[var(--link)] underline">{SITE.email}</a><br />
+          GitHub: <a href={SITE.githubProfile} target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline">@6t9xstar</a>
         </p>
       </div>
     </div>

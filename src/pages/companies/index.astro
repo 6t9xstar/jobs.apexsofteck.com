@@ -15,34 +15,30 @@ const companies = (companiesBundle.companies || []) as RemoteCompany[];
     { name: 'Remote Companies', url: '/companies/' },
   ]}
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-    <div class="space-y-3">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">Verified Remote-First Tech Companies</h1>
-      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0">
-        Direct company engineering profiles synced from <a href="https://github.com/remoteintech/remote-jobs" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">remoteintech/remote-jobs</a> so you can apply straight on company career pages.
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <div class="space-y-2">
+      <h1 class="text-3xl font-semibold text-[var(--text)] m-0">Remote-First Tech Employers ({companies.length})</h1>
+      <p class="text-sm text-[var(--secondary)] max-w-2xl m-0">
+        Direct company engineering profiles synced from <a href="https://github.com/remoteintech/remote-jobs" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline">remoteintech/remote-jobs</a>. Apply straight on official career portals.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="hairline-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       {companies.map((c) => (
-        <article class="surface-card p-5 flex flex-col justify-between gap-4">
+        <article class="hairline-cell flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-base font-bold text-[var(--text)] m-0">{c.name}</h2>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--surface-alt)] text-[var(--muted)]">{c.region}</span>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <h2 class="text-sm font-semibold text-[var(--text)] m-0">{c.name}</h2>
+              <span class="tabular text-[var(--muted)]">{c.region}</span>
             </div>
-            <p class="text-xs text-[var(--muted)] m-0 leading-relaxed">{c.summary}</p>
+            <p class="text-xs text-[var(--secondary)] m-0 leading-relaxed">{c.summary}</p>
             {c.technologies.length > 0 && (
-              <div class="flex flex-wrap gap-1 pt-1">
-                {c.technologies.map((t) => (
-                  <span class="text-[11px] font-mono px-2 py-0.5 rounded border border-[var(--border)] text-[var(--text)]">{t}</span>
-                ))}
-              </div>
+              <p class="tabular text-[11px] text-[var(--muted)] m-0">{c.technologies.join(' · ')}</p>
             )}
           </div>
           <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
-            <a href={c.repoSourceUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--muted)] no-underline hover:text-[var(--text)]">GitHub Profile</a>
-            <a href={c.careersUrl} target="_blank" rel="noopener noreferrer" class="btn-primary !min-block-size-[34px] !px-3 text-xs">Careers &rarr;</a>
+            <a href={c.repoSourceUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--muted)] no-underline hover:text-[var(--text)]">GitHub profile</a>
+            <a href={c.careersUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--link)] font-medium no-underline hover:underline">Careers &rarr;</a>
           </div>
         </article>
       ))}

@@ -14,20 +14,20 @@ const regions = Array.from(new Set(JOB_PLATFORMS.map((p) => p.region)));
     { name: 'Global Platforms', url: '/platforms/' },
   ]}
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-    <div class="space-y-3">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">Worldwide IT Job Platforms Directory ({JOB_PLATFORMS.length} Verified Boards)</h1>
-      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0">
-        Stop refreshing one crowded feed. Use regional visa-sponsor boards, monthly YC founder threads, vetted contractor networks, and open-source GitHub trackers across every continent.
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <div class="space-y-2">
+      <h1 class="text-3xl font-semibold text-[var(--text)] m-0">Worldwide IT Job Platforms ({JOB_PLATFORMS.length})</h1>
+      <p class="text-sm text-[var(--secondary)] max-w-2xl m-0">
+        Direct comparison of remote-first portals, EU Blue Card visa boards, YC founder threads, vetted USD networks, and regional hubs.
       </p>
     </div>
 
     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter platforms by world region">
-      <button type="button" class="btn-primary !min-block-size-[38px] !px-3.5 text-xs plat-filter-btn" data-region="ALL">
-        All Regions ({JOB_PLATFORMS.length})
+      <button type="button" class="filter-pill is-active plat-filter-btn" data-region="ALL">
+        All ({JOB_PLATFORMS.length})
       </button>
       {regions.map((r) => (
-        <button type="button" class="btn-secondary !min-block-size-[38px] !px-3.5 text-xs plat-filter-btn" data-region={r}>
+        <button type="button" class="filter-pill plat-filter-btn" data-region={r}>
           {r}
         </button>
       ))}
@@ -38,26 +38,26 @@ const regions = Array.from(new Set(JOB_PLATFORMS.map((p) => p.region)));
         <thead>
           <tr>
             <th scope="col">Platform</th>
-            <th scope="col">Region Scope</th>
-            <th scope="col">IT Specialties</th>
-            <th scope="col">Work Modes</th>
-            <th scope="col">Pricing</th>
-            <th scope="col">Why Use It</th>
+            <th scope="col">Region</th>
+            <th scope="col">Specialties</th>
+            <th scope="col">Modes</th>
+            <th scope="col">Access</th>
+            <th scope="col">Summary</th>
           </tr>
         </thead>
         <tbody id="platforms-tbody">
           {JOB_PLATFORMS.map((p) => (
             <tr class="platform-row" data-region={p.region}>
               <td>
-                <a href={p.url} target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--brand)] no-underline hover:underline">
-                  {p.name} &rarr;
+                <a href={p.url} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--link)] no-underline hover:underline">
+                  {p.name}
                 </a>
               </td>
-              <td class="whitespace-nowrap text-xs font-semibold">{p.region}</td>
-              <td class="text-xs text-[var(--muted)]">{p.focus.join(', ')}</td>
-              <td class="text-xs whitespace-nowrap">{p.workModes.join(', ')}</td>
-              <td class="whitespace-nowrap"><span class="text-xs px-2 py-0.5 rounded bg-[var(--surface-alt)]">{p.cost}</span></td>
-              <td class="text-xs text-[var(--text)]">{p.highlights}</td>
+              <td class="whitespace-nowrap text-xs text-[var(--text)]">{p.region}</td>
+              <td class="text-xs text-[var(--secondary)]">{p.focus.join(', ')}</td>
+              <td class="text-xs whitespace-nowrap text-[var(--muted)]">{p.workModes.join(', ')}</td>
+              <td class="tabular whitespace-nowrap text-xs">{p.cost}</td>
+              <td class="text-xs text-[var(--secondary)]">{p.highlights}</td>
             </tr>
           ))}
         </tbody>
@@ -72,12 +72,8 @@ const regions = Array.from(new Set(JOB_PLATFORMS.map((p) => p.region)));
       btn.addEventListener('click', function () {
         var region = btn.getAttribute('data-region');
         document.querySelectorAll('.plat-filter-btn').forEach(function (b) {
-          b.classList.remove('btn-primary');
-          b.classList.add('btn-secondary');
+          b.classList.toggle('is-active', b === btn);
         });
-        btn.classList.remove('btn-secondary');
-        btn.classList.add('btn-primary');
-
         document.querySelectorAll('.platform-row').forEach(function (row) {
           row.hidden = region !== 'ALL' && row.getAttribute('data-region') !== region;
         });

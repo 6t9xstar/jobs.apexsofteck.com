@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../config/site';
 import { EDITORIAL_ARTICLES } from '../data/articles';
+import { COMPARE_SUITES } from '../data/compares';
 import { IT_FIELDS, JOB_PLATFORMS } from '../data/taxonomy';
 
 function escXml(s: string): string {
@@ -20,12 +21,22 @@ export const GET: APIRoute = async () => {
         {
           loc: `${SITE.url}/images/og-default.webp`,
           title: 'ApexSofteck Jobs Worldwide IT Career Network',
-          caption: 'Live IT jobs across all 12 fields, GitHub skill repos, and global job boards.',
+          caption: 'Live IT jobs across all 12 fields, GitHub skill repos, and stack benchmarks.',
         },
         {
           loc: `${SITE.url}/favicon-logo/icon-512.png`,
           title: 'ApexSofteck Jobs Brand Emblem',
           caption: 'Official brand mark for Apex Software Technology IT Jobs Portal.',
+        },
+      ],
+    },
+    {
+      loc: `${SITE.url}/compare/`,
+      images: [
+        {
+          loc: `${SITE.url}/images/cover-software-ai.webp`,
+          title: `IT Stack and GitHub Star Compare (${COMPARE_SUITES.length} Suites)`,
+          caption: 'Side-by-side GitHub star benchmarks for AI agents, frontend, backend, DevOps, security, and cloud stacks.',
         },
       ],
     },

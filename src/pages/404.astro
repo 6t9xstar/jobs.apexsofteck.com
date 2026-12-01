@@ -8,21 +8,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   noindex={true}
 >
   <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-6">
-    <p class="text-sm font-bold uppercase tracking-wider text-[var(--brand)] m-0">404 &bull; Role Expired or Moved</p>
-    <h1 class="text-3xl sm:text-5xl font-extrabold text-[var(--text)] m-0">This IT Page Isn't Here</h1>
-    <p class="text-sm sm:text-base text-[var(--muted)] m-0">
-      Job postings rotate quickly. Search our live worldwide IT index or explore all 12 tech fields.
+    <p class="text-xs font-mono text-[var(--muted)] m-0 tabular">404 &middot; Role expired or moved</p>
+    <h1 class="text-2xl sm:text-4xl font-semibold text-[var(--text)] m-0">Page not found</h1>
+    <p class="text-sm sm:text-base text-[var(--secondary)] m-0">
+      Job postings rotate frequently. Search our live worldwide IT index or inspect stack benchmarks.
     </p>
     <search class="max-w-xl mx-auto">
       <form action="/jobs/" method="GET" class="flex flex-col sm:flex-row gap-3">
         <label for="err-search" class="visually-hidden">Search live IT jobs</label>
-        <input type="search" id="err-search" name="q" placeholder="Search active IT roles..." class="flex-1 min-block-size-[48px] px-4 rounded-xl bg-[var(--surface)] border border-[var(--border)]" />
-        <button type="submit" class="btn-primary">Find Active Jobs</button>
+        <input type="search" id="err-search" name="q" placeholder="Search active IT roles..." class="field-control flex-1" />
+        <button type="submit" class="btn-primary">Search Live Jobs</button>
       </form>
     </search>
     <div class="flex flex-wrap justify-center gap-3">
       <a href="/" class="btn-secondary">Back Home</a>
-      <a href="/fields/" class="btn-secondary">Browse 12 IT Fields</a>
+      <a href="/fields/" class="btn-secondary">12 IT Fields</a>
+      <a href="/compare/" class="btn-secondary">Star Compare</a>
       <a href="/skills/" class="btn-secondary">GitHub Skill Repos</a>
     </div>
   </section>

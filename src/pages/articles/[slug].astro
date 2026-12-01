@@ -2,12 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import JobCard from '../../components/JobCard.astro';
-import { EDITORIAL_ARTICLES } from '../../data/articles';
+import { EDITORIAL_ARTICLES, type EditorialArticle } from '../../data/articles';
 import { SITE } from '../../config/site';
 import { IT_FIELDS } from '../../data/taxonomy';
 import jobsBundle from '../../data/jobs.generated.json';
 import reposBundle from '../../data/repos.generated.json';
-import type { EditorialArticle } from '../../data/articles';
 import type { NormalizedJob, NormalizedRepo } from '../../../scripts/sync-it-ecosystem';
 
 export function getStaticPaths() {
@@ -67,39 +66,38 @@ const faqSchema = article.faqs.length
   ]}
   extraSchemas={faqSchema ? [blogPostingSchema, faqSchema] : [blogPostingSchema]}
 >
-  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
     <nav aria-label="Breadcrumb" class="text-xs text-[var(--muted)] flex flex-wrap gap-1.5">
-      <a href="/" class="text-[var(--muted)] no-underline hover:text-[var(--brand)]">Home</a>
+      <a href="/" class="text-[var(--muted)] no-underline hover:text-[var(--text)]">Home</a>
       <span>/</span>
-      <a href="/articles/" class="text-[var(--muted)] no-underline hover:text-[var(--brand)]">Career Blog</a>
+      <a href="/articles/" class="text-[var(--muted)] no-underline hover:text-[var(--text)]">Career Blog</a>
       <span>/</span>
-      <span class="text-[var(--brand)]">{article.category}</span>
+      <span class="text-[var(--text)] font-medium">{article.category}</span>
     </nav>
 
-    <header class="space-y-4">
-      <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)] m-0">
-        {article.category} &bull; {article.readingTime}
-      </p>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0 leading-tight">{article.title}</h1>
+    <header class="space-y-3">
+      <p class="tabular text-xs text-[var(--muted)] m-0">{article.category} &middot; {article.readingTime}</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--text)] m-0 leading-tight">{article.title}</h1>
       <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
-        <span>By <strong class="text-[var(--text)]">{author.name}</strong> ({author.role})</span>
-        <time datetime={article.updatedAt}>Updated: {article.updatedAt}</time>
+        <span>By <strong class="font-medium text-[var(--text)]">{author.name}</strong> ({author.role})</span>
+        <time datetime={article.updatedAt} class="tabular">Updated {article.updatedAt}</time>
       </div>
-      <img
-        src={article.coverImage}
-        alt={article.coverAlt}
-        width="1200"
-        height="630"
-        fetchpriority="high"
-        class="w-full h-auto rounded-2xl border border-[var(--border)] object-cover"
-      />
+      <div class="pt-2">
+        <img
+          src={article.coverImage}
+          alt={article.coverAlt}
+          width="1200"
+          height="630"
+          fetchpriority="high"
+          class="w-full h-auto rounded-xl border border-[var(--border)] object-cover"
+        />
+      </div>
     </header>
 
-    <!-- Answer-First Summary Box -->
-    <section class="surface-card p-6 border-s-4 border-s-[var(--brand)] space-y-3">
-      <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)] m-0">Quick Answer Summary</p>
-      <p class="text-base text-[var(--text)] leading-relaxed m-0">{article.answerFirst}</p>
-      <ul class="space-y-1 text-xs sm:text-sm text-[var(--muted)] ps-5 m-0">
+    <section class="surface-panel p-5 border-s-2 border-s-[var(--accent)] space-y-3">
+      <p class="text-xs font-semibold text-[var(--accent)] m-0">Summary answer</p>
+      <p class="text-sm sm:text-base text-[var(--text)] leading-relaxed m-0 max-w-[65ch]">{article.answerFirst}</p>
+      <ul class="space-y-1 text-xs sm:text-sm text-[var(--secondary)] ps-5 m-0">
         {article.keyTakeaways.map((k) => <li>{k}</li>)}
       </ul>
     </section>
@@ -110,7 +108,7 @@ const faqSchema = article.faqs.length
       <section class="space-y-3">
         <div tabindex="0" role="region" aria-label={article.comparisonTable.caption} class="table-wrapper">
           <table class="data-table">
-            <caption class="p-3 text-start text-sm font-bold text-[var(--text)]">{article.comparisonTable.caption}</caption>
+            <caption class="p-3 text-start text-sm font-semibold text-[var(--text)]">{article.comparisonTable.caption}</caption>
             <thead>
               <tr>
                 {article.comparisonTable.headers.map((h) => <th scope="col">{h}</th>)}
@@ -119,7 +117,7 @@ const faqSchema = article.faqs.length
             <tbody>
               {article.comparisonTable.rows.map((row) => (
                 <tr>
-                  {row.map((cell, i) => (i === 0 ? <th scope="row" class="font-semibold text-[var(--text)]">{cell}</th> : <td>{cell}</td>))}
+                  {row.map((cell, i) => (i === 0 ? <th scope="row" class="font-medium text-[var(--text)]">{cell}</th> : <td class="tabular">{cell}</td>))}
                 </tr>
               ))}
             </tbody>
@@ -128,28 +126,28 @@ const faqSchema = article.faqs.length
       </section>
     )}
 
-    <div class="space-y-8">
+    <div class="space-y-7">
       {article.sections.map((sec) => (
         <section class="space-y-3">
-          <h2 class="text-xl sm:text-2xl font-bold text-[var(--text)] m-0">{sec.heading}</h2>
+          <h2 class="text-xl font-semibold text-[var(--text)] m-0">{sec.heading}</h2>
           {sec.paragraphs.map((p) => (
-            <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed m-0">{p}</p>
+            <p class="text-sm sm:text-base text-[var(--secondary)] leading-relaxed m-0 max-w-[65ch]">{p}</p>
           ))}
           {sec.bullets && (
-            <ul class="space-y-1.5 text-sm sm:text-base text-[var(--text)] ps-5 m-0">
+            <ul class="space-y-1.5 text-sm sm:text-base text-[var(--text)] ps-5 m-0 max-w-[65ch]">
               {sec.bullets.map((b) => <li>{b}</li>)}
             </ul>
           )}
           {sec.codeBlock && (
-            <figure class="surface-card overflow-hidden m-0">
-              <figcaption id={`code-${sec.heading.slice(0, 12)}`} class="px-4 py-2 text-xs font-semibold bg-[var(--surface-alt)] border-b border-[var(--border)] text-[var(--muted)]">
+            <figure class="surface-panel overflow-hidden m-0">
+              <figcaption id={`code-${sec.heading.slice(0, 12)}`} class="px-4 py-2 text-xs font-medium bg-[var(--surface-alt)] border-b border-[var(--border)] text-[var(--secondary)]">
                 {sec.codeBlock.label}
               </figcaption>
               <pre
                 role="region"
                 aria-labelledby={`code-${sec.heading.slice(0, 12)}`}
                 tabindex="0"
-                class="p-4 m-0 overflow-x-auto text-xs font-mono text-sky-300 bg-[#070b14]"
+                class="p-4 m-0 overflow-x-auto text-xs text-[#ededed] bg-[#141415]"
               ><code>{sec.codeBlock.code}</code></pre>
             </figure>
           )}
@@ -157,33 +155,32 @@ const faqSchema = article.faqs.length
       ))}
     </div>
 
-    <!-- Linked GitHub Repos -->
     {relatedRepos.length > 0 && (
       <section class="space-y-3 pt-4 border-t border-[var(--border)]">
-        <h2 class="text-xl font-bold text-[var(--text)] m-0">Recommended GitHub Skill Repositories</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <h2 class="text-lg font-semibold text-[var(--text)] m-0">Benchmarked GitHub Repositories</h2>
+        <div class="hairline-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {relatedRepos.map((repo) => (
-            <a href={repo.url} target="_blank" rel="noopener noreferrer" class="surface-card p-4 no-underline text-inherit block">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-[var(--brand)]">{repo.fullName}</span>
-                <span class="font-mono text-[var(--muted)]">&#9733; {repo.stars.toLocaleString()}</span>
+            <a href={repo.url} target="_blank" rel="noopener noreferrer" class="hairline-cell !p-4 no-underline text-inherit block space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[var(--link)]">{repo.fullName}</span>
+                <span class="tabular text-[var(--muted)]">{repo.stars.toLocaleString()}</span>
               </div>
-              <p class="text-xs text-[var(--muted)] m-0">{repo.whyUseIt}</p>
+              <p class="text-xs text-[var(--secondary)] m-0">{repo.whyUseIt}</p>
             </a>
           ))}
         </div>
       </section>
     )}
 
-    <AdSlot placement="article-end" title="Explore Top Paying Remote Tech Boards & Partner Programs" />
+    <AdSlot placement="article-end" />
 
     {article.faqs.length > 0 && (
-      <section class="space-y-3" aria-label="Article FAQs">
-        <h2 class="text-xl font-bold text-[var(--text)] m-0">Frequently Asked Questions</h2>
+      <section class="space-y-2.5" aria-label="Article FAQs">
+        <h2 class="text-lg font-semibold text-[var(--text)] m-0">Frequently Asked Questions</h2>
         {article.faqs.map((f) => (
-          <details name="post-faq" class="surface-card p-4">
-            <summary class="font-semibold text-sm text-[var(--text)] cursor-pointer">{f.q}</summary>
-            <p class="text-sm text-[var(--muted)] mt-2 mb-0 leading-relaxed">{f.a}</p>
+          <details name="post-faq" class="surface-panel px-4 py-3.5">
+            <summary class="font-medium text-sm text-[var(--text)] cursor-pointer">{f.q}</summary>
+            <p class="text-sm text-[var(--secondary)] mt-2 mb-0 leading-relaxed">{f.a}</p>
           </details>
         ))}
       </section>
@@ -192,8 +189,8 @@ const faqSchema = article.faqs.length
     {relatedJobs.length > 0 && (
       <section class="space-y-4 pt-4 border-t border-[var(--border)]">
         <div class="flex items-center justify-between">
-          <h2 class="text-xl font-bold text-[var(--text)] m-0">Live {field.shortName} Jobs Matching This Guide</h2>
-          <a href={`/fields/${field.slug}/`} class="text-xs font-semibold text-[var(--brand)] no-underline">View All &rarr;</a>
+          <h2 class="text-lg font-semibold text-[var(--text)] m-0">Live {field.shortName} Positions</h2>
+          <a href={`/fields/${field.slug}/`} class="text-xs text-[var(--link)] no-underline hover:underline">View field &rarr;</a>
         </div>
         <div class="grid md:grid-cols-3 gap-4">
           {relatedJobs.map((rj) => <JobCard job={rj} />)}

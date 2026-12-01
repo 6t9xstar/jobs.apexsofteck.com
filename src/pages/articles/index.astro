@@ -12,42 +12,40 @@ import { EDITORIAL_ARTICLES } from '../../data/articles';
     { name: 'Career Blog', url: '/articles/' },
   ]}
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
     <div class="space-y-2">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">IT Career &amp; GitHub Skills Blog</h1>
-      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0">
-        Deep-dive field roadmaps, salary analysis, certification strategies, and open-source hiring playbooks built for developers, SREs, security engineers, and data analysts worldwide.
+      <h1 class="text-3xl font-semibold text-[var(--text)] m-0">IT Career Playbooks &amp; Guides ({EDITORIAL_ARTICLES.length})</h1>
+      <p class="text-sm text-[var(--secondary)] max-w-2xl m-0">
+        Technical hiring benchmarks, salary data, certification lab maps, and open-source skill roadmaps across all 12 IT fields.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="hairline-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       {EDITORIAL_ARTICLES.map((post) => (
-        <article class="surface-card overflow-hidden flex flex-col justify-between">
-          <div>
-            <a href={`/articles/${post.slug}/`} class="block">
+        <article class="hairline-cell flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <a href={`/articles/${post.slug}/`} class="block rounded-lg overflow-hidden border border-[var(--border)]">
               <img
                 src={post.coverImage}
                 alt={post.coverAlt}
                 width="1200"
                 height="630"
                 loading="lazy"
-                class="w-full h-44 object-cover border-b border-[var(--border)]"
+                class="w-full h-40 object-cover block"
               />
             </a>
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="font-bold uppercase tracking-wider text-[var(--brand)]">{post.category}</span>
-                <span class="text-[var(--muted)]">{post.readingTime}</span>
-              </div>
-              <h2 class="text-base sm:text-lg font-bold text-[var(--text)] m-0 leading-snug">
-                <a href={`/articles/${post.slug}/`} class="no-underline text-inherit hover:text-[var(--brand)]">{post.title}</a>
-              </h2>
-              <p class="text-xs text-[var(--muted)] m-0 leading-relaxed">{post.metaDescription}</p>
+            <div class="flex items-center justify-between text-xs text-[var(--muted)]">
+              <span>{post.category}</span>
+              <span class="tabular">{post.readingTime}</span>
             </div>
+            <h2 class="text-base font-semibold text-[var(--text)] m-0 leading-snug">
+              <a href={`/articles/${post.slug}/`} class="no-underline text-inherit hover:text-[var(--accent)]">{post.title}</a>
+            </h2>
+            <p class="text-xs text-[var(--secondary)] m-0 leading-relaxed">{post.metaDescription}</p>
           </div>
-          <div class="px-5 py-3 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)]">
-            <time datetime={post.updatedAt}>Updated {post.updatedAt}</time>
-            <a href={`/articles/${post.slug}/`} class="font-semibold text-[var(--brand)] no-underline">Read Guide &rarr;</a>
+          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)]">
+            <time datetime={post.updatedAt} class="tabular">Updated {post.updatedAt}</time>
+            <a href={`/articles/${post.slug}/`} class="text-[var(--link)] font-medium no-underline hover:underline">Read &rarr;</a>
           </div>
         </article>
       ))}

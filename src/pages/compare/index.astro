@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Icon from '../../components/Icon.astro';
+import { COMPARE_SUITES } from '../../data/compares';
+import reposBundle from '../../data/repos.generated.json';
+import type { NormalizedRepo } from '../../../scripts/sync-it-ecosystem';
+
+const repos = (reposBundle.repos || []) as NormalizedRepo[];
+const repoMap = new Map(repos.map((r) => [r.fullName, r]));
+
+const categories = Array.from(new Set(COMPARE_SUITES.map((s) => s.category)));
+const enrichedSuites = COMPARE_SUITES.map((suite) => ({
+  ...suite,
+  avatars: suite.repos
+    .map((name) => repoMap.get(name))
+    .filter((r): r is NormalizedRepo => Boolean(r)),
+}));
+---
+<BaseLayout
+  title="Star Compare — Open-Source IT Stacks & Career Benchmarks"
+  description="Compare top-starred GitHub frameworks, AI agents, Kubernetes DevOps tools, cybersecurity toolboxes, and developer roadmaps side by side."
+  canonicalPath="/compare/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Star Compare', url: '/compare/' },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 text-center space-y-3">
+    <div class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--accent)]">
+      <Icon name="bar-chart" size={18} />
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-semibold text-[var(--text)] m-0">Star Compare</h1>
+    <p class="text-sm text-[var(--secondary)] max-w-xl mx-auto m-0">
+      Evaluate open-source IT stacks side by side across GitHub stars, forks, license health, and active global job demand.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-2 pt-3" role="group" aria-label="Filter comparison suites by category">
+      <button type="button" class="filter-pill is-active cmp-filter-btn" data-cat="ALL">
+        All ({COMPARE_SUITES.length})
+      </button>
+      {categories.map((cat) => (
+        <button type="button" class="filter-pill cmp-filter-btn" data-cat={cat}>
+          {cat}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="compare-grid" class="hairline-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      {enrichedSuites.map((suite) => (
+        <a
+          href={`/compare/${suite.slug}/`}
+          data-category={suite.category}
+          class="hairline-cell cmp-card no-underline text-inherit flex flex-col justify-between gap-4 min-block-size-[156px]"
+        >
+          <div class="space-y-1.5">
+            <h2 class="text-sm font-semibold text-[var(--text)] m-0">{suite.title}</h2>
+            <p class="text-xs text-[var(--muted)] m-0 leading-relaxed line-clamp-2">{suite.description}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-xs text-[var(--secondary)]">{suite.category}</span>
+            <div class="flex -space-x-2">
+              {suite.avatars.map((repo) => (
+                <img
+                  src={repo.avatarUrl}
+                  alt={repo.owner}
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  class="w-8 h-8 rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)]"
+                />
+              ))}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <AdSlot placement="in-feed" />
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('.cmp-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cmp-filter-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        document.querySelectorAll('.cmp-card').forEach(function (card) {
+          card.hidden = cat !== 'ALL' && card.getAttribute('data-category') !== cat;
+        });
+      });
+    });
+  </script>
+</BaseLayout>

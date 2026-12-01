@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JobCard from '../../components/JobCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { IT_FIELDS } from '../../data/taxonomy';
+import Icon from '../../components/Icon.astro';
+import { IT_FIELDS, type ItField } from '../../data/taxonomy';
 import { EDITORIAL_ARTICLES } from '../../data/articles';
 import jobsBundle from '../../data/jobs.generated.json';
 import reposBundle from '../../data/repos.generated.json';
 import type { NormalizedJob, NormalizedRepo } from '../../../scripts/sync-it-ecosystem';
-import type { ItField } from '../../data/taxonomy';
 
 export function getStaticPaths() {
   return IT_FIELDS.map((field) => ({
@@ -26,7 +26,7 @@ const relatedArticles = EDITORIAL_ARTICLES.filter((a) => a.fieldSlug === field.s
 ---
 <BaseLayout
   title={`${field.name} Jobs, Skills & GitHub Repos`}
-  description={`Explore live ${field.name} jobs worldwide (${field.salaryRangeUsd}), required skills, top certifications (${field.certifications.join(', ')}), and GitHub roadmaps.`}
+  description={`Explore live ${field.name} jobs worldwide (${field.salaryRangeUsd}), required skills, certifications (${field.certifications.join(', ')}), and GitHub roadmaps.`}
   canonicalPath={`/fields/${field.slug}/`}
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -35,67 +35,66 @@ const relatedArticles = EDITORIAL_ARTICLES.filter((a) => a.fieldSlug === field.s
   ]}
 >
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-    <div class="surface-card p-6 sm:p-8 space-y-4">
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <span class="font-bold px-2.5 py-0.5 rounded bg-sky-500/15 text-[var(--brand)]">{field.code}</span>
-        <span class="font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-[var(--accent)]">Demand: {field.demandLevel}</span>
-        <span class="font-mono px-2.5 py-0.5 rounded bg-[var(--surface-alt)] text-[var(--text)]">Band: {field.salaryRangeUsd}</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">{field.name} — Global Jobs &amp; Skill Roadmap</h1>
-      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0 leading-relaxed">{field.summary}</p>
+    <div class="surface-panel p-6 sm:p-8 space-y-5">
+      <p class="tabular text-xs text-[var(--muted)] m-0">
+        {field.code} &middot; Demand: {field.demandLevel} &middot; {field.salaryRangeUsd}
+      </p>
+      <h1 class="text-3xl font-semibold text-[var(--text)] m-0">{field.name}</h1>
+      <p class="text-sm text-[var(--secondary)] max-w-2xl m-0 leading-relaxed">{field.summary}</p>
 
-      <div class="grid md:grid-cols-2 gap-4 pt-3">
-        <div class="p-4 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)]">
-          <h2 class="text-sm font-bold text-[var(--text)] mt-0 mb-2">Core Skills Employers Test</h2>
-          <ul class="space-y-1 text-xs text-[var(--muted)] ps-4 m-0">
+      <div class="grid md:grid-cols-2 gap-4 pt-2">
+        <div class="p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)]">
+          <h2 class="text-xs font-semibold text-[var(--text)] mt-0 mb-2">Core skills evaluated</h2>
+          <ul class="space-y-1 text-xs text-[var(--secondary)] ps-4 m-0">
             {field.coreSkills.map((s) => <li>{s}</li>)}
           </ul>
         </div>
-        <div class="p-4 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] flex flex-col justify-between gap-3">
+        <div class="p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)] flex flex-col justify-between gap-3">
           <div>
-            <h2 class="text-sm font-bold text-[var(--text)] mt-0 mb-2">High-ROI Certifications &amp; Roadmap</h2>
-            <p class="text-xs text-[var(--muted)] m-0">{field.certifications.join(' • ')}</p>
+            <h2 class="text-xs font-semibold text-[var(--text)] mt-0 mb-2">Recommended certifications</h2>
+            <p class="text-xs text-[var(--secondary)] m-0">{field.certifications.join(' · ')}</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <a href={field.roadmapUrl} target="_blank" rel="noopener noreferrer" class="btn-primary !min-block-size-[36px] !px-3 text-xs">Interactive Roadmap &rarr;</a>
-            <a href="/certifications/" class="btn-secondary !min-block-size-[36px] !px-3 text-xs">Cert Labs Map</a>
+            <a href={field.roadmapUrl} target="_blank" rel="noopener noreferrer" class="btn-primary !min-block-size-[34px] text-xs">
+              <span>Roadmap</span>
+              <Icon name="external-link" size={14} />
+            </a>
+            <a href="/certifications/" class="btn-secondary !min-block-size-[34px] text-xs">Certification labs</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Field Jobs -->
     <div class="space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-2xl font-bold text-[var(--text)] m-0">Open {field.shortName} Positions ({matchingJobs.length})</h2>
-        <a href={`/jobs/?field=${field.slug}`} class="text-xs font-semibold text-[var(--brand)] no-underline">Filter in Explorer &rarr;</a>
+        <h2 class="text-xl font-semibold text-[var(--text)] m-0">Open {field.shortName} Roles ({matchingJobs.length})</h2>
+        <a href={`/jobs/?field=${field.slug}`} class="text-xs text-[var(--link)] no-underline hover:underline">Open in explorer &rarr;</a>
       </div>
 
       {matchingJobs.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {matchingJobs.slice(0, 24).map((job) => <JobCard job={job} />)}
         </div>
       ) : (
-        <div class="surface-card p-6 text-sm text-[var(--muted)]">
-          Live snapshot had 0 roles tagged directly under {field.name} in this cycle. <a href="/jobs/" class="text-[var(--brand)] underline">Search all {allJobs.length} global roles</a> or check specialized boards under <a href="/platforms/" class="text-[var(--brand)] underline">Global Platforms</a>.
+        <div class="surface-panel p-6 text-sm text-[var(--secondary)]">
+          No roles currently tagged under {field.name} in this snapshot. <a href="/jobs/" class="text-[var(--link)] underline">Search all {allJobs.length} global roles</a> or inspect specialized boards under <a href="/platforms/" class="text-[var(--link)] underline">Global Platforms</a>.
         </div>
       )}
     </div>
 
-    <AdSlot placement="in-feed" title={`Build Portfolio Proof for ${field.shortName} Roles`} />
+    <AdSlot placement="in-feed" title={`Prepare for ${field.shortName} Interviews`} />
 
-    <!-- Recommended GitHub Repos -->
     <div class="space-y-4">
-      <h2 class="text-xl font-bold text-[var(--text)] m-0">Top GitHub Repositories for {field.shortName}</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <h2 class="text-xl font-semibold text-[var(--text)] m-0">GitHub Preparation Repositories</h2>
+      <div class="hairline-grid grid-cols-1 md:grid-cols-2">
         {matchingRepos.map((repo) => (
-          <a href={repo.url} target="_blank" rel="noopener noreferrer" class="surface-card p-5 no-underline text-inherit block">
-            <div class="flex items-center justify-between text-xs mb-1">
-              <span class="font-bold text-[var(--brand)]">{repo.fullName}</span>
-              <span class="font-mono text-[var(--muted)]">&#9733; {repo.stars.toLocaleString()}</span>
+          <a href={repo.url} target="_blank" rel="noopener noreferrer" class="hairline-cell no-underline text-inherit block space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[var(--link)]">{repo.fullName}</span>
+              <span class="tabular text-[var(--muted)]">{repo.stars.toLocaleString()} stars</span>
             </div>
-            <p class="text-xs text-[var(--muted)] m-0 mb-2">{repo.summary}</p>
-            <p class="text-xs text-[var(--text)] m-0"><strong>Why:</strong> {repo.whyUseIt}</p>
+            <p class="text-xs text-[var(--secondary)] m-0">{repo.summary}</p>
+            <p class="text-xs text-[var(--text)] m-0">{repo.whyUseIt}</p>
           </a>
         ))}
       </div>
@@ -103,13 +102,13 @@ const relatedArticles = EDITORIAL_ARTICLES.filter((a) => a.fieldSlug === field.s
 
     {relatedArticles.length > 0 && (
       <div class="space-y-4">
-        <h2 class="text-xl font-bold text-[var(--text)] m-0">Career Guides &amp; Playbooks</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <h2 class="text-xl font-semibold text-[var(--text)] m-0">Related Career Guides</h2>
+        <div class="hairline-grid grid-cols-1 md:grid-cols-3">
           {relatedArticles.map((art) => (
-            <a href={`/articles/${art.slug}/`} class="surface-card p-4 no-underline text-inherit">
-              <p class="text-[11px] font-bold text-[var(--brand)] m-0">{art.category}</p>
-              <h3 class="text-sm font-bold text-[var(--text)] mt-1 mb-1">{art.title}</h3>
-              <p class="text-xs text-[var(--muted)] m-0">{art.metaDescription}</p>
+            <a href={`/articles/${art.slug}/`} class="hairline-cell no-underline text-inherit block space-y-1.5">
+              <p class="text-xs text-[var(--muted)] m-0">{art.category}</p>
+              <h3 class="text-sm font-semibold text-[var(--text)] m-0">{art.title}</h3>
+              <p class="text-xs text-[var(--secondary)] m-0">{art.metaDescription}</p>
             </a>
           ))}
         </div>

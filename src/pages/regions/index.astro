@@ -20,34 +20,32 @@ const counts = jobs.reduce<Record<string, number>>((acc, j) => {
     { name: 'Regions', url: '/regions/' },
   ]}
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
     <div class="space-y-2">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">Worldwide IT Jobs by Region &amp; Timezone</h1>
-      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0">
-        Target remote work-anywhere companies, EU Blue Card engineering teams, US compensation bands, or MENA cloud hubs.
+      <h1 class="text-3xl font-semibold text-[var(--text)] m-0">Global IT Regions &amp; Hiring Hubs</h1>
+      <p class="text-sm text-[var(--secondary)] max-w-2xl m-0">
+        Explore borderless remote contracts, EU Blue Card relocation hubs, US compensation tiers, APAC engineering centers, and Gulf cloud markets.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="hairline-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       {GLOBAL_REGIONS.map((reg) => (
-        <article class="surface-card p-6 flex flex-col justify-between gap-4">
+        <a href={`/regions/${reg.slug}/`} class="hairline-cell no-underline text-inherit flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-sky-500/15 text-[var(--brand)]">{reg.badge}</span>
-              <span class="text-xs font-semibold text-[var(--accent)]">{counts[reg.slug] || 0} active jobs</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="tabular font-medium text-[var(--muted)]">{reg.badge}</span>
+              <span class="tabular text-[var(--accent)]">{counts[reg.slug] || 0} live roles</span>
             </div>
-            <h2 class="text-lg font-bold text-[var(--text)] m-0">
-              <a href={`/regions/${reg.slug}/`} class="no-underline text-inherit hover:text-[var(--brand)]">{reg.name}</a>
-            </h2>
-            <p class="text-xs text-[var(--muted)] m-0 leading-relaxed">{reg.summary}</p>
-            <p class="text-xs text-[var(--text)] m-0"><strong>Compensation:</strong> {reg.salaryNote}</p>
-            <p class="text-xs text-[var(--muted)] m-0"><strong>Visa / Payroll:</strong> {reg.visaNote}</p>
+            <h2 class="text-base font-semibold text-[var(--text)] m-0">{reg.name}</h2>
+            <p class="text-xs text-[var(--secondary)] m-0 leading-relaxed">{reg.summary}</p>
+            <p class="text-xs text-[var(--text)] m-0">{reg.salaryNote}</p>
+            <p class="text-xs text-[var(--muted)] m-0">{reg.visaNote}</p>
           </div>
           <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
-            <span class="text-[var(--muted)]">{reg.timezoneHint}</span>
-            <a href={`/regions/${reg.slug}/`} class="btn-secondary !min-block-size-[34px] !px-3 text-xs">Open Hub &rarr;</a>
+            <span class="tabular text-[var(--muted)]">{reg.timezoneHint}</span>
+            <span class="text-[var(--link)]">Open hub &rarr;</span>
           </div>
-        </article>
+        </a>
       ))}
     </div>
 

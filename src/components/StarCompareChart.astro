@@ -1,0 +1,143 @@
+---
+import Icon from './Icon.astro';
+import { COMPARE_SUITES } from '../data/compares';
+import reposBundle from '../data/repos.generated.json';
+import type { NormalizedRepo } from '../../scripts/sync-it-ecosystem';
+
+const repos = (reposBundle.repos || []) as NormalizedRepo[];
+const repoMap = new Map(repos.map((r) => [r.fullName, r]));
+
+const featuredSuites = COMPARE_SUITES.slice(0, 4).map((suite) => {
+  const matched = suite.repos
+    .map((name) => repoMap.get(name))
+    .filter((r): r is NormalizedRepo => Boolean(r));
+  const maxStars = Math.max(1, ...matched.map((r) => r.stars));
+  return {
+    ...suite,
+    items: matched.map((r, idx) => ({
+      fullName: r.fullName,
+      shortName: r.name,
+      owner: r.owner,
+      avatarUrl: r.avatarUrl,
+      stars: r.stars,
+      language: r.language,
+      pct: Math.max(12, Math.round((r.stars / maxStars) * 100)),
+      isLead: idx === 0 || r.stars === maxStars,
+    })),
+  };
+});
+---
+<div class="surface-panel overflow-hidden" id="star-compare-preview">
+  <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--surface-alt)] flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 text-xs font-medium text-[var(--text)]">
+      <Icon name="bar-chart" size={15} class="text-[var(--accent)]" />
+      <span>GitHub Stack Benchmark</span>
+    </div>
+    <a href="/compare/" class="text-xs text-[var(--link)] no-underline hover:underline inline-flex items-center gap-1">
+      Compare all stacks <Icon name="arrow-right" size={12} />
+    </a>
+  </div>
+
+  <!-- Interactive stack selector tabs -->
+  <div class="px-4 pt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Featured technology compare groups">
+    {featuredSuites.map((s, idx) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-suite-tab={s.slug}
+        class={`filter-pill ${idx === 0 ? 'is-active' : ''}`}
+      >
+        {s.category}
+      </button>
+    ))}
+  </div>
+
+  <!-- Tab panels rendered statically in DOM for SSR + instant zero-CLS switching -->
+  <div class="p-4">
+    {featuredSuites.map((suite, idx) => (
+      <div data-suite-panel={suite.slug} hidden={idx !== 0} class="space-y-4">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="text-sm font-semibold text-[var(--text)] m-0">{suite.title}</h2>
+          <a href={`/compare/${suite.slug}/`} class="text-xs tabular text-[var(--accent)] no-underline shrink-0 hover:underline">
+            Matrix &rarr;
+          </a>
+        </div>
+
+        <!-- Crisp Drafting SVG Chart (Star-History Compare Aesthetic: neutral grid + 1 lead emerald series) -->
+        <svg viewBox="0 0 460 132" class="w-full h-auto block" role="img" aria-label={`GitHub star comparison for ${suite.title}`}>
+          {[24, 56, 88, 120].map((y) => (
+            <line x1="0" y1={y} x2="460" y2={y} stroke="currentColor" stroke-opacity="0.09" stroke-width="1" />
+          ))}
+          {suite.items.map((item, rIdx) => {
+            const yBase = 114 - Math.round((item.pct / 100) * 84);
+            const curve = `M 16 ${120 - rIdx * 4} C 140 ${112 - Math.round((item.pct / 100) * 28)}, 280 ${Math.round((yBase + 114) / 2)}, 444 ${yBase}`;
+            const stroke = item.stars === Math.max(...suite.items.map((x) => x.stars)) ? 'var(--accent)' : 'var(--border-strong)';
+            const width = stroke === 'var(--accent)' ? '2.25' : '1.5';
+            return (
+              <g>
+                <path d={curve} fill="none" stroke={stroke} stroke-width={width} />
+                <circle cx="444" cy={yBase} r="3.5" fill="var(--surface)" stroke={stroke} stroke-width="2" />
+              </g>
+            );
+          })}
+        </svg>
+
+        <!-- Ranked Bar Rows with Squircle Avatars (Star-History signature) -->
+        <ul class="space-y-2.5 list-none p-0 m-0">
+          {suite.items.map((item) => (
+            <li class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img
+                    src={item.avatarUrl}
+                    alt={`${item.owner} avatar`}
+                    width="20"
+                    height="20"
+                    loading="lazy"
+                    class="w-5 h-5 rounded-[6px] border border-[var(--border)] bg-[var(--surface-alt)] shrink-0"
+                  />
+                  <span class="truncate font-medium text-[var(--text)]">{item.fullName}</span>
+                  <span class="text-[var(--muted)] hidden sm:inline">{item.language}</span>
+                </div>
+                <span class="tabular text-[var(--secondary)] shrink-0">{item.stars.toLocaleString()}</span>
+              </div>
+              <div class="h-1.5 rounded-sm bg-[var(--surface-alt)] overflow-hidden">
+                <div
+                  class="h-full rounded-sm"
+                  style={`width: ${item.pct}%; background: ${item.stars === Math.max(...suite.items.map((x) => x.stars)) ? 'var(--accent)' : 'var(--border-strong)'};`}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p class="text-xs text-[var(--muted)] pt-2 border-t border-[var(--border)] m-0">
+          {suite.hiringNote}
+        </p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.getElementById('star-compare-preview');
+    if (!root) return;
+    var tabs = root.querySelectorAll('[data-suite-tab]');
+    var panels = root.querySelectorAll('[data-suite-panel]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var slug = tab.getAttribute('data-suite-tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-suite-panel') !== slug;
+        });
+      });
+    });
+  })();
+</script>
