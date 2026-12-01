@@ -196,14 +196,14 @@ async function fetchText(url: string, timeoutMs = 12000): Promise<string | null>
 
 async function fetchRemotive(): Promise<NormalizedJob[]> {
   const urls = [
-    'https://remotive.com/api/remote-jobs?limit=60',
-    'https://remotive.com/api/remote-jobs?category=devops&limit=18',
-    'https://remotive.com/api/remote-jobs?category=data&limit=18',
-    'https://remotive.com/api/remote-jobs?category=qa&limit=15',
-    'https://remotive.com/api/remote-jobs?category=design&limit=15',
-    'https://remotive.com/api/remote-jobs?category=product&limit=15',
-    'https://remotive.com/api/remote-jobs?category=project-management&limit=20',
-    'https://remotive.com/api/remote-jobs?category=marketing&limit=15',
+    'https://remotive.com/api/remote-jobs',
+    'https://remotive.com/api/remote-jobs?category=software-dev',
+    'https://remotive.com/api/remote-jobs?category=devops',
+    'https://remotive.com/api/remote-jobs?category=data',
+    'https://remotive.com/api/remote-jobs?category=qa',
+    'https://remotive.com/api/remote-jobs?category=design',
+    'https://remotive.com/api/remote-jobs?category=product',
+    'https://remotive.com/api/remote-jobs?category=project-management',
   ];
   const pages = await Promise.all(urls.map((u) => fetchJson<{ jobs?: any[] }>(u)));
   const combined = pages.flatMap((p) => p?.jobs || []);
@@ -235,10 +235,11 @@ async function fetchRemotive(): Promise<NormalizedJob[]> {
 }
 
 async function fetchArbeitnow(): Promise<NormalizedJob[]> {
-  const pages = await Promise.all([1, 2, 3, 4, 5].map((p) => fetchJson<{ data?: any[] }>(`https://www.arbeitnow.com/api/job-board-api?page=${p}`)));
-  const rows = pages.flatMap((p) => p?.data || []);
+  const b1 = await Promise.all([1, 2, 3, 4, 5, 6].map((p) => fetchJson<{ data?: any[] }>(`https://www.arbeitnow.com/api/job-board-api?page=${p}`)));
+  const b2 = await Promise.all([7, 8, 9, 10, 11, 12].map((p) => fetchJson<{ data?: any[] }>(`https://www.arbeitnow.com/api/job-board-api?page=${p}`)));
+  const rows = [...b1, ...b2].flatMap((p) => p?.data || []);
   if (!rows.length) return [];
-  return rows.slice(0, 260).map((j, idx) => {
+  return rows.map((j, idx) => {
     const desc = stripHtml(j.description || '');
     const tags = Array.isArray(j.tags) ? j.tags : [];
     const field = classifyField(j.title, '', desc, tags);
@@ -269,9 +270,11 @@ async function fetchArbeitnow(): Promise<NormalizedJob[]> {
 }
 
 async function fetchHimalayas(): Promise<NormalizedJob[]> {
-  const data = await fetchJson<{ jobs?: any[] }>('https://himalayas.app/jobs/api?limit=50');
-  if (!data?.jobs) return [];
-  return data.jobs.map((j, idx) => {
+  const offsets = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180];
+  const pages = await Promise.all(offsets.map((o) => fetchJson<{ jobs?: any[] }>(`https://himalayas.app/jobs/api?limit=20&offset=${o}`)));
+  const rawJobs = pages.flatMap((d) => d?.jobs || []);
+  if (!rawJobs.length) return [];
+  return rawJobs.map((j, idx) => {
     const desc = stripHtml(j.description || j.excerpt || '');
     const cats = Array.isArray(j.categories) ? j.categories : [];
     const field = classifyField(j.title, cats.join(' '), desc);
@@ -310,9 +313,17 @@ async function fetchHimalayas(): Promise<NormalizedJob[]> {
 }
 
 async function fetchJobicy(): Promise<NormalizedJob[]> {
-  const data = await fetchJson<{ jobs?: any[] }>('https://jobicy.com/api/v2/remote-jobs?count=40');
-  if (!data?.jobs) return [];
-  return data.jobs.map((j) => {
+  const feeds = [
+    'https://jobicy.com/api/v2/remote-jobs?count=50',
+    'https://jobicy.com/api/v2/remote-jobs?count=50&tag=dev',
+    'https://jobicy.com/api/v2/remote-jobs?count=50&tag=data-science',
+    'https://jobicy.com/api/v2/remote-jobs?count=50&tag=devops',
+    'https://jobicy.com/api/v2/remote-jobs?count=50&tag=cybersecurity',
+  ];
+  const pages = await Promise.all(feeds.map((u) => fetchJson<{ jobs?: any[] }>(u)));
+  const combined = pages.flatMap((d) => d?.jobs || []);
+  if (!combined.length) return [];
+  return combined.map((j) => {
     const desc = stripHtml(j.jobDescription || j.jobExcerpt || '');
     const ind = Array.isArray(j.jobIndustry) ? j.jobIndustry.join(' ') : String(j.jobIndustry || '');
     const field = classifyField(j.jobTitle, ind, desc);
@@ -348,7 +359,7 @@ async function fetchRemoteOK(): Promise<NormalizedJob[]> {
   const data = await fetchJson<any[]>('https://remoteok.com/api');
   if (!Array.isArray(data)) return [];
   return data
-    .slice(1, 46)
+    .slice(1)
     .filter((j) => j && j.position && j.url)
     .map((j) => {
       const desc = stripHtml(j.description || '');
@@ -388,12 +399,16 @@ async function fetchWeWorkRemotely(): Promise<NormalizedJob[]> {
     'https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss',
     'https://weworkremotely.com/categories/remote-design-jobs.rss',
     'https://weworkremotely.com/categories/remote-programming-jobs.rss',
+    'https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss',
+    'https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss',
+    'https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss',
+    'https://weworkremotely.com/categories/remote-product-jobs.rss',
   ];
   const xmlList = await Promise.all(feeds.map((u) => fetchText(u, 10000)));
   const items: { block: string; feedIdx: number }[] = [];
   xmlList.forEach((xml, feedIdx) => {
     if (!xml) return;
-    for (const m of Array.from(xml.matchAll(/<item>([\s\S]*?)<\/item>/g)).slice(0, 35)) {
+    for (const m of Array.from(xml.matchAll(/<item>([\s\S]*?)<\/item>/g)).slice(0, 60)) {
       items.push({ block: m[1], feedIdx });
     }
   });
@@ -435,27 +450,50 @@ async function fetchWeWorkRemotely(): Promise<NormalizedJob[]> {
 
 async function fetchGreenhouseBoards(): Promise<NormalizedJob[]> {
   const boards = [
-    { slug: 'psiquantum', company: 'PsiQuantum', limit: 70, hints: ['Quantum', 'FPGA', 'ASIC', 'Firmware', 'Hardware'] },
-    { slug: 'proton', company: 'Proton', limit: 45, hints: ['Cryptography', 'Rust', 'C++', 'Security', 'Linux'] },
-    { slug: 'mongodb', company: 'MongoDB', limit: 80, hints: ['MongoDB', 'Database', 'Storage', 'C++', 'Go'] },
-    { slug: 'okta', company: 'Okta', limit: 70, hints: ['IAM', 'Identity', 'Security', 'GRC', 'Cloud'] },
-    { slug: 'canonical', company: 'Canonical', limit: 85, hints: ['Ubuntu', 'Linux', 'Kubernetes', 'Virtualization', 'Embedded'] },
-    { slug: 'gitlab', company: 'GitLab', limit: 80, hints: ['GitLab', 'DevSecOps', 'SRE', 'Ruby', 'Go'] },
-    { slug: 'grafanalabs', company: 'Grafana Labs', limit: 60, hints: ['Prometheus', 'OpenTelemetry', 'Grafana', 'SRE', 'Go'] },
-    { slug: 'cloudflare', company: 'Cloudflare', limit: 80, hints: ['Cloudflare', 'Workers', 'BGP', 'Rust', 'Zero Trust'] },
-    { slug: 'databricks', company: 'Databricks', limit: 80, hints: ['Spark', 'Delta Lake', 'Databricks', 'Python', 'SQL'] },
-    { slug: 'anthropic', company: 'Anthropic', limit: 65, hints: ['AI Safety', 'LLM', 'PyTorch', 'Python', 'Infrastructure'] },
-    { slug: 'scaleai', company: 'Scale AI', limit: 55, hints: ['AI', 'RLHF', 'Evals', 'Python', 'MLOps'] },
-    { slug: 'figma', company: 'Figma', limit: 50, hints: ['Design Systems', 'WebGL', 'C++', 'TypeScript', 'UI/UX'] },
-    { slug: 'vercel', company: 'Vercel', limit: 50, hints: ['Next.js', 'React', 'TypeScript', 'Edge', 'DX'] },
+    { slug: 'psiquantum', company: 'PsiQuantum', limit: 250, hints: ['Quantum', 'FPGA', 'ASIC', 'Firmware', 'Hardware'] },
+    { slug: 'proton', company: 'Proton', limit: 200, hints: ['Cryptography', 'Rust', 'C++', 'Security', 'Linux'] },
+    { slug: 'mongodb', company: 'MongoDB', limit: 260, hints: ['MongoDB', 'Database', 'Storage', 'C++', 'Go'] },
+    { slug: 'okta', company: 'Okta', limit: 250, hints: ['IAM', 'Identity', 'Security', 'GRC', 'Cloud'] },
+    { slug: 'canonical', company: 'Canonical', limit: 260, hints: ['Ubuntu', 'Linux', 'Kubernetes', 'Virtualization', 'Embedded'] },
+    { slug: 'gitlab', company: 'GitLab', limit: 260, hints: ['GitLab', 'DevSecOps', 'SRE', 'Ruby', 'Go'] },
+    { slug: 'grafanalabs', company: 'Grafana Labs', limit: 220, hints: ['Prometheus', 'OpenTelemetry', 'Grafana', 'SRE', 'Go'] },
+    { slug: 'cloudflare', company: 'Cloudflare', limit: 280, hints: ['Cloudflare', 'Workers', 'BGP', 'Rust', 'Zero Trust'] },
+    { slug: 'databricks', company: 'Databricks', limit: 300, hints: ['Spark', 'Delta Lake', 'Databricks', 'Python', 'SQL'] },
+    { slug: 'anthropic', company: 'Anthropic', limit: 250, hints: ['AI Safety', 'LLM', 'PyTorch', 'Python', 'Infrastructure'] },
+    { slug: 'scaleai', company: 'Scale AI', limit: 200, hints: ['AI', 'RLHF', 'Evals', 'Python', 'MLOps'] },
+    { slug: 'figma', company: 'Figma', limit: 200, hints: ['Design Systems', 'WebGL', 'C++', 'TypeScript', 'UI/UX'] },
+    { slug: 'vercel', company: 'Vercel', limit: 150, hints: ['Next.js', 'React', 'TypeScript', 'Edge', 'DX'] },
+    { slug: 'stripe', company: 'Stripe', limit: 420, hints: ['Payments', 'Ruby', 'Go', 'Distributed Systems', 'Security'] },
+    { slug: 'datadog', company: 'Datadog', limit: 320, hints: ['Observability', 'Go', 'Python', 'Kubernetes', 'APM'] },
+    { slug: 'zscaler', company: 'Zscaler', limit: 320, hints: ['Zero Trust', 'Cloud Security', 'SASE', 'Linux', 'Networking'] },
+    { slug: 'elastic', company: 'Elastic', limit: 280, hints: ['Elasticsearch', 'Search', 'Go', 'Java', 'Observability'] },
+    { slug: 'waymo', company: 'Waymo', limit: 280, hints: ['Autonomous Systems', 'C++', 'Robotics', 'ML', 'Embedded'] },
+    { slug: 'coreweave', company: 'CoreWeave', limit: 260, hints: ['GPU Cloud', 'Kubernetes', 'InfiniBand', 'SRE', 'Linux'] },
+    { slug: 'brex', company: 'Brex', limit: 240, hints: ['Kotlin', 'Elixir', 'TypeScript', 'FinTech', 'Data'] },
+    { slug: 'roblox', company: 'Roblox', limit: 240, hints: ['Game Engine', 'C++', 'Lua', 'Infrastructure', 'Security'] },
+    { slug: 'coinbase', company: 'Coinbase', limit: 240, hints: ['Blockchain', 'Go', 'React Native', 'Security', 'Wallet'] },
+    { slug: 'airbnb', company: 'Airbnb', limit: 200, hints: ['Java', 'React', 'Data Platform', 'ML', 'Cloud'] },
+    { slug: 'pinterest', company: 'Pinterest', limit: 180, hints: ['Recommendations', 'ML', 'Python', 'Java', 'Data'] },
+    { slug: 'reddit', company: 'Reddit', limit: 180, hints: ['Go', 'Python', 'Kubernetes', 'Ads ML', 'Android'] },
+    { slug: 'twilio', company: 'Twilio', limit: 150, hints: ['APIs', 'VoIP', 'Telecom', 'Java', 'Cloud'] },
+    { slug: 'instacart', company: 'Instacart', limit: 140, hints: ['ML', 'Python', 'React', 'Logistics Tech', 'Data'] },
+    { slug: 'chime', company: 'Chime', limit: 120, hints: ['Ruby', 'Go', 'AWS', 'Mobile', 'Security'] },
+    { slug: 'duolingo', company: 'Duolingo', limit: 100, hints: ['iOS', 'Android', 'AI', 'Python', 'Product Design'] },
+    { slug: 'dropbox', company: 'Dropbox', limit: 100, hints: ['Storage', 'Rust', 'Python', 'Distributed Systems', 'ML'] },
+    { slug: 'discord', company: 'Discord', limit: 80, hints: ['Rust', 'Elixir', 'React', 'WebRTC', 'Infrastructure'] },
   ];
 
-  const responses = await Promise.all(
-    boards.map(async (b) => {
-      const data = await fetchJson<{ jobs?: any[] }>(`https://boards-api.greenhouse.io/v1/boards/${b.slug}/jobs`, 10000);
-      return { b, list: data?.jobs || [] };
-    })
-  );
+  const responses: { b: (typeof boards)[number]; list: any[] }[] = [];
+  for (let i = 0; i < boards.length; i += 10) {
+    const chunk = boards.slice(i, i + 10);
+    const batch = await Promise.all(
+      chunk.map(async (b) => {
+        const data = await fetchJson<{ jobs?: any[] }>(`https://boards-api.greenhouse.io/v1/boards/${b.slug}/jobs`, 10000);
+        return { b, list: data?.jobs || [] };
+      })
+    );
+    responses.push(...batch);
+  }
 
   const jobs: NormalizedJob[] = [];
   for (const { b, list } of responses) {
@@ -505,8 +543,18 @@ async function fetchGreenhouseBoards(): Promise<NormalizedJob[]> {
 
 async function fetchAshbyBoards(): Promise<NormalizedJob[]> {
   const boards = [
-    { slug: 'linear', company: 'Linear', limit: 30, hints: ['TypeScript', 'React', 'Product', 'Design', 'Sync Engine'] },
-    { slug: 'ramp', company: 'Ramp', limit: 55, hints: ['Python', 'TypeScript', 'FinTech', 'Security', 'Data'] },
+    { slug: 'openai', company: 'OpenAI', limit: 450, hints: ['LLM', 'PyTorch', 'Distributed Systems', 'AI Safety', 'Research'] },
+    { slug: 'harvey', company: 'Harvey', limit: 250, hints: ['AI Agents', 'TypeScript', 'Python', 'LLM', 'Security'] },
+    { slug: 'notion', company: 'Notion', limit: 180, hints: ['TypeScript', 'React', 'Kotlin', 'AI', 'Infrastructure'] },
+    { slug: 'perplexity', company: 'Perplexity', limit: 160, hints: ['Search', 'LLM', 'Python', 'Distributed Systems', 'ML'] },
+    { slug: 'cohere', company: 'Cohere', limit: 140, hints: ['NLP', 'LLM', 'PyTorch', 'Kubernetes', 'Enterprise AI'] },
+    { slug: 'elevenlabs', company: 'ElevenLabs', limit: 130, hints: ['Audio AI', 'Speech', 'PyTorch', 'Python', 'TypeScript'] },
+    { slug: 'supabase', company: 'Supabase', limit: 100, hints: ['PostgreSQL', 'TypeScript', 'Elixir', 'Go', 'Database'] },
+    { slug: 'vanta', company: 'Vanta', limit: 80, hints: ['GRC', 'Security Compliance', 'TypeScript', 'GraphQL', 'AWS'] },
+    { slug: 'modal', company: 'Modal', limit: 80, hints: ['Serverless GPU', 'Rust', 'Python', 'Containers', 'MLOps'] },
+    { slug: 'render', company: 'Render', limit: 60, hints: ['Cloud Platform', 'Go', 'Kubernetes', 'Postgres', 'SRE'] },
+    { slug: 'linear', company: 'Linear', limit: 60, hints: ['TypeScript', 'React', 'Product', 'Design', 'Sync Engine'] },
+    { slug: 'ramp', company: 'Ramp', limit: 100, hints: ['Python', 'TypeScript', 'FinTech', 'Security', 'Data'] },
   ];
   const responses = await Promise.all(
     boards.map(async (b) => {
@@ -547,6 +595,64 @@ async function fetchAshbyBoards(): Promise<NormalizedJob[]> {
         source: `${b.company} Careers`,
         applyUrl,
         publishedAt: j.publishedAt ? new Date(j.publishedAt).toISOString() : new Date().toISOString(),
+      });
+      added++;
+    }
+  }
+  return jobs;
+}
+
+async function fetchLeverBoards(): Promise<NormalizedJob[]> {
+  const boards = [
+    { slug: 'palantir', company: 'Palantir', limit: 280, hints: ['Foundry', 'Forward Deployed', 'Java', 'TypeScript', 'Security'] },
+    { slug: 'spotify', company: 'Spotify', limit: 150, hints: ['Java', 'Python', 'Data Engineering', 'Backend', 'ML'] },
+  ];
+  const responses = await Promise.all(
+    boards.map(async (b) => {
+      const data = await fetchJson<any[]>(`https://api.lever.co/v0/postings/${b.slug}?mode=json`, 10000);
+      return { b, list: Array.isArray(data) ? data : [] };
+    })
+  );
+
+  const jobs: NormalizedJob[] = [];
+  for (const { b, list } of responses) {
+    let added = 0;
+    for (const j of list) {
+      if (added >= b.limit) break;
+      const title = stripHtml(j.text || '');
+      const applyUrl = String(j.hostedUrl || j.applyUrl || '').trim();
+      if (!title || !applyUrl.startsWith('http')) continue;
+      if (NON_IT_TITLE_RE.test(title) || !IT_TITLE_SIGNAL_RE.test(title)) continue;
+
+      const locName = stripHtml(j.categories?.location || 'Global / Hybrid') || 'Global / Hybrid';
+      const dept = stripHtml(`${j.categories?.department || ''} ${j.categories?.team || ''}`);
+      const field = classifyField(title, dept, stripHtml(j.descriptionPlain || ''), b.hints);
+      const region = classifyRegion(locName);
+      const wp = String(j.workplaceType || '').toLowerCase();
+      const workMode: 'Remote' | 'Hybrid' | 'Onsite' = wp === 'remote' || /remote/i.test(locName)
+        ? 'Remote'
+        : wp === 'hybrid' || /hybrid/i.test(locName)
+          ? 'Hybrid'
+          : 'Onsite';
+
+      jobs.push({
+        id: `lev-${b.slug}-${String(j.id || added).slice(0, 14)}`,
+        slug: `${slugify(title).slice(0, 42)}-${slugify(b.company).slice(0, 16)}-lev${added}`,
+        title,
+        company: b.company,
+        fieldSlug: field.slug,
+        fieldName: field.name,
+        regionSlug: region.slug,
+        location: locName,
+        workMode,
+        employmentType: stripHtml(j.categories?.commitment || 'Full-Time') || 'Full-Time',
+        seniority: inferSeniority(title),
+        salary: 'Direct Employer Band',
+        skills: extractSkills(`${title} ${dept} ${stripHtml(j.descriptionPlain || '').slice(0, 350)}`, b.hints),
+        excerpt: `${field.summary.split('.')[0]}. Direct engineering & product opening at ${b.company}.`.slice(0, 190),
+        source: `${b.company} Careers`,
+        applyUrl,
+        publishedAt: j.createdAt ? new Date(j.createdAt).toISOString() : new Date().toISOString(),
       });
       added++;
     }
@@ -595,10 +701,14 @@ async function fetchHackerNewsHiring(): Promise<NormalizedJob[]> {
   const threadId = user?.submitted?.[0];
   if (!threadId) return [];
   const thread = await fetchJson<{ kids?: number[] }>(`https://hacker-news.firebaseio.com/v0/item/${threadId}.json`, 8000);
-  const kidIds = (thread?.kids || []).slice(0, 28);
-  const comments = await Promise.all(
-    kidIds.map((id) => fetchJson<{ id?: number; text?: string; time?: number }>(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, 6000))
-  );
+  const kidIds = (thread?.kids || []).slice(0, 90);
+  const comments: ({ id?: number; text?: string; time?: number } | null)[] = [];
+  for (let i = 0; i < kidIds.length; i += 30) {
+    const chunk = await Promise.all(
+      kidIds.slice(i, i + 30).map((id) => fetchJson<{ id?: number; text?: string; time?: number }>(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, 6000))
+    );
+    comments.push(...chunk);
+  }
 
   const jobs: NormalizedJob[] = [];
   for (const c of comments) {
@@ -641,14 +751,16 @@ async function fetchHackerNewsHiring(): Promise<NormalizedJob[]> {
 async function fetchGitHubJobs(): Promise<NormalizedJob[]> {
   const sources = [
     { url: 'https://raw.githubusercontent.com/speedyapply/2027-AI-College-Jobs/main/NEW_GRAD_INTL.md', tag: 'AI & ML New Grad Intl' },
+    { url: 'https://raw.githubusercontent.com/speedyapply/2027-AI-College-Jobs/main/README.md', tag: 'AI & ML Engineering' },
     { url: 'https://raw.githubusercontent.com/speedyapply/2027-SWE-College-Jobs/main/NEW_GRAD_INTL.md', tag: 'SWE New Grad Intl' },
+    { url: 'https://raw.githubusercontent.com/speedyapply/2027-SWE-College-Jobs/main/README.md', tag: 'Software Engineering' },
   ];
   const jobs: NormalizedJob[] = [];
   for (const src of sources) {
     const md = await fetchText(src.url);
     if (!md) continue;
     const rows = md.split('\n').filter((line) => line.startsWith('|') && line.includes('http'));
-    for (const row of rows.slice(0, 22)) {
+    for (const row of rows.slice(0, 120)) {
       const cols = row.split('|').map((c) => c.trim()).filter(Boolean);
       if (cols.length < 4 || cols[0].includes('Company')) continue;
       const company = stripHtml(cols[0]);
@@ -902,7 +1014,7 @@ function cleanCsvSkills(rawSkills: string, title: string): string[] {
 async function fetchWorkingNomads(): Promise<NormalizedJob[]> {
   const items = await fetchJson<any[]>('https://www.workingnomads.com/api/exposed_jobs/');
   if (!Array.isArray(items)) return [];
-  return items.slice(0, 45).map((j, idx) => {
+  return items.map((j, idx) => {
     const desc = stripHtml(j.description || '');
     const tags = String(j.tags || '').split(',').map((s) => s.trim()).filter(Boolean);
     const field = classifyField(j.title || '', j.category_name || '', desc, tags);
@@ -1152,13 +1264,17 @@ function dedupeAndBalanceJobs(allJobs: NormalizedJob[]): {
   }[];
 } {
   const seen = new Set<string>();
+  const seenUrls = new Set<string>();
   const usedSlugs = new Set<string>();
   const unique: NormalizedJob[] = [];
 
   for (const job of allJobs) {
     if (!job.title || !job.applyUrl || !isRelevantItJob(job)) continue;
-    const key = `${job.title.toLowerCase().slice(0, 48)}::${job.company.toLowerCase().slice(0, 28)}`;
+    const normUrl = job.applyUrl.split('#')[0].split('?')[0].toLowerCase().replace(/\/+$/, '');
+    if (seenUrls.has(normUrl)) continue;
+    const key = `${job.title.toLowerCase().slice(0, 48)}::${job.company.toLowerCase().slice(0, 28)}::${job.regionSlug}`;
     if (seen.has(key)) continue;
+    seenUrls.add(normUrl);
     seen.add(key);
 
     let safeSlug = job.slug || slugify(`${job.title}-${job.company}`);
@@ -1265,7 +1381,7 @@ async function main() {
   await mkdir(PUBLIC_API_DIR, { recursive: true });
 
   console.log('Syncing global IT job APIs, ATS boards, CSV archives & GitHub repositories...');
-  const [remotive, arbeitnow, himalayas, jobicy, remoteok, wwr, wnJobs, ghJobs, ghBoards, ashbyBoards, landingJobs, hnJobs, csvJobs, repos, companies] = await Promise.all([
+  const [remotive, arbeitnow, himalayas, jobicy, remoteok, wwr, wnJobs, ghJobs, ghBoards, ashbyBoards, leverBoards, landingJobs, hnJobs, csvJobs, repos, companies] = await Promise.all([
     fetchRemotive(),
     fetchArbeitnow(),
     fetchHimalayas(),
@@ -1276,6 +1392,7 @@ async function main() {
     fetchGitHubJobs(),
     fetchGreenhouseBoards(),
     fetchAshbyBoards(),
+    fetchLeverBoards(),
     fetchLandingJobs(),
     fetchHackerNewsHiring(),
     fetchCsvArchiveJobs(),
@@ -1287,6 +1404,7 @@ async function main() {
     ...csvJobs,
     ...ghBoards,
     ...ashbyBoards,
+    ...leverBoards,
     ...landingJobs,
     ...hnJobs,
     ...himalayas,

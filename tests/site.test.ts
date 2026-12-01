@@ -24,9 +24,9 @@ describe('ApexSofteck Jobs Data & Taxonomy Integrity', () => {
     expect(CERTIFICATION_TRACKS.length).toBeGreaterThanOrEqual(6);
   });
 
-  test('synced live IT jobs + CSV catalog contains valid multi-source jobs with zero HTML excerpts', () => {
+  test('synced live IT jobs + CSV catalog contains >= 10,000 multi-source jobs with zero HTML excerpts', () => {
     const publicCatalog = JSON.parse(readFileSync(path.join(ROOT, 'public/api/jobs.json'), 'utf8'));
-    expect(publicCatalog.jobs.length).toBeGreaterThan(1500);
+    expect(publicCatalog.jobs.length).toBeGreaterThanOrEqual(10000);
     expect(jobsBundle.jobs.length).toBeGreaterThanOrEqual(300);
     const slugs = new Set<string>();
     for (const job of jobsBundle.jobs) {
@@ -114,7 +114,11 @@ describe('Built Static Dist Verification', () => {
     expect(html).toContain('__initPartnerTags');
     expect(html).toContain('SearchAction');
     expect(html).toContain('<main id="main-content"');
-    expect(html).toContain('Figtree');
+    expect(html).toContain('figtree:400,500,600');
+    expect(html).toContain('fonts.bunny.net');
+    expect(html).not.toContain('fonts.googleapis.com');
+    expect(html).not.toContain('fonts.gstatic.com');
+    expect(html).not.toContain('JetBrains Mono');
     expect(html).toContain('star-compare-preview');
     expect(html).not.toContain('surface-card');
     expect(html).not.toContain('font-extrabold');

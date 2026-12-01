@@ -53,7 +53,7 @@ ErrorDocument 404 /404/index.html
     Header set Cache-Control "public, max-age=600, must-revalidate"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self';"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https: blob:; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; font-src 'self' data: https://fonts.bunny.net; img-src 'self' data: https: blob:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self';"
   </FilesMatch>
 
   Header always set X-Content-Type-Options "nosniff"
