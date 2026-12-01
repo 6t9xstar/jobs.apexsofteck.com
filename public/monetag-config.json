@@ -2,8 +2,9 @@
   "enabled": true,
   "domain": "jobs.apexsofteck.com",
   "metaVerificationToken": "",
-  "multitagZoneId": "",
-  "multitagDomain": "nap5k.com",
+  "multitagZoneId": "318786",
+  "multitagDomain": "quge5.com",
+  "multitagScriptUrl": "https://quge5.com/88/tag.min.js",
   "pushZoneId": "12397855",
   "pushDomain": "3nbf4.com",
   "inPagePushZoneId": "",
@@ -11,5 +12,5 @@
   "vignetteZoneId": "",
   "vignetteDomain": "al5sm.com",
   "directLinkUrl": "",
-  "notes": "Verified Monetag Push Service Worker zone 12397855 (3nbf4.com) configured for jobs.apexsofteck.com. Add MultiTag/In-Page/Vignette zone IDs via env vars or /admin/."
+  "notes": "Verified Monetag MultiTag (zone 318786 at quge5.com/88/tag.min.js) and Push SW (zone 12397855 at 3nbf4.com) active for jobs.apexsofteck.com."
 }

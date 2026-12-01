@@ -35,8 +35,8 @@ jobs:
         env:
           MONETAG_ENABLED: ${{ secrets.MONETAG_ENABLED || 'true' }}
           MONETAG_META_TOKEN: ${{ secrets.MONETAG_META_TOKEN || '' }}
-          MONETAG_MULTITAG_ZONE: ${{ secrets.MONETAG_MULTITAG_ZONE || '' }}
-          MONETAG_PUSH_ZONE: ${{ secrets.MONETAG_PUSH_ZONE || '' }}
+          MONETAG_MULTITAG_ZONE: ${{ secrets.MONETAG_MULTITAG_ZONE || '318786' }}
+          MONETAG_PUSH_ZONE: ${{ secrets.MONETAG_PUSH_ZONE || '12397855' }}
           MONETAG_INPAGE_ZONE: ${{ secrets.MONETAG_INPAGE_ZONE || '' }}
           MONETAG_VIGNETTE_ZONE: ${{ secrets.MONETAG_VIGNETTE_ZONE || '' }}
           MONETAG_DIRECT_LINK: ${{ secrets.MONETAG_DIRECT_LINK || '' }}

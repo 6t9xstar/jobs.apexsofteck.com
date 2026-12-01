@@ -383,11 +383,21 @@ async function fetchRemoteOK(): Promise<NormalizedJob[]> {
 }
 
 async function fetchWeWorkRemotely(): Promise<NormalizedJob[]> {
-  const xml = await fetchText('https://weworkremotely.com/remote-jobs.rss');
-  if (!xml) return [];
-  const items = Array.from(xml.matchAll(/<item>([\s\S]*?)<\/item>/g)).slice(0, 35);
-  return items.map((m, idx) => {
-    const block = m[1];
+  const feeds = [
+    'https://weworkremotely.com/remote-jobs.rss',
+    'https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss',
+    'https://weworkremotely.com/categories/remote-design-jobs.rss',
+    'https://weworkremotely.com/categories/remote-programming-jobs.rss',
+  ];
+  const xmlList = await Promise.all(feeds.map((u) => fetchText(u, 10000)));
+  const items: { block: string; feedIdx: number }[] = [];
+  xmlList.forEach((xml, feedIdx) => {
+    if (!xml) return;
+    for (const m of Array.from(xml.matchAll(/<item>([\s\S]*?)<\/item>/g)).slice(0, 35)) {
+      items.push({ block: m[1], feedIdx });
+    }
+  });
+  return items.map(({ block }, idx) => {
     const tag = (name: string) => {
       const r = block.match(new RegExp(`<${name}[^>]*><!\\[CDATA\\[([\\s\\S]*?)\\]\\]><\\/${name}>|<${name}[^>]*>([\\s\\S]*?)<\\/${name}>`, 'i'));
       return stripHtml((r?.[1] ?? r?.[2] ?? '').trim());
@@ -410,7 +420,7 @@ async function fetchWeWorkRemotely(): Promise<NormalizedJob[]> {
       fieldName: field.name,
       regionSlug: region.slug,
       location: regionText || 'Anywhere',
-      workMode: 'Remote',
+      workMode: 'Remote' as const,
       employmentType: tag('type') || 'Full-Time',
       seniority: inferSeniority(rolePart || rawTitle),
       salary: 'Remote Package',
@@ -421,6 +431,211 @@ async function fetchWeWorkRemotely(): Promise<NormalizedJob[]> {
       publishedAt: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
     };
   }).filter((j) => j.title && j.applyUrl);
+}
+
+async function fetchGreenhouseBoards(): Promise<NormalizedJob[]> {
+  const boards = [
+    { slug: 'psiquantum', company: 'PsiQuantum', limit: 70, hints: ['Quantum', 'FPGA', 'ASIC', 'Firmware', 'Hardware'] },
+    { slug: 'proton', company: 'Proton', limit: 45, hints: ['Cryptography', 'Rust', 'C++', 'Security', 'Linux'] },
+    { slug: 'mongodb', company: 'MongoDB', limit: 80, hints: ['MongoDB', 'Database', 'Storage', 'C++', 'Go'] },
+    { slug: 'okta', company: 'Okta', limit: 70, hints: ['IAM', 'Identity', 'Security', 'GRC', 'Cloud'] },
+    { slug: 'canonical', company: 'Canonical', limit: 85, hints: ['Ubuntu', 'Linux', 'Kubernetes', 'Virtualization', 'Embedded'] },
+    { slug: 'gitlab', company: 'GitLab', limit: 80, hints: ['GitLab', 'DevSecOps', 'SRE', 'Ruby', 'Go'] },
+    { slug: 'grafanalabs', company: 'Grafana Labs', limit: 60, hints: ['Prometheus', 'OpenTelemetry', 'Grafana', 'SRE', 'Go'] },
+    { slug: 'cloudflare', company: 'Cloudflare', limit: 80, hints: ['Cloudflare', 'Workers', 'BGP', 'Rust', 'Zero Trust'] },
+    { slug: 'databricks', company: 'Databricks', limit: 80, hints: ['Spark', 'Delta Lake', 'Databricks', 'Python', 'SQL'] },
+    { slug: 'anthropic', company: 'Anthropic', limit: 65, hints: ['AI Safety', 'LLM', 'PyTorch', 'Python', 'Infrastructure'] },
+    { slug: 'scaleai', company: 'Scale AI', limit: 55, hints: ['AI', 'RLHF', 'Evals', 'Python', 'MLOps'] },
+    { slug: 'figma', company: 'Figma', limit: 50, hints: ['Design Systems', 'WebGL', 'C++', 'TypeScript', 'UI/UX'] },
+    { slug: 'vercel', company: 'Vercel', limit: 50, hints: ['Next.js', 'React', 'TypeScript', 'Edge', 'DX'] },
+  ];
+
+  const responses = await Promise.all(
+    boards.map(async (b) => {
+      const data = await fetchJson<{ jobs?: any[] }>(`https://boards-api.greenhouse.io/v1/boards/${b.slug}/jobs`, 10000);
+      return { b, list: data?.jobs || [] };
+    })
+  );
+
+  const jobs: NormalizedJob[] = [];
+  for (const { b, list } of responses) {
+    let added = 0;
+    for (const j of list) {
+      if (added >= b.limit) break;
+      const title = stripHtml(j.title || '');
+      const applyUrl = String(j.absolute_url || '').trim();
+      if (!title || !applyUrl.startsWith('http')) continue;
+      if (NON_IT_TITLE_RE.test(title) || !IT_TITLE_SIGNAL_RE.test(title)) continue;
+
+      const locName = stripHtml(j.location?.name || 'Global Remote') || 'Global Remote';
+      const deptNames = Array.isArray(j.departments) ? j.departments.map((d: any) => d.name).join(' ') : '';
+      const field = classifyField(title, `${deptNames} ${b.hints.join(' ')}`, locName, b.hints);
+      const region = classifyRegion(locName);
+      const workMode: 'Remote' | 'Hybrid' | 'Onsite' = /remote|anywhere|worldwide/i.test(locName)
+        ? 'Remote'
+        : /hybrid/i.test(locName)
+          ? 'Hybrid'
+          : 'Onsite';
+
+      jobs.push({
+        id: `ghb-${b.slug}-${j.id}`,
+        slug: `${slugify(title).slice(0, 42)}-${slugify(b.company).slice(0, 16)}-ghb${j.id}`,
+        title,
+        company: b.company,
+        fieldSlug: field.slug,
+        fieldName: field.name,
+        regionSlug: region.slug,
+        location: locName,
+        workMode,
+        employmentType: 'Full-Time',
+        seniority: inferSeniority(title),
+        salary: 'Direct Employer Band',
+        skills: extractSkills(`${title} ${deptNames} ${b.hints.join(' ')}`, b.hints),
+        excerpt: `${field.summary.split('.')[0]}. Direct career opening at ${b.company}${deptNames ? ` (${deptNames})` : ''}.`.slice(0, 190),
+        source: `${b.company} Careers`,
+        applyUrl,
+        publishedAt: j.updated_at ? new Date(j.updated_at).toISOString() : new Date().toISOString(),
+        visaFriendly: /visa|relocation|sponsor|europe|uk|canada/i.test(locName),
+      });
+      added++;
+    }
+  }
+  return jobs;
+}
+
+async function fetchAshbyBoards(): Promise<NormalizedJob[]> {
+  const boards = [
+    { slug: 'linear', company: 'Linear', limit: 30, hints: ['TypeScript', 'React', 'Product', 'Design', 'Sync Engine'] },
+    { slug: 'ramp', company: 'Ramp', limit: 55, hints: ['Python', 'TypeScript', 'FinTech', 'Security', 'Data'] },
+  ];
+  const responses = await Promise.all(
+    boards.map(async (b) => {
+      const data = await fetchJson<{ jobs?: any[] }>(`https://api.ashbyhq.com/posting-api/job-board/${b.slug}`, 10000);
+      return { b, list: data?.jobs || [] };
+    })
+  );
+
+  const jobs: NormalizedJob[] = [];
+  for (const { b, list } of responses) {
+    let added = 0;
+    for (const j of list) {
+      if (added >= b.limit) break;
+      const title = stripHtml(j.title || '');
+      const applyUrl = String(j.jobUrl || j.applyUrl || '').trim();
+      if (!title || !applyUrl.startsWith('http')) continue;
+      if (NON_IT_TITLE_RE.test(title) || !IT_TITLE_SIGNAL_RE.test(title)) continue;
+
+      const locName = stripHtml(j.location || 'Remote') || 'Remote';
+      const dept = stripHtml(j.department || j.team || '');
+      const field = classifyField(title, dept, j.descriptionPlain || '', b.hints);
+      const region = classifyRegion(locName);
+      jobs.push({
+        id: `ash-${b.slug}-${String(j.id || added).slice(0, 12)}`,
+        slug: `${slugify(title).slice(0, 42)}-${slugify(b.company).slice(0, 16)}-ash${added}`,
+        title,
+        company: b.company,
+        fieldSlug: field.slug,
+        fieldName: field.name,
+        regionSlug: region.slug,
+        location: locName,
+        workMode: j.isRemote ? 'Remote' : /hybrid/i.test(locName) ? 'Hybrid' : 'Onsite',
+        employmentType: j.employmentType || 'Full-Time',
+        seniority: inferSeniority(title),
+        salary: 'Direct Employer Band',
+        skills: extractSkills(`${title} ${dept} ${j.descriptionPlain || ''}`, b.hints),
+        excerpt: `${field.summary.split('.')[0]}. Direct opening at ${b.company}.`.slice(0, 190),
+        source: `${b.company} Careers`,
+        applyUrl,
+        publishedAt: j.publishedAt ? new Date(j.publishedAt).toISOString() : new Date().toISOString(),
+      });
+      added++;
+    }
+  }
+  return jobs;
+}
+
+async function fetchLandingJobs(): Promise<NormalizedJob[]> {
+  const list = await fetchJson<any[]>('https://landing.jobs/api/v1/jobs', 9000);
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 45).map((j) => {
+    const title = stripHtml(j.title || '');
+    const company = stripHtml(j.company_name || `Employer #${j.company_id || ''}` || 'EU Tech Team');
+    const tags = Array.isArray(j.tags) ? j.tags : [];
+    const locObj = Array.isArray(j.locations) && j.locations[0] ? `${j.locations[0].city || ''}, ${j.locations[0].country_code || 'EU'}` : 'Europe / Remote';
+    const field = classifyField(title, j.role_description || '', stripHtml(j.main_requirements || ''), tags);
+    const region = classifyRegion(locObj);
+    const sal = j.gross_salary_low && j.gross_salary_high
+      ? `${j.currency_code || 'EUR'} ${Math.round(j.gross_salary_low / 1000)}k – ${Math.round(j.gross_salary_high / 1000)}k/yr`
+      : 'Market Rate (EU)';
+    return {
+      id: `lj-${j.id}`,
+      slug: `${slugify(title).slice(0, 42)}-${slugify(company).slice(0, 16)}-lj${j.id}`,
+      title,
+      company,
+      fieldSlug: field.slug,
+      fieldName: field.name,
+      regionSlug: region.slug === 'worldwide' && !j.remote ? 'europe' : region.slug,
+      location: locObj.replace(/^,\s*/, ''),
+      workMode: j.remote ? ('Remote' as const) : ('Hybrid' as const),
+      employmentType: 'Full-Time',
+      seniority: inferSeniority(title),
+      salary: sal,
+      skills: extractSkills(`${title} ${tags.join(' ')}`, tags),
+      excerpt: stripHtml(j.role_description || j.main_requirements || '').slice(0, 190),
+      source: 'Landing.jobs',
+      applyUrl: j.url || 'https://landing.jobs/jobs',
+      publishedAt: j.published_at || new Date().toISOString(),
+      visaFriendly: true,
+    };
+  }).filter((j) => j.title && j.applyUrl.startsWith('http'));
+}
+
+async function fetchHackerNewsHiring(): Promise<NormalizedJob[]> {
+  const user = await fetchJson<{ submitted?: number[] }>('https://hacker-news.firebaseio.com/v0/user/whoishiring.json', 8000);
+  const threadId = user?.submitted?.[0];
+  if (!threadId) return [];
+  const thread = await fetchJson<{ kids?: number[] }>(`https://hacker-news.firebaseio.com/v0/item/${threadId}.json`, 8000);
+  const kidIds = (thread?.kids || []).slice(0, 28);
+  const comments = await Promise.all(
+    kidIds.map((id) => fetchJson<{ id?: number; text?: string; time?: number }>(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, 6000))
+  );
+
+  const jobs: NormalizedJob[] = [];
+  for (const c of comments) {
+    if (!c?.text) continue;
+    const rawHtml = c.text;
+    const plain = stripHtml(rawHtml);
+    const firstLine = plain.split(/\n|\r|\s{2,}/)[0] || '';
+    const segments = firstLine.split('|').map((s) => s.trim()).filter(Boolean);
+    if (segments.length < 2) continue;
+    const company = segments[0].slice(0, 40);
+    const title = segments.find((s) => IT_TITLE_SIGNAL_RE.test(s)) || segments[1] || 'Software Engineer';
+    const locHint = segments.find((s) => /remote|usa|europe|sf|nyc|london|berlin|global|onsite|hybrid/i.test(s)) || 'Remote / Hybrid';
+    const urlMatch = rawHtml.match(/href="(https?:\/\/[^"]+)"/i);
+    const applyUrl = urlMatch?.[1] || `https://news.ycombinator.com/item?id=${c.id}`;
+    const field = classifyField(title, '', plain);
+    const region = classifyRegion(locHint);
+    jobs.push({
+      id: `hn-${c.id}`,
+      slug: `${slugify(title).slice(0, 40)}-${slugify(company).slice(0, 18)}-hn${c.id}`,
+      title: title.slice(0, 72),
+      company,
+      fieldSlug: field.slug,
+      fieldName: field.name,
+      regionSlug: region.slug,
+      location: locHint.slice(0, 40),
+      workMode: /remote/i.test(locHint) ? 'Remote' : /hybrid/i.test(locHint) ? 'Hybrid' : 'Onsite',
+      employmentType: 'Full-Time',
+      seniority: inferSeniority(title),
+      salary: 'Startup Equity + Cash',
+      skills: extractSkills(plain),
+      excerpt: plain.slice(0, 190),
+      source: 'HackerNews',
+      applyUrl,
+      publishedAt: c.time ? new Date(c.time * 1000).toISOString() : new Date().toISOString(),
+    });
+  }
+  return jobs;
 }
 
 async function fetchGitHubJobs(): Promise<NormalizedJob[]> {
@@ -561,7 +776,7 @@ async function fetchRemoteCompanies(): Promise<RemoteCompany[]> {
   return companies.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-const NON_IT_TITLE_RE = /\b(account executive|account manager|sales manager|sales representative|inside sales|business development|patient care|patient success|commercial counsel|legal counsel|paralegal|bookkeeper|accountant|payroll|nurse|therapist|recruiter|talent acquisition|talent operations|copywriter|social media|executive assistant|office assistant|operations assistant|customer service representative|appointment setter|telemarketer|logistics analyst)\b/i;
+const NON_IT_TITLE_RE = /\b(account executive|account manager|sales manager|sales representative|sales development|business development|patient care|patient success|commercial counsel|legal counsel|corporate counsel|paralegal|bookkeeper|accountant|payroll|tax |nurse|therapist|recruiter|talent acquisition|talent operations|copywriter|social media|executive assistant|office assistant|office manager|operations assistant|facilities|receptionist|billing|customer service representative|appointment setter|telemarketer|logistics analyst)\b/i;
 const IT_TITLE_SIGNAL_RE = /\b(engineer|developer|programmer|architect|devops|sre|security|cyber|appsec|infosec|pentest|soc\b|threat intelligence|forensic|malware|cryptograph|sysadmin|network|linux|database|dba|data scientist|data engineer|data analyst|data architect|big data|etl\b|analytics engineer|business intelligence|power bi|cloud|aws|azure|gcp|kubernetes|qa\b|sdet|tester|quality assurance|product designer|product manager|project manager|program manager|ui\/ux|ux\b|ui\b|web design|mobile|ios|android|flutter|frontend|backend|full[\s-]?stack|ai\b|ml\b|mlops|machine learning|applied scientist|llm|prompt|safeguards|robotics|quantum|sap\b|erp\b|crm\b|salesforce|shopify|wordpress|sharepoint|mainframe|cobol|rpa\b|no-code|low-code|it support|service desk|help ?desk|desktop support|noc\b|data center|technical support|technical writer|it audit|it compliance|it asset|it operations|it consultant|it director|it procurement|accessibility|embedded|firmware|fpga|asic|vlsi|hardware|telecom|voip|storage|virtualization|blockchain|web3|solidity|rust|golang|python|typescript|react|scrum|devrel|developer advocate|tech lead|solution engineer|solutions architect|forward deployed|customer success engineer|seo\b|martech|cto\b|cio\b|ciso\b|vp of engineering|engineering manager)\b/i;
 
 function isRelevantItJob(job: NormalizedJob): boolean {
@@ -929,10 +1144,15 @@ function dedupeAndBalanceJobs(allJobs: NormalizedJob[]): {
 
   const pickedIds = new Set<string>();
   const pick = (job: NormalizedJob | undefined) => {
-    if (!job || pickedIds.has(job.id) || pickedIds.size >= 360) return;
+    if (!job || pickedIds.has(job.id) || pickedIds.size >= 420) return;
     pickedIds.add(job.id);
     job.hasDetailPage = true;
   };
+
+  for (const field of IT_FIELDS) {
+    const perField = unique.filter((j) => j.fieldSlug === field.slug).slice(0, 8);
+    for (const j of perField) pick(j);
+  }
 
   for (const j of unique) {
     if (j.id.startsWith('csv-asj-')) pick(j);
@@ -947,7 +1167,7 @@ function dedupeAndBalanceJobs(allJobs: NormalizedJob[]): {
   }
 
   for (const j of unique) {
-    if (pickedIds.size >= 360) break;
+    if (pickedIds.size >= 420) break;
     pick(j);
   }
 
@@ -1002,8 +1222,8 @@ async function main() {
   await mkdir(DATA_DIR, { recursive: true });
   await mkdir(PUBLIC_API_DIR, { recursive: true });
 
-  console.log('Syncing global IT job APIs, CSV archives & GitHub repositories...');
-  const [remotive, arbeitnow, himalayas, jobicy, remoteok, wwr, wnJobs, ghJobs, csvJobs, repos, companies] = await Promise.all([
+  console.log('Syncing global IT job APIs, ATS boards, CSV archives & GitHub repositories...');
+  const [remotive, arbeitnow, himalayas, jobicy, remoteok, wwr, wnJobs, ghJobs, ghBoards, ashbyBoards, landingJobs, hnJobs, csvJobs, repos, companies] = await Promise.all([
     fetchRemotive(),
     fetchArbeitnow(),
     fetchHimalayas(),
@@ -1012,6 +1232,10 @@ async function main() {
     fetchWeWorkRemotely(),
     fetchWorkingNomads(),
     fetchGitHubJobs(),
+    fetchGreenhouseBoards(),
+    fetchAshbyBoards(),
+    fetchLandingJobs(),
+    fetchHackerNewsHiring(),
     fetchCsvArchiveJobs(),
     fetchGitHubRepos(),
     fetchRemoteCompanies(),
@@ -1019,6 +1243,10 @@ async function main() {
 
   let { allCatalog, detailJobs, roleStats } = dedupeAndBalanceJobs([
     ...csvJobs,
+    ...ghBoards,
+    ...ashbyBoards,
+    ...landingJobs,
+    ...hnJobs,
     ...himalayas,
     ...remotive,
     ...arbeitnow,
@@ -1065,9 +1293,10 @@ async function main() {
   await writeFile(reposOutPath, JSON.stringify({ syncedAt, total: repos.length, repos }, null, 2));
   await writeFile(companiesOutPath, JSON.stringify({ syncedAt, total: finalCompanies.length, companies: finalCompanies }, null, 2));
 
+  const publicJobsCompact = allCatalog.map(({ excerpt: _omit, ...rest }) => rest);
   await writeFile(
     path.join(PUBLIC_API_DIR, 'jobs.json'),
-    JSON.stringify({ syncedAt, total: allCatalog.length, detailCount: detailJobs.length, sourceCounts, jobs: allCatalog })
+    JSON.stringify({ syncedAt, total: allCatalog.length, detailCount: detailJobs.length, sourceCounts, jobs: publicJobsCompact })
   );
   await writeFile(
     path.join(PUBLIC_API_DIR, 'repos.json'),

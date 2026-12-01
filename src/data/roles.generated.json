@@ -1,14 +1,14 @@
 {
-  "syncedAt": "2026-12-01T20:14:11.111Z",
+  "syncedAt": "2026-12-01T20:27:05.384Z",
   "totalRoles": 107,
-  "catalogTotal": 2069,
+  "catalogTotal": 2881,
   "roles": [
     {
       "slug": "frontend-developer",
       "title": "Frontend Developer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 92,
+      "matchedCount": 96,
       "sampleJobs": [
         {
           "slug": "front-end-software-engineer-zaelot-csv-asj-20",
@@ -30,6 +30,17 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.ch/jobs/companies/endra/software-engineer-frontend-zurich-349494",
           "source": "Arbeitnow",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "estagi-rio-em-desenvolvimento-web-mobile-asc-solutions-csv-arc-655",
+          "title": "Estagiário em Desenvolvimento Web/Mobile",
+          "company": "ASC Solutions",
+          "location": "Brazil",
+          "workMode": "Remote",
+          "salary": "Competitive",
+          "applyUrl": "https://himalayas.app/companies/asc-solutions/jobs/estagiario-em-desenvolvimento-web-mobile?utm_source=api",
+          "source": "Himalayas",
           "hasDetailPage": true
         },
         {
@@ -64,17 +75,6 @@
           "applyUrl": "https://www.linkedin.com/jobs/view/frontend-engineer-ads-campaign-manager-at-reddit-inc-4473549287",
           "source": "LinkedIn",
           "hasDetailPage": true
-        },
-        {
-          "slug": "frontend-engineer-link-stripe-csv-asj-19",
-          "title": "Frontend Engineer, Link",
-          "company": "Stripe",
-          "location": "San Francisco, USA",
-          "workMode": "Remote",
-          "salary": "$157k – $235k/yr",
-          "applyUrl": "https://builtin.com/job/frontend-engineer-link/12177317",
-          "source": "Built In",
-          "hasDetailPage": true
         }
       ]
     },
@@ -83,7 +83,7 @@
       "title": "Backend Developer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 229,
+      "matchedCount": 262,
       "sampleJobs": [
         {
           "slug": "sr-engineer-backend-target-csv-asj-8",
@@ -97,7 +97,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "ai-application-architect-engineer-ai-lead-backend-architecture-contract-bounteous-wwr5",
+          "slug": "ai-application-architect-engineer-ai-lead-backend-architecture-contract-bounteous-wwr6",
           "title": "AI Application Architect/Engineer (AI Lead & Backend Architecture) - (Contract)",
           "company": "Bounteous",
           "location": "USA Only",
@@ -116,6 +116,17 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/progyny-global/senior-backend-developer-berlin-366448",
           "source": "Arbeitnow",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "senior-backend-engineer-platform-enablemen-gitlab-ghb8750842002",
+          "title": "Senior Backend Engineer, Platform Enablement",
+          "company": "GitLab",
+          "location": "United States",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8750842002",
+          "source": "GitLab Careers",
           "hasDetailPage": true
         },
         {
@@ -139,17 +150,6 @@
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/qonto/go-backend-engineer-internal-systems-london-234215",
           "source": "Arbeitnow",
           "hasDetailPage": true
-        },
-        {
-          "slug": "senior-backend-engineer-platform-reliability-maesn-csv-arc-370",
-          "title": "Senior Backend Engineer – Platform & Reliability",
-          "company": "Maesn",
-          "location": "Berlin, Remote",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/maesn/senior-backend-engineer-platform-reliability-berlin-285741",
-          "source": "Arbeitnow",
-          "hasDetailPage": true
         }
       ]
     },
@@ -158,7 +158,7 @@
       "title": "Full-Stack Developer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 184,
+      "matchedCount": 207,
       "sampleJobs": [
         {
           "slug": "software-engineer-ii-full-stack-google-gh24",
@@ -169,6 +169,17 @@
           "salary": "FAANG+ / Top Tier Band",
           "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/101733892083327686",
           "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "intermediate-fullstack-engineer-subscripti-gitlab-ghb8922249002",
+          "title": "Intermediate Fullstack Engineer, Subscription Lifecycle",
+          "company": "GitLab",
+          "location": "Canada; Remote, United States",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8922249002",
+          "source": "GitLab Careers",
           "hasDetailPage": true
         },
         {
@@ -191,17 +202,6 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/redwoodsoftware/full-stack-engineer-402427",
           "source": "Arbeitnow",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "director-full-stack-engineer-shopping-tech-r-capital-one-csv-arc-677",
-          "title": "Director, Full- Stack Engineer, Shopping Tech (Remote- Eligible)",
-          "company": "Capital One",
-          "location": "United States",
-          "workMode": "Remote",
-          "salary": "$245k – $307k/yr",
-          "applyUrl": "https://himalayas.app/companies/capital-one/jobs/director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
-          "source": "Himalayas",
           "hasDetailPage": true
         },
         {
@@ -233,7 +233,7 @@
       "title": "Mobile App Developer (iOS / Android)",
       "track": "Software & Web Development",
       "fieldSlug": "mobile-development",
-      "matchedCount": 54,
+      "matchedCount": 63,
       "sampleJobs": [
         {
           "slug": "senior-mobile-and-ai-application-developer-enlivenai-solutions-csv-asj-23",
@@ -291,14 +291,14 @@
           "hasDetailPage": true
         },
         {
-          "slug": "senior-software-engineer-android-apps-flutte-anduril-industries-csv-asj-21",
-          "title": "Senior Software Engineer (Android Apps - Flutter/Dart)",
-          "company": "Anduril Industries",
-          "location": "Bellevue, USA",
-          "workMode": "Onsite",
-          "salary": "$191k – $253k/yr",
-          "applyUrl": "https://www.linkedin.com/jobs/view/senior-software-engineer-android-apps-flutter-dart-at-anduril-industries-4473067636",
-          "source": "LinkedIn",
+          "slug": "web-engineer-js-ts-flutter-canonical-csv-arc-859",
+          "title": "Web Engineer - JS, TS, Flutter",
+          "company": "Canonical",
+          "location": "Worldwide",
+          "workMode": "Remote",
+          "salary": "Competitive",
+          "applyUrl": "https://jobicy.com/jobs/165135-web-engineer-js-ts-flutter",
+          "source": "Jobicy",
           "hasDetailPage": true
         }
       ]
@@ -308,7 +308,7 @@
       "title": "Software Engineer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 453,
+      "matchedCount": 579,
       "sampleJobs": [
         {
           "slug": "senior-integration-software-engineer-simulat-chevron-csv-asj-2",
@@ -383,8 +383,30 @@
       "title": "Game Developer",
       "track": "Software & Web Development",
       "fieldSlug": "software-engineering",
-      "matchedCount": 1,
+      "matchedCount": 5,
       "sampleJobs": [
+        {
+          "slug": "applied-ai-architect-beneficial-deployment-anthropic-ghb5446657008",
+          "title": "Applied AI Architect, Beneficial Deployments (Life Sciences Community & Enablement)",
+          "company": "Anthropic",
+          "location": "San Francisco, NY",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5446657008",
+          "source": "Anthropic",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "community-engineer-ai-developer-experience-cloudflare-ghb8406907",
+          "title": "Community Engineer, AI & Developer Experience",
+          "company": "Cloudflare",
+          "location": "Global",
+          "workMode": "Hybrid",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8406907?gh_jid=8406907",
+          "source": "Cloudflare Careers",
+          "hasDetailPage": true
+        },
         {
           "slug": "unity-software-engineer-outsight-csv-arc-457",
           "title": "Unity Software Engineer",
@@ -395,6 +417,28 @@
           "applyUrl": "https://www.arbeitnow.fr/jobs/companies/outsight/unity-software-engineer-paris-339667",
           "source": "Arbeitnow",
           "hasDetailPage": false
+        },
+        {
+          "slug": "industry-executive-intel-community-ai-tran-databricks-ghb8948986002",
+          "title": "Industry Executive, Intel Community (AI Transformation)",
+          "company": "Databricks",
+          "location": "Washington D.C.",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8948986002",
+          "source": "Databricks Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "community-engineer-multiple-roles-and-seni-canonical-ghb3275433",
+          "title": "Community Engineer (multiple roles and seniority levels)",
+          "company": "Canonical",
+          "location": "Home based - Worldwide",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3275433",
+          "source": "Canonical Careers",
+          "hasDetailPage": false
         }
       ]
     },
@@ -403,7 +447,7 @@
       "title": "Embedded Systems Engineer",
       "track": "Software & Web Development",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 25,
+      "matchedCount": 88,
       "sampleJobs": [
         {
           "slug": "embedded-system-lead-engineer-hexa-arb175",
@@ -413,17 +457,6 @@
           "workMode": "Hybrid",
           "salary": "Market Rate (EU/Global)",
           "applyUrl": "https://www.arbeitnow.fr/jobs/companies/hexa/embedded-system-lead-engineer-france-301200",
-          "source": "Arbeitnow",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "senior-embedded-systems-test-engineer-all-ge-skdse-csv-arc-2260",
-          "title": "Senior Embedded Systems Test Engineer (All Genders)",
-          "company": "Skdse",
-          "location": "Munich, Bavaria",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/skdse/senior-embedded-systems-test-engineer-all-genders-munich-bavaria-191622",
           "source": "Arbeitnow",
           "hasDetailPage": true
         },
@@ -448,6 +481,17 @@
           "applyUrl": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/iot-embedded-systems-engineer-bern-276013",
           "source": "Arbeitnow",
           "hasDetailPage": true
+        },
+        {
+          "slug": "senior-embedded-systems-test-engineer-all-ge-skdse-csv-arc-2260",
+          "title": "Senior Embedded Systems Test Engineer (All Genders)",
+          "company": "Skdse",
+          "location": "Munich, Bavaria",
+          "workMode": "Onsite",
+          "salary": "Competitive",
+          "applyUrl": "https://www.arbeitnow.com/jobs/companies/skdse/senior-embedded-systems-test-engineer-all-genders-munich-bavaria-191622",
+          "source": "Arbeitnow",
+          "hasDetailPage": false
         },
         {
           "slug": "software-engineer-kernel-and-bios-dublin-ire-arista-networks-csv-arc-41",
@@ -628,7 +672,7 @@
       "title": "Data Scientist",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "data-bi",
-      "matchedCount": 120,
+      "matchedCount": 136,
       "sampleJobs": [
         {
           "slug": "data-scientist-ii-aws-quick-amazon-csv-asj-31",
@@ -703,7 +747,7 @@
       "title": "Data Analyst",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "data-bi",
-      "matchedCount": 36,
+      "matchedCount": 40,
       "sampleJobs": [
         {
           "slug": "senior-data-analyst-fraud-moniepoint-arb102",
@@ -778,7 +822,7 @@
       "title": "Data Engineer",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "data-bi",
-      "matchedCount": 128,
+      "matchedCount": 133,
       "sampleJobs": [
         {
           "slug": "software-engineer-machine-learning-linkedin-csv-asj-46",
@@ -789,17 +833,6 @@
           "salary": "$114k – $189k/yr",
           "applyUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000118505282-software-engineer-machine-learning",
           "source": "LinkedIn",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "data-engineer-i-amazon-gh17",
-          "title": "Data Engineer I",
-          "company": "Amazon",
-          "location": "Bengaluru, India",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.amazon.jobs/jobs/10582732/apply",
-          "source": "GitHub Jobs",
           "hasDetailPage": true
         },
         {
@@ -836,6 +869,17 @@
           "hasDetailPage": true
         },
         {
+          "slug": "data-engineer-i-amazon-gh17",
+          "title": "Data Engineer I",
+          "company": "Amazon",
+          "location": "Bengaluru, India",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.amazon.jobs/jobs/10582732/apply",
+          "source": "GitHub Jobs",
+          "hasDetailPage": true
+        },
+        {
           "slug": "data-engineer-google-gh4",
           "title": "Data Engineer",
           "company": "Google",
@@ -853,7 +897,7 @@
       "title": "Machine Learning Engineer",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "ai-ml",
-      "matchedCount": 112,
+      "matchedCount": 124,
       "sampleJobs": [
         {
           "slug": "software-engineer-recommendation-jd-com-csv-asj-3",
@@ -928,7 +972,7 @@
       "title": "Artificial Intelligence (AI) Engineer",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "ai-ml",
-      "matchedCount": 142,
+      "matchedCount": 174,
       "sampleJobs": [
         {
           "slug": "senior-machine-learning-engineer-linkedin-csv-asj-47",
@@ -953,47 +997,47 @@
           "hasDetailPage": true
         },
         {
-          "slug": "ai-engineer-ftc-masabi-csv-arc-1342",
-          "title": "AI Engineer (FTC)",
-          "company": "Masabi",
-          "location": "United Kingdom",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/masabi/ai-engineer-ftc-london-154925",
-          "source": "Arbeitnow",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "ai-engineer-solve-ai-csv-arc-1436",
-          "title": "AI Engineer",
-          "company": "Solve.ai",
-          "location": "London",
+          "slug": "applied-ai-engineer-beneficial-deployments-anthropic-ghb5445760008",
+          "title": "Applied AI Engineer, Beneficial Deployments (Clinical Development, Rare and Neglected Diseases)",
+          "company": "Anthropic",
+          "location": "London, UK",
           "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/solveai/ai-engineer-london-377853",
-          "source": "Arbeitnow",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5445760008",
+          "source": "Anthropic",
           "hasDetailPage": true
         },
         {
-          "slug": "lead-ai-engineer-m-w-d-remote-maia-csv-arc-1339",
-          "title": "Lead AI Engineer (m/w/d) – Remote",
-          "company": "MAIA",
-          "location": "Berlin, Remote",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/maia/lead-ai-engineer-remote-berlin-326051",
-          "source": "Arbeitnow",
+          "slug": "applied-ai-engineer-beneficial-deployments-anthropic-ghb5440821008",
+          "title": "Applied AI Engineer, Beneficial Deployments (Lab Automation)",
+          "company": "Anthropic",
+          "location": "London, UK",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5440821008",
+          "source": "Anthropic",
           "hasDetailPage": true
         },
         {
-          "slug": "senior-ai-engineer-m-f-d-remote-maia-csv-arc-1336",
-          "title": "(Senior) AI Engineer (m/f/d) – Remote",
-          "company": "MAIA",
-          "location": "Berlin, Remote",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/maia/senior-ai-engineer-remote-berlin-356875",
-          "source": "Arbeitnow",
+          "slug": "applied-ai-engineer-beneficial-deployments-anthropic-ghb5437172008",
+          "title": "Applied AI Engineer, Beneficial Deployments, Life Sciences (Molecular Design)",
+          "company": "Anthropic",
+          "location": "San Francisco, NY",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5437172008",
+          "source": "Anthropic",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "applied-ai-engineer-commercial-anthropic-ghb5483945008",
+          "title": "Applied AI Engineer, Commercial",
+          "company": "Anthropic",
+          "location": "San Francisco, CA",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5483945008",
+          "source": "Anthropic",
           "hasDetailPage": true
         }
       ]
@@ -1003,8 +1047,19 @@
       "title": "Business Intelligence (BI) Developer",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "data-bi",
-      "matchedCount": 20,
+      "matchedCount": 22,
       "sampleJobs": [
+        {
+          "slug": "accounting-analytics-bi-engineer-anthropic-ghb5471539008",
+          "title": "Accounting Analytics & BI Engineer",
+          "company": "Anthropic",
+          "location": "San Francisco, NY",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5471539008",
+          "source": "Anthropic",
+          "hasDetailPage": true
+        },
         {
           "slug": "junior-it-berater-m-w-d-daten-business-intel-wayunit-gmbh-csv-arc-1180",
           "title": "Junior IT-Berater (m/w/d) – Daten & Business Intelligence",
@@ -1059,17 +1114,6 @@
           "applyUrl": "https://himalayas.app/companies/descript/jobs/lead-data-scientist-product?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
-        },
-        {
-          "slug": "salesforce-data-analyst-first-advantage-csv-arc-988",
-          "title": "Salesforce Data Analyst",
-          "company": "First Advantage",
-          "location": "Philippines",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/first-advantage/jobs/salesforce-data-analyst-341596129?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
         }
       ]
     },
@@ -1078,27 +1122,16 @@
       "title": "Database Administrator (DBA)",
       "track": "Data & Artificial Intelligence",
       "fieldSlug": "databases-dba",
-      "matchedCount": 6,
+      "matchedCount": 18,
       "sampleJobs": [
         {
-          "slug": "staff-software-engineer-databases-sre-sweden-grafana-labs-csv-arc-278",
-          "title": "Staff Software Engineer - Databases SRE | Sweden | Remote",
-          "company": "Grafana Labs",
-          "location": "Germany, Spain, Sweden, United Kingdom",
+          "slug": "senior-database-administrator-btse-csv-arc-1589",
+          "title": "Senior Database Administrator",
+          "company": "BTSE",
+          "location": "Worldwide",
           "workMode": "Remote",
-          "salary": "SEK 878578-1054294/yr",
-          "applyUrl": "https://himalayas.app/companies/grafana-labs/jobs/staff-software-engineer-databases-sre-sweden-remote?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "senior-data-engineer-valiant-solutions-csv-arc-1170",
-          "title": "Senior Data Engineer",
-          "company": "Valiant Solutions",
-          "location": "United States",
-          "workMode": "Remote",
-          "salary": "$115k – $135k/yr",
-          "applyUrl": "https://himalayas.app/companies/valiant-solutions/jobs/senior-data-engineer?utm_source=api",
+          "salary": "Competitive",
+          "applyUrl": "https://himalayas.app/companies/btse/jobs/senior-database-administrator?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
         },
@@ -1114,13 +1147,24 @@
           "hasDetailPage": true
         },
         {
-          "slug": "senior-database-administrator-btse-csv-arc-1589",
-          "title": "Senior Database Administrator",
-          "company": "BTSE",
-          "location": "Worldwide",
+          "slug": "staff-software-engineer-databases-sre-sweden-grafana-labs-csv-arc-278",
+          "title": "Staff Software Engineer - Databases SRE | Sweden | Remote",
+          "company": "Grafana Labs",
+          "location": "Germany, Spain, Sweden, United Kingdom",
           "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/btse/jobs/senior-database-administrator?utm_source=api",
+          "salary": "SEK 878578-1054294/yr",
+          "applyUrl": "https://himalayas.app/companies/grafana-labs/jobs/staff-software-engineer-databases-sre-sweden-remote?utm_source=api",
+          "source": "Himalayas",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "senior-data-engineer-valiant-solutions-csv-arc-1170",
+          "title": "Senior Data Engineer",
+          "company": "Valiant Solutions",
+          "location": "United States",
+          "workMode": "Remote",
+          "salary": "$115k – $135k/yr",
+          "applyUrl": "https://himalayas.app/companies/valiant-solutions/jobs/senior-data-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
         },
@@ -1136,14 +1180,14 @@
           "hasDetailPage": false
         },
         {
-          "slug": "full-stack-software-developer-react-python-p-isaraerospace-csv-arc-745",
-          "title": "Full Stack Software Developer - React / Python / PostgreSQL",
-          "company": "isaraerospace",
-          "location": "Parsdorf, Bavaria",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/isaraerospace/full-stack-software-developer-react-python-postgresql-parsdorf-bavaria-236319",
-          "source": "Arbeitnow",
+          "slug": "data-center-controls-engineer-anthropic-wwr62",
+          "title": "Data Center Controls Engineer",
+          "company": "Anthropic",
+          "location": "Anywhere in the World",
+          "workMode": "Remote",
+          "salary": "Remote Package",
+          "applyUrl": "https://weworkremotely.com/remote-jobs/anthropic-data-center-controls-engineer",
+          "source": "WeWorkRemotely",
           "hasDetailPage": false
         }
       ]
@@ -1211,13 +1255,13 @@
           "hasDetailPage": true
         },
         {
-          "slug": "ai-safety-expert-fully-remote-up-to-37-task-mercor-csv-arc-1911",
-          "title": "AI Safety Expert - Fully Remote | Up to $37/task",
+          "slug": "cyber-security-analyst-upto-2150-part-time-mercor-csv-arc-1913",
+          "title": "Cyber Security Analyst | Upto $2150 Part-time",
           "company": "Mercor",
-          "location": "Worldwide",
+          "location": "United Kingdom",
           "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/ai-safety-expert-fully-remote-up-to-37-task?utm_source=api",
+          "salary": "$2k – $2k/yr",
+          "applyUrl": "https://himalayas.app/companies/mercor/jobs/cyber-security-analyst-upto-2150-part-time?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
         }
@@ -1228,7 +1272,7 @@
       "title": "Information Security Engineer",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 80,
+      "matchedCount": 100,
       "sampleJobs": [
         {
           "slug": "cloud-security-engineer-apj-clickhouse-csv-asj-72",
@@ -1286,14 +1330,14 @@
           "hasDetailPage": true
         },
         {
-          "slug": "network-and-security-engineer-hargreaves-lansdown-csv-arc-1886",
-          "title": "Network and Security Engineer",
-          "company": "Hargreaves Lansdown",
-          "location": "Bristol",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/hargreaves-lansdown/network-and-security-engineer-bristol-348614",
-          "source": "Arbeitnow",
+          "slug": "autonomous-systems-security-engineer-anthropic-ghb5462972008",
+          "title": "Autonomous Systems Security Engineer",
+          "company": "Anthropic",
+          "location": "Friendly (Travel Required) | San Francisco",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5462972008",
+          "source": "Anthropic",
           "hasDetailPage": true
         }
       ]
@@ -1303,7 +1347,7 @@
       "title": "Penetration Tester (Ethical Hacker)",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 11,
+      "matchedCount": 12,
       "sampleJobs": [
         {
           "slug": "ai-penetration-testing-expert-alignerr-csv-asj-71",
@@ -1378,7 +1422,7 @@
       "title": "Security Operations Center (SOC) Analyst",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 17,
+      "matchedCount": 19,
       "sampleJobs": [
         {
           "slug": "security-operations-analyst-g-research-csv-asj-75",
@@ -1400,6 +1444,17 @@
           "salary": "Competitive",
           "applyUrl": "https://job-boards.greenhouse.io/leagueinc/jobs/6254203004",
           "source": "Greenhouse",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "area-lead-data-center-security-operations--anthropic-ghb5491501008",
+          "title": "Area Lead, Data Center Security Operations (NORAM - North East)",
+          "company": "Anthropic",
+          "location": "New York City, NY",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5491501008",
+          "source": "Anthropic",
           "hasDetailPage": true
         },
         {
@@ -1434,17 +1489,6 @@
           "applyUrl": "https://himalayas.app/companies/defianx/jobs/soc-tier-2-analyst?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
-        },
-        {
-          "slug": "information-security-analyst-mercor-csv-arc-1916",
-          "title": "Information Security Analyst",
-          "company": "Mercor",
-          "location": "United States",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/information-security-analyst-3469747406?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
         }
       ]
     },
@@ -1453,7 +1497,7 @@
       "title": "Security Architect",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 9,
+      "matchedCount": 11,
       "sampleJobs": [
         {
           "slug": "security-architect-manager-corporate-cloud-s-nebius-csv-arc-1927",
@@ -1528,7 +1572,7 @@
       "title": "Incident Response Analyst",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 9,
+      "matchedCount": 11,
       "sampleJobs": [
         {
           "slug": "site-reliability-engineer-platform-infrastru-elastic-csv-asj-66",
@@ -1603,17 +1647,50 @@
       "title": "GRC (Governance, Risk, and Compliance) Specialist",
       "track": "Cybersecurity",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 8,
+      "matchedCount": 62,
       "sampleJobs": [
         {
-          "slug": "infosec-or-grc-leader-avant-digital-csv-arc-1807",
-          "title": "Infosec or GRC Leader",
-          "company": "Avant Digital",
-          "location": "United States",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/avant-digital/jobs/infosec-or-grc-leader?utm_source=api",
-          "source": "Himalayas",
+          "slug": "audit-security-grc-anthropic-ghb5457137008",
+          "title": "Audit, Security GRC",
+          "company": "Anthropic",
+          "location": "San Francisco +4",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5457137008",
+          "source": "Anthropic",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "manager-site-reliability-engineer-okta-ghb8432323",
+          "title": "Manager, Site Reliability Engineer",
+          "company": "Okta",
+          "location": "Bengaluru",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.okta.com/company/careers/opportunity/8432323?gh_jid=8432323",
+          "source": "Okta Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "senior-engineer-core-service-interfaces-au-okta-ghb8360107",
+          "title": "Senior Engineer, Core Service Interfaces (Auth0)",
+          "company": "Okta",
+          "location": "Dublin",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.okta.com/company/careers/opportunity/8360107?gh_jid=8360107",
+          "source": "Okta Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "principal-architect-professional-services--okta-ghb8056218",
+          "title": "Principal Architect, Professional Services R&D",
+          "company": "Okta",
+          "location": "Bengaluru, India",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.okta.com/company/careers/opportunity/8056218?gh_jid=8056218",
+          "source": "Okta Careers",
           "hasDetailPage": true
         },
         {
@@ -1628,47 +1705,14 @@
           "hasDetailPage": true
         },
         {
-          "slug": "senior-grc-engineer-datalock-consulting--csv-arc-1844",
-          "title": "Senior GRC Engineer",
-          "company": "DataLock Consulting Group",
-          "location": "United States",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/datalock-consulting-group/jobs/senior-grc-engineer?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "senior-security-risk-engineer-gitlab-csv-arc-1875",
-          "title": "Senior Security Risk Engineer",
-          "company": "GitLab",
-          "location": "Canada, United States",
-          "workMode": "Remote",
-          "salary": "$139k – $189k/yr",
-          "applyUrl": "https://himalayas.app/companies/gitlab-com/jobs/senior-security-risk-engineer?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "cyber-security-analyst-rhymetec-csv-arc-1966",
-          "title": "Cyber Security Analyst",
-          "company": "Rhymetec",
-          "location": "United Kingdom",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/rhymetec/jobs/cyber-security-analyst?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "cyber-security-manager-governance-risk-and-c-fortune-brands-csv-arc-1650",
-          "title": "Cyber Security Manager (Governance, Risk and Compliance)",
-          "company": "Fortune Brands",
-          "location": "US Only",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://remoteOK.com/remote-jobs/remote-cyber-security-manager-governance-risk-and-compliance-fortune-brands-1138358",
-          "source": "RemoteOK",
+          "slug": "architect-finance-technology-okta-ghb8411574",
+          "title": "Architect, Finance Technology",
+          "company": "Okta",
+          "location": "Bengaluru",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.okta.com/company/careers/opportunity/8411574?gh_jid=8411574",
+          "source": "Okta Careers",
           "hasDetailPage": false
         }
       ]
@@ -1789,17 +1833,6 @@
           "hasDetailPage": true
         },
         {
-          "slug": "director-full-stack-engineer-shopping-tech-r-capital-one-csv-arc-677",
-          "title": "Director, Full- Stack Engineer, Shopping Tech (Remote- Eligible)",
-          "company": "Capital One",
-          "location": "United States",
-          "workMode": "Remote",
-          "salary": "$245k – $307k/yr",
-          "applyUrl": "https://himalayas.app/companies/capital-one/jobs/director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": true
-        },
-        {
           "slug": "haken-cloud-architect-aws-azure-tokyo-morgan-mckinley-clie-csv-asj-57",
           "title": "Haken Cloud Architect - AWS & Azure - Tokyo",
           "company": "Morgan McKinley (client: e-commerce technology company)",
@@ -1820,6 +1853,17 @@
           "applyUrl": "https://www.remotebackendjobs.com/cmuuzcd7f005a3rr1uadfoxk7-it-infrastructure-solutions-architect-with-aws",
           "source": "Remote Backend Jobs",
           "hasDetailPage": true
+        },
+        {
+          "slug": "cloud-architect-gcp-sfeir-csv-arc-1538",
+          "title": "Cloud Architect GCP",
+          "company": "SFEIR",
+          "location": "Paris",
+          "workMode": "Onsite",
+          "salary": "Competitive",
+          "applyUrl": "https://www.arbeitnow.fr/jobs/companies/sfeir/cloud-architect-gcp-paris-423502",
+          "source": "Arbeitnow",
+          "hasDetailPage": false
         }
       ]
     },
@@ -1828,7 +1872,7 @@
       "title": "DevOps Engineer",
       "track": "Cloud, Networking & Infrastructure",
       "fieldSlug": "devops-sre",
-      "matchedCount": 126,
+      "matchedCount": 137,
       "sampleJobs": [
         {
           "slug": "devops-engineer-capgemini-singapore--csv-asj-62",
@@ -1903,7 +1947,7 @@
       "title": "Site Reliability Engineer (SRE)",
       "track": "Cloud, Networking & Infrastructure",
       "fieldSlug": "devops-sre",
-      "matchedCount": 87,
+      "matchedCount": 200,
       "sampleJobs": [
         {
           "slug": "staff-engineer-site-reliability-babylist-csv-asj-61",
@@ -1978,7 +2022,7 @@
       "title": "Network Engineer",
       "track": "Cloud, Networking & Infrastructure",
       "fieldSlug": "networking-sysadmin",
-      "matchedCount": 20,
+      "matchedCount": 96,
       "sampleJobs": [
         {
           "slug": "senior-network-engineer-bairesdev-csv-asj-81",
@@ -2117,7 +2161,7 @@
       "title": "Systems Administrator",
       "track": "Cloud, Networking & Infrastructure",
       "fieldSlug": "networking-sysadmin",
-      "matchedCount": 11,
+      "matchedCount": 12,
       "sampleJobs": [
         {
           "slug": "network-systems-admin-aureus-academy-csv-asj-92",
@@ -2192,7 +2236,7 @@
       "title": "IT Support Specialist",
       "track": "Cloud, Networking & Infrastructure",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 25,
+      "matchedCount": 27,
       "sampleJobs": [
         {
           "slug": "it-support-specialist-6sense-csv-asj-91",
@@ -2214,17 +2258,6 @@
           "salary": "Competitive",
           "applyUrl": "https://haystackapp.io/jobs/d964acdf-4100-4575-a958-d18b001b7aa5",
           "source": "Haystack",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "tier-iii-service-desk-engineer-unio-digital-csv-arc-581",
-          "title": "Tier III Service Desk Engineer",
-          "company": "Unio Digital",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
-          "source": "Remotive",
           "hasDetailPage": true
         },
         {
@@ -2257,6 +2290,17 @@
           "workMode": "Remote",
           "salary": "£30k – £35k/yr",
           "applyUrl": "https://himalayas.app/companies/extrahop-networks/jobs/support-engineer-i-uk?utm_source=api",
+          "source": "Himalayas",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "technical-support-engineer-customer-support--about-you-se-co-kg-csv-arc-2069",
+          "title": "Technical Support Engineer - Customer Support (all genders)",
+          "company": "ABOUT YOU SE & Co. KG",
+          "location": "United States",
+          "workMode": "Remote",
+          "salary": "Competitive",
+          "applyUrl": "https://himalayas.app/companies/aboutyou/jobs/technical-support-engineer-customer-support-all-genders?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
         }
@@ -2314,17 +2358,6 @@
           "hasDetailPage": true
         },
         {
-          "slug": "tier-iii-service-desk-engineer-unio-digital-csv-arc-581",
-          "title": "Tier III Service Desk Engineer",
-          "company": "Unio Digital",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
-          "source": "Remotive",
-          "hasDetailPage": true
-        },
-        {
           "slug": "senior-support-engineer-omnissa-workspace-on-evoila-frankfurt-gmb-csv-arc-2107",
           "title": "(Senior) Support Engineer Omnissa Workspace ONE UEM (m/f/d)",
           "company": "evoila Frankfurt GmbH",
@@ -2332,6 +2365,17 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/evoila-frankfurt-gmbh/senior-support-engineer-omnissa-workspace-one-uem-berlin-371166",
+          "source": "Arbeitnow",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "service-desk-mitarbeiter-in-talmatch-gmbh-csv-arc-2195",
+          "title": "Service Desk Mitarbeiter/in",
+          "company": "Talmatch GmbH",
+          "location": "Zürich",
+          "workMode": "Onsite",
+          "salary": "Competitive",
+          "applyUrl": "https://www.arbeitnow.ch/jobs/companies/talmatch-gmbh/service-desk-mitarbeiter-in-zurich-104246",
           "source": "Arbeitnow",
           "hasDetailPage": false
         }
@@ -2342,7 +2386,7 @@
       "title": "UI/UX Designer",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 22,
+      "matchedCount": 68,
       "sampleJobs": [
         {
           "slug": "senior-ui-ux-and-landing-page-designer-asa-technologies-csv-asj-111",
@@ -2417,7 +2461,7 @@
       "title": "Product Designer",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 46,
+      "matchedCount": 107,
       "sampleJobs": [
         {
           "slug": "senior-ui-ux-and-landing-page-designer-asa-technologies-csv-asj-111",
@@ -2492,7 +2536,7 @@
       "title": "Quality Assurance (QA) Engineer",
       "track": "Design, Testing & Management",
       "fieldSlug": "qa-testing",
-      "matchedCount": 64,
+      "matchedCount": 71,
       "sampleJobs": [
         {
           "slug": "senior-quality-assurance-engineer-campaign-e-about-you-csv-asj-101",
@@ -2567,7 +2611,7 @@
       "title": "Automation Test Engineer",
       "track": "Design, Testing & Management",
       "fieldSlug": "qa-testing",
-      "matchedCount": 16,
+      "matchedCount": 18,
       "sampleJobs": [
         {
           "slug": "senior-quality-assurance-engineer-campaign-e-about-you-csv-asj-101",
@@ -2642,10 +2686,10 @@
       "title": "IT Project Manager",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 7,
+      "matchedCount": 12,
       "sampleJobs": [
         {
-          "slug": "project-manager-oncology-neurology-ergomed-wwr0",
+          "slug": "project-manager-oncology-neurology-ergomed-wwr1",
           "title": "Project Manager (Oncology/Neurology)",
           "company": "Ergomed",
           "location": "USA Only",
@@ -2717,10 +2761,21 @@
       "title": "Product Manager",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 18,
+      "matchedCount": 73,
       "sampleJobs": [
         {
-          "slug": "product-manager-financial-operations-warner-music-group-wwr2",
+          "slug": "product-manager-core-platform-scale-ai-ghb4699779005",
+          "title": "Product Manager, Core Platform",
+          "company": "Scale AI",
+          "location": "New York, CA",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4699779005",
+          "source": "Scale AI Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "product-manager-financial-operations-warner-music-group-wwr3",
           "title": "Product Manager, Financial Operations",
           "company": "Warner Music Group",
           "location": "Canada Only",
@@ -2753,36 +2808,25 @@
           "hasDetailPage": true
         },
         {
-          "slug": "senior-product-manager-payments-settlement-velocity-arb127",
-          "title": "Senior Product Manager - Payments & Settlement",
-          "company": "Velocity",
-          "location": "London",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/velocity/senior-product-manager-payments-settlement-london-215466",
-          "source": "Arbeitnow",
+          "slug": "senior-product-manager-atlas-agent-engine-mongodb-ghb8406987",
+          "title": "Senior Product Manager, Atlas Agent Engine",
+          "company": "MongoDB",
+          "location": "Ontario; Quebec; Toronto",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8406987",
+          "source": "MongoDB Careers",
           "hasDetailPage": true
         },
         {
-          "slug": "senior-product-manager-devices-tonies-arb130",
-          "title": "Senior Product Manager – Devices",
-          "company": "Tonies",
-          "location": "London",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/tonies/senior-product-manager-devices-london-233480",
-          "source": "Arbeitnow",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "product-manager-goodfit-arb136",
-          "title": "Product Manager",
-          "company": "Goodfit",
-          "location": "London",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/goodfit/product-manager-london-417557",
-          "source": "Arbeitnow",
+          "slug": "senior-it-product-manager-salesforce-crm-gitlab-ghb8855883002",
+          "title": "Senior IT Product Manager, Salesforce CRM",
+          "company": "GitLab",
+          "location": "United States",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8855883002",
+          "source": "GitLab Careers",
           "hasDetailPage": true
         }
       ]
@@ -2792,7 +2836,7 @@
       "title": "Scrum Master",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 2,
+      "matchedCount": 3,
       "sampleJobs": [
         {
           "slug": "software-qa-engineer-with-scrum-master-respo-augletics-gmbh-csv-arc-2220",
@@ -2815,6 +2859,17 @@
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/wearebeyondsports/technical-delivery-lead-machine-learning-london-481887",
           "source": "Arbeitnow",
           "hasDetailPage": true
+        },
+        {
+          "slug": "scrum-master-employer-lj19816",
+          "title": "Scrum Master",
+          "company": "Employer #",
+          "location": "Lisbon, PT",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU)",
+          "applyUrl": "https://landing.jobs/at/accenture-pt/scrum-master-in-lisbon-2026",
+          "source": "Landing.jobs",
+          "hasDetailPage": false
         }
       ]
     },
@@ -2823,7 +2878,7 @@
       "title": "Business Analyst",
       "track": "Design, Testing & Management",
       "fieldSlug": "data-bi",
-      "matchedCount": 5,
+      "matchedCount": 6,
       "sampleJobs": [
         {
           "slug": "data-scientist-iii-pingwind-csv-arc-1086",
@@ -2879,6 +2934,17 @@
           "applyUrl": "https://himalayas.app/companies/glint-tech-solutions-llc/jobs/contact-center-systems-engineer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
+        },
+        {
+          "slug": "salesforce-business-analyst-customer-exper-employer-lj19647",
+          "title": "Salesforce Business Analyst (Customer Experience)",
+          "company": "Employer #",
+          "location": "Lisbon, PT",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU)",
+          "applyUrl": "https://landing.jobs/at/accenture-pt/salesforce-business-analyst-customer-experience",
+          "source": "Landing.jobs",
+          "hasDetailPage": false
         }
       ]
     },
@@ -2887,7 +2953,7 @@
       "title": "Technical Writer",
       "track": "Design, Testing & Management",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 2,
+      "matchedCount": 3,
       "sampleJobs": [
         {
           "slug": "help-desk-technician-job-1516-dlh-csv-asj-96",
@@ -2901,6 +2967,17 @@
           "hasDetailPage": true
         },
         {
+          "slug": "manager-technical-writer-mongodb-ghb8230883",
+          "title": "Manager, Technical Writer",
+          "company": "MongoDB",
+          "location": "Bengaluru; Gurugram; Mumbai",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8230883",
+          "source": "MongoDB Careers",
+          "hasDetailPage": true
+        },
+        {
           "slug": "tier-iii-service-desk-engineer-unio-digital-csv-arc-581",
           "title": "Tier III Service Desk Engineer",
           "company": "Unio Digital",
@@ -2909,7 +2986,7 @@
           "salary": "Competitive",
           "applyUrl": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
           "source": "Remotive",
-          "hasDetailPage": true
+          "hasDetailPage": false
         }
       ]
     },
@@ -2918,7 +2995,7 @@
       "title": "ERP / CRM Consultant (SAP, Salesforce)",
       "track": "Design, Testing & Management",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 15,
+      "matchedCount": 35,
       "sampleJobs": [
         {
           "slug": "salesforce-quality-engineer-department-of-govern-csv-asj-104",
@@ -2929,6 +3006,17 @@
           "salary": "AUD $100,894–$114,476/year",
           "applyUrl": "https://www.careers.vic.gov.au/job/salesforce-quality-engineer-97359",
           "source": "Careers Victoria",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "senior-it-product-manager-salesforce-crm-gitlab-ghb8855883002",
+          "title": "Senior IT Product Manager, Salesforce CRM",
+          "company": "GitLab",
+          "location": "United States",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8855883002",
+          "source": "GitLab Careers",
           "hasDetailPage": true
         },
         {
@@ -2972,17 +3060,6 @@
           "workMode": "Remote",
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/first-advantage/jobs/salesforce-data-analyst-341596129?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "senior-salesforce-commerce-cloud-developer-pradeepit-consulting-csv-arc-1531",
-          "title": "Senior Salesforce Commerce Cloud Developer",
-          "company": "PradeepIT Consulting Services Pvt Ltd",
-          "location": "India",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/pradeepit-consulting-services-pvt-ltd/jobs/senior-salesforce-commerce-cloud-developer?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
         }
@@ -3077,7 +3154,7 @@
       "title": "IoT (Internet of Things) Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 5,
+      "matchedCount": 6,
       "sampleJobs": [
         {
           "slug": "iot-embedded-systems-engineer-swisspeak-partners-g-csv-arc-1763",
@@ -3133,6 +3210,17 @@
           "applyUrl": "https://jobicy.com/jobs/149535-embedded-linux-field-engineer-for-devices-iot",
           "source": "Jobicy",
           "hasDetailPage": false
+        },
+        {
+          "slug": "devices-iot-field-engineering-manager-amer-canonical-ghb3756791",
+          "title": "Devices & IOT Field Engineering Manager (Americas)",
+          "company": "Canonical",
+          "location": "Home based - Worldwide",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3756791",
+          "source": "Canonical Careers",
+          "hasDetailPage": false
         }
       ]
     },
@@ -3174,7 +3262,7 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/skdse/senior-machine-learning-engineer-robotics-swarming-all-genders-munich-bavaria-99686",
           "source": "Arbeitnow",
-          "hasDetailPage": true
+          "hasDetailPage": false
         },
         {
           "slug": "principal-senior-ai-engineer-audio-ai-for-hu-cerence-csv-arc-1254",
@@ -3216,7 +3304,7 @@
       "title": "Computer Vision Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "ai-ml",
-      "matchedCount": 10,
+      "matchedCount": 11,
       "sampleJobs": [
         {
           "slug": "ai-computer-vision-engineer-assistiq-csv-arc-1242",
@@ -3366,7 +3454,7 @@
       "title": "MLOps Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "ai-ml",
-      "matchedCount": 23,
+      "matchedCount": 80,
       "sampleJobs": [
         {
           "slug": "software-engineer-ii-emergent-ai-infrastructure-google-cloud-google-gh26",
@@ -3391,7 +3479,18 @@
           "hasDetailPage": true
         },
         {
-          "slug": "ai-application-architect-engineer-ai-lead-backend-architecture-contract-bounteous-wwr5",
+          "slug": "product-manager-core-platform-scale-ai-ghb4699779005",
+          "title": "Product Manager, Core Platform",
+          "company": "Scale AI",
+          "location": "New York, CA",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4699779005",
+          "source": "Scale AI Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "ai-application-architect-engineer-ai-lead-backend-architecture-contract-bounteous-wwr6",
           "title": "AI Application Architect/Engineer (AI Lead & Backend Architecture) - (Contract)",
           "company": "Bounteous",
           "location": "USA Only",
@@ -3402,36 +3501,25 @@
           "hasDetailPage": true
         },
         {
-          "slug": "senior-software-engineer-node-search-inferen-elastic-csv-arc-232",
-          "title": "Senior Software Engineer - Node - Search Inference - Platform",
-          "company": "Elastic",
-          "location": "Global",
+          "slug": "ai-infrastructure-operations-demand-planni-anthropic-ghb5382750008",
+          "title": "AI Infrastructure Operations, Demand Planning",
+          "company": "Anthropic",
+          "location": "San Francisco, NY",
           "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/elastic/senior-software-engineer-node-search-inference-platform-301591",
-          "source": "Arbeitnow",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5382750008",
+          "source": "Anthropic",
           "hasDetailPage": true
         },
         {
-          "slug": "senior-ai-infrastructure-consultant-technimove-arb141",
-          "title": "Senior AI Infrastructure Consultant",
-          "company": "Technimove",
-          "location": "Global",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/technimove/remote-senior-ai-infrastructure-consultant-382438",
-          "source": "Arbeitnow",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "senior-devops-platform-engineer-ai-infrastru-maia-csv-arc-1690",
-          "title": "Senior DevOps / Platform Engineer – AI Infrastructure (m/w/d)",
-          "company": "MAIA",
-          "location": "Leipzig",
+          "slug": "senior-quality-software-engineer-agentic-a-scale-ai-ghb4758377005",
+          "title": "Senior Quality Software Engineer, Agentic Applications",
+          "company": "Scale AI",
+          "location": "San Francisco, CA",
           "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/maia/senior-devops-platform-engineer-ai-infrastructure-leipzig-413165",
-          "source": "Arbeitnow",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4758377005",
+          "source": "Scale AI Careers",
           "hasDetailPage": true
         }
       ]
@@ -3441,7 +3529,7 @@
       "title": "Platform Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "devops-sre",
-      "matchedCount": 71,
+      "matchedCount": 82,
       "sampleJobs": [
         {
           "slug": "staff-site-reliability-engineer-bangalore-10-cisco-csv-asj-63",
@@ -3516,7 +3604,7 @@
       "title": "Solutions Architect",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "cloud-computing",
-      "matchedCount": 49,
+      "matchedCount": 74,
       "sampleJobs": [
         {
           "slug": "cloud-solutions-architect-entry-level-microsoft-gh38",
@@ -3541,7 +3629,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "solutions-architect-digital-native-business-healthtech-databricks-wwr25",
+          "slug": "solutions-architect-digital-native-business-healthtech-databricks-wwr26",
           "title": "Solutions Architect - Digital Native Business (Healthtech)",
           "company": "Databricks",
           "location": "Anywhere in the World",
@@ -3552,7 +3640,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "solutions-architect-digital-native-business-geo-databricks-wwr27",
+          "slug": "solutions-architect-digital-native-business-geo-databricks-wwr28",
           "title": "Solutions Architect - Digital Native Business (Geo)",
           "company": "Databricks",
           "location": "Anywhere in the World",
@@ -3591,15 +3679,27 @@
       "title": "Enterprise Architect",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "cloud-computing",
-      "matchedCount": 0,
-      "sampleJobs": []
+      "matchedCount": 1,
+      "sampleJobs": [
+        {
+          "slug": "senior-engineer-enterprise-architecture-mongodb-ghb8221293",
+          "title": "Senior Engineer - Enterprise Architecture",
+          "company": "MongoDB",
+          "location": "Gurugram",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8221293",
+          "source": "MongoDB Careers",
+          "hasDetailPage": true
+        }
+      ]
     },
     {
       "slug": "api-developer",
       "title": "API Developer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "software-engineering",
-      "matchedCount": 3,
+      "matchedCount": 4,
       "sampleJobs": [
         {
           "slug": "106-backend-software-engineer-java-kotlin-aw-lifted-an-upwork-com-csv-arc-358",
@@ -3633,6 +3733,17 @@
           "applyUrl": "https://www.linkedin.com/jobs/view/frontend-software-engineer-data-at-nominal-4441851019",
           "source": "LinkedIn",
           "hasDetailPage": true
+        },
+        {
+          "slug": "senior-backend-go-developer-employer-lj19810",
+          "title": "Senior Backend Go Developer",
+          "company": "Employer #",
+          "location": "Lisbon, PT",
+          "workMode": "Hybrid",
+          "salary": "Market Rate (EU)",
+          "applyUrl": "https://landing.jobs/at/inscale/senior-backend-go-developer",
+          "source": "Landing.jobs",
+          "hasDetailPage": false
         }
       ]
     },
@@ -3641,7 +3752,7 @@
       "title": "Release Engineer",
       "track": "Emerging & Specialized Engineering",
       "fieldSlug": "devops-sre",
-      "matchedCount": 4,
+      "matchedCount": 8,
       "sampleJobs": [
         {
           "slug": "design-release-engineer-harmattan-ai-arb231",
@@ -3685,6 +3796,28 @@
           "salary": "Competitive",
           "applyUrl": "https://himalayas.app/companies/canonical/jobs/software-engineer-secure-container-images?utm_source=api",
           "source": "Himalayas",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "senior-forward-deployment-engineer-mongodb-ghb8304146",
+          "title": "Senior Forward Deployment Engineer",
+          "company": "MongoDB",
+          "location": "Austin; Boston; Dallas; Denver; Houston; L",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8304146",
+          "source": "MongoDB Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "network-deployment-engineer-apjc-cloudflare-ghb8088046",
+          "title": "Network Deployment Engineer - APJC",
+          "company": "Cloudflare",
+          "location": "Global",
+          "workMode": "Hybrid",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8088046?gh_jid=8088046",
+          "source": "Cloudflare Careers",
           "hasDetailPage": false
         }
       ]
@@ -3809,15 +3942,82 @@
       "title": "Cryptographer",
       "track": "Cybersecurity & Forensics",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 0,
-      "sampleJobs": []
+      "matchedCount": 21,
+      "sampleJobs": [
+        {
+          "slug": "product-engineer-linux-proton-ghb5047353101",
+          "title": "Product Engineer (Linux)",
+          "company": "Proton",
+          "location": "Barcelona; Geneva; London;",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047353101",
+          "source": "Proton Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "product-engineer-windows-proton-ghb5047344101",
+          "title": "Product Engineer (Windows)",
+          "company": "Proton",
+          "location": "Barcelona; Geneva;",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047344101",
+          "source": "Proton Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "product-engineer-full-stack-proton-ghb5044422101",
+          "title": "Product Engineer (Full-Stack)",
+          "company": "Proton",
+          "location": "London, United Kingdom",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5044422101",
+          "source": "Proton Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "mobile-product-engineer-proton-ghb5047491101",
+          "title": "Mobile Product Engineer",
+          "company": "Proton",
+          "location": "Barcelona, Spain",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047491101",
+          "source": "Proton Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "senior-mobile-product-engineer-proton-ghb5049660101",
+          "title": "Senior Mobile Product Engineer",
+          "company": "Proton",
+          "location": "London, United Kingdom",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049660101",
+          "source": "Proton Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "devops-engineer-proton-ghb4826396101",
+          "title": "DevOps Engineer",
+          "company": "Proton",
+          "location": "Paris;Geneva;Barcelona",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4826396101",
+          "source": "Proton Careers",
+          "hasDetailPage": false
+        }
+      ]
     },
     {
       "slug": "cloud-security-engineer",
       "title": "Cloud Security Engineer",
       "track": "Cybersecurity & Forensics",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 22,
+      "matchedCount": 78,
       "sampleJobs": [
         {
           "slug": "cloud-security-engineer-apj-clickhouse-csv-asj-72",
@@ -3853,36 +4053,36 @@
           "hasDetailPage": true
         },
         {
-          "slug": "security-architect-manager-corporate-cloud-s-nebius-csv-arc-1927",
-          "title": "Security Architect Manager (Corporate & Cloud Security)",
-          "company": "Nebius",
-          "location": "Amsterdam",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.nl/jobs/companies/nebius/security-architect-manager-corporate-cloud-security-amsterdam-288280",
-          "source": "Arbeitnow",
+          "slug": "director-of-engineering-database-excellenc-gitlab-ghb8853843002",
+          "title": "Director of Engineering, Database Excellence",
+          "company": "GitLab",
+          "location": "Canada; Remote, United States",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002",
+          "source": "GitLab Careers",
           "hasDetailPage": true
         },
         {
-          "slug": "senior-azure-cloud-engineer-epam-systems-csv-asj-52",
-          "title": "Senior Azure Cloud Engineer",
-          "company": "EPAM Systems",
-          "location": "Worldwide",
+          "slug": "senior-assigned-support-engineer-amer-gitlab-ghb8709925002",
+          "title": "Senior Assigned Support Engineer (AMER)",
+          "company": "GitLab",
+          "location": "Canada; Remote, United States",
           "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://careers.epam.com/en/vacancy/senior-azure-cloud-engineer-blt4kgu440ahc8cy3ge_en",
-          "source": "EPAM Careers",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8709925002",
+          "source": "GitLab Careers",
           "hasDetailPage": true
         },
         {
-          "slug": "haken-cloud-architect-aws-azure-tokyo-morgan-mckinley-clie-csv-asj-57",
-          "title": "Haken Cloud Architect - AWS & Azure - Tokyo",
-          "company": "Morgan McKinley (client: e-commerce technology company)",
-          "location": "Tokyo - Japan",
+          "slug": "senior-it-product-manager-salesforce-crm-gitlab-ghb8855883002",
+          "title": "Senior IT Product Manager, Salesforce CRM",
+          "company": "GitLab",
+          "location": "United States",
           "workMode": "Remote",
-          "salary": "JPY 6,000 - 7,000/hr",
-          "applyUrl": "https://www.morganmckinley.com/jp/jobs/tokyo/haken-cloud-architect-aws-azure-tokyo/1105784",
-          "source": "Morgan McKinley",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8855883002",
+          "source": "GitLab Careers",
           "hasDetailPage": true
         }
       ]
@@ -3892,10 +4092,10 @@
       "title": "Application Security (AppSec) Engineer",
       "track": "Cybersecurity & Forensics",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 14,
+      "matchedCount": 21,
       "sampleJobs": [
         {
-          "slug": "staff-software-engineer-product-security-maven-clinic-wwr9",
+          "slug": "staff-software-engineer-product-security-maven-clinic-wwr10",
           "title": "Staff Software Engineer - Product Security",
           "company": "Maven Clinic",
           "location": "Anywhere in the World",
@@ -3967,7 +4167,7 @@
       "title": "IAM (Identity and Access Management) Specialist",
       "track": "Cybersecurity & Forensics",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 17,
+      "matchedCount": 80,
       "sampleJobs": [
         {
           "slug": "it-support-specialist-6sense-csv-asj-91",
@@ -3992,17 +4192,6 @@
           "hasDetailPage": true
         },
         {
-          "slug": "associate-data-scientist-causal-machine-learning-decision-science-system-google-gh6",
-          "title": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English",
-          "company": "Google",
-          "location": "Tokyo, Japan",
-          "workMode": "Onsite",
-          "salary": "FAANG+ / Top Tier Band",
-          "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91377141089739462",
-          "source": "GitHub Jobs",
-          "hasDetailPage": true
-        },
-        {
           "slug": "associate-ml-data-operations-go-ai-operations-amazon-gh1",
           "title": "Associate - ML Data Operations - GO-AI Operations",
           "company": "Amazon",
@@ -4014,25 +4203,36 @@
           "hasDetailPage": true
         },
         {
-          "slug": "aprio-ph-associate-information-assurance-ser-aprio-csv-arc-1806",
-          "title": "Aprio PH – Associate, Information Assurance Services, SOC",
-          "company": "Aprio",
-          "location": "Philippines",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/aprio/jobs/aprio-ph-associate-information-assurance-services-soc?utm_source=api",
-          "source": "Himalayas",
+          "slug": "associate-data-scientist-causal-machine-learning-decision-science-system-google-gh6",
+          "title": "Associate Data Scientist - Causal Machine Learning - Decision Science Systems - gReach Program - Japanese - English",
+          "company": "Google",
+          "location": "Tokyo, Japan",
+          "workMode": "Onsite",
+          "salary": "FAANG+ / Top Tier Band",
+          "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/91377141089739462",
+          "source": "GitHub Jobs",
           "hasDetailPage": true
         },
         {
-          "slug": "it-infrastructure-solutions-architect-with-a-eurofins-scientific-csv-asj-54",
-          "title": "IT Infrastructure Solutions Architect with AWS",
-          "company": "Eurofins Scientific",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://www.remotebackendjobs.com/cmuuzcd7f005a3rr1uadfoxk7-it-infrastructure-solutions-architect-with-aws",
-          "source": "Remote Backend Jobs",
+          "slug": "manager-site-reliability-engineer-okta-ghb8432323",
+          "title": "Manager, Site Reliability Engineer",
+          "company": "Okta",
+          "location": "Bengaluru",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.okta.com/company/careers/opportunity/8432323?gh_jid=8432323",
+          "source": "Okta Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "senior-engineer-core-service-interfaces-au-okta-ghb8360107",
+          "title": "Senior Engineer, Core Service Interfaces (Auth0)",
+          "company": "Okta",
+          "location": "Dublin",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.okta.com/company/careers/opportunity/8360107?gh_jid=8360107",
+          "source": "Okta Careers",
           "hasDetailPage": true
         }
       ]
@@ -4042,7 +4242,7 @@
       "title": "Data Architect",
       "track": "Data & AI Governance",
       "fieldSlug": "data-bi",
-      "matchedCount": 7,
+      "matchedCount": 8,
       "sampleJobs": [
         {
           "slug": "data-architect-gcp-sfeir-csv-arc-1120",
@@ -4117,7 +4317,7 @@
       "title": "Big Data Engineer",
       "track": "Data & AI Governance",
       "fieldSlug": "data-bi",
-      "matchedCount": 7,
+      "matchedCount": 64,
       "sampleJobs": [
         {
           "slug": "senior-data-scientist-emirates-group-csv-asj-35",
@@ -4192,7 +4392,7 @@
       "title": "ETL Developer",
       "track": "Data & AI Governance",
       "fieldSlug": "data-bi",
-      "matchedCount": 18,
+      "matchedCount": 74,
       "sampleJobs": [
         {
           "slug": "senior-staff-software-engineer-delta-databricks-csv-arc-202",
@@ -4214,17 +4414,6 @@
           "salary": "Competitive",
           "applyUrl": "https://remotive.com/remote/jobs/data/senior-aws-data-engineer-6753006",
           "source": "Remotive",
-          "hasDetailPage": true
-        },
-        {
-          "slug": "senior-data-engineer-valiant-solutions-csv-arc-1170",
-          "title": "Senior Data Engineer",
-          "company": "Valiant Solutions",
-          "location": "United States",
-          "workMode": "Remote",
-          "salary": "$115k – $135k/yr",
-          "applyUrl": "https://himalayas.app/companies/valiant-solutions/jobs/senior-data-engineer?utm_source=api",
-          "source": "Himalayas",
           "hasDetailPage": true
         },
         {
@@ -4259,6 +4448,17 @@
           "applyUrl": "https://remotive.com/remote/jobs/data/senior-data-engineer-6674643",
           "source": "Remotive",
           "hasDetailPage": true
+        },
+        {
+          "slug": "data-engineer-azumo-csv-arc-920",
+          "title": "Data Engineer",
+          "company": "Azumo",
+          "location": "Worldwide",
+          "workMode": "Remote",
+          "salary": "Competitive",
+          "applyUrl": "https://himalayas.app/companies/azumo/jobs/data-engineer?utm_source=api",
+          "source": "Himalayas",
+          "hasDetailPage": false
         }
       ]
     },
@@ -4267,51 +4467,73 @@
       "title": "AI Ethics Specialist",
       "track": "Data & AI Governance",
       "fieldSlug": "ai-ml",
-      "matchedCount": 4,
+      "matchedCount": 52,
       "sampleJobs": [
         {
-          "slug": "staff-software-engineer-safeguards-infrastru-anthropic-csv-arc-36",
-          "title": "Staff+ Software Engineer, Safeguards Infrastructure",
-          "company": "anthropic",
-          "location": "London",
+          "slug": "accounting-analytics-bi-engineer-anthropic-ghb5471539008",
+          "title": "Accounting Analytics & BI Engineer",
+          "company": "Anthropic",
+          "location": "San Francisco, NY",
           "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/anthropic/staff-software-engineer-safeguards-infrastructure-london-381094",
-          "source": "Arbeitnow",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5471539008",
+          "source": "Anthropic",
           "hasDetailPage": true
         },
         {
-          "slug": "ai-safety-expert-fully-remote-up-to-37-task-mercor-csv-arc-1911",
-          "title": "AI Safety Expert - Fully Remote | Up to $37/task",
-          "company": "Mercor",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/ai-safety-expert-fully-remote-up-to-37-task?utm_source=api",
-          "source": "Himalayas",
+          "slug": "ai-infrastructure-operations-demand-planni-anthropic-ghb5382750008",
+          "title": "AI Infrastructure Operations, Demand Planning",
+          "company": "Anthropic",
+          "location": "San Francisco, NY",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5382750008",
+          "source": "Anthropic",
           "hasDetailPage": true
         },
         {
-          "slug": "ai-safety-expert-red-team-ai-trainer-mercor-csv-arc-1912",
-          "title": "AI Safety Expert - Red Team - AI Trainer",
-          "company": "Mercor",
-          "location": "Pakistan",
-          "workMode": "Remote",
-          "salary": "USD 20-22 / hourly",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/ai-safety-expert-red-team-ai-trainer?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
+          "slug": "ai-outcomes-manager-enterprise-tech-anthropic-ghb5454800008",
+          "title": "AI Outcomes Manager, Enterprise Tech",
+          "company": "Anthropic",
+          "location": "San Francisco, NY",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5454800008",
+          "source": "Anthropic",
+          "hasDetailPage": true
         },
         {
-          "slug": "information-security-analyst-mercor-csv-arc-1916",
-          "title": "Information Security Analyst",
-          "company": "Mercor",
-          "location": "United States",
+          "slug": "ai-outcomes-manager-financial-services-anthropic-ghb5391062008",
+          "title": "AI Outcomes Manager, Financial Services",
+          "company": "Anthropic",
+          "location": "Austin +7",
           "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/information-security-analyst-3469747406?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5391062008",
+          "source": "Anthropic",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "ai-outcomes-manager-gsi-anthropic-ghb4986159008",
+          "title": "AI Outcomes Manager, GSI",
+          "company": "Anthropic",
+          "location": "San Francisco +4",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/4986159008",
+          "source": "Anthropic",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "ai-outcomes-manager-industries-anthropic-ghb5068570008",
+          "title": "AI Outcomes Manager, Industries",
+          "company": "Anthropic",
+          "location": "New York City, NY",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5068570008",
+          "source": "Anthropic",
+          "hasDetailPage": true
         }
       ]
     },
@@ -4395,8 +4617,19 @@
       "title": "Hardware Engineer",
       "track": "Infrastructure, Hardware & Support",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 4,
+      "matchedCount": 5,
       "sampleJobs": [
+        {
+          "slug": "principal-hardware-engineer-psiquantum-ghb8200617003",
+          "title": "Principal Hardware Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8200617003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
         {
           "slug": "linux-software-engineer-ubuntu-for-next-gen--canonical-managed-po-csv-arc-127",
           "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)",
@@ -4406,7 +4639,7 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.fr/jobs/companies/canonical-managed-posts/linux-software-engineer-ubuntu-for-next-gen-silicon-multiple-roles-and-seniority-levels-paris-220430",
           "source": "Arbeitnow",
-          "hasDetailPage": true
+          "hasDetailPage": false
         },
         {
           "slug": "senior-field-hardware-engineer-geotab-csv-arc-2113",
@@ -4448,7 +4681,7 @@
       "title": "IT Auditor",
       "track": "Infrastructure, Hardware & Support",
       "fieldSlug": "cybersecurity",
-      "matchedCount": 3,
+      "matchedCount": 4,
       "sampleJobs": [
         {
           "slug": "aprio-ph-associate-information-assurance-ser-aprio-csv-arc-1806",
@@ -4482,6 +4715,17 @@
           "applyUrl": "https://himalayas.app/companies/datavant/jobs/sr-application-security-architect-fedramp?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
+        },
+        {
+          "slug": "customer-security-compliance-specialist-cloudflare-ghb8311164",
+          "title": "Customer Security Compliance Specialist",
+          "company": "Cloudflare",
+          "location": "Global",
+          "workMode": "Hybrid",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/8311164?gh_jid=8311164",
+          "source": "Cloudflare Careers",
+          "hasDetailPage": false
         }
       ]
     },
@@ -4490,7 +4734,7 @@
       "title": "IT Operations Manager",
       "track": "Infrastructure, Hardware & Support",
       "fieldSlug": "networking-sysadmin",
-      "matchedCount": 8,
+      "matchedCount": 11,
       "sampleJobs": [
         {
           "slug": "binance-accelerator-program-techops-engineer-binance-csv-arc-1586",
@@ -4526,6 +4770,17 @@
           "hasDetailPage": false
         },
         {
+          "slug": "it-operations-engineer-vercel-ghb6179794004",
+          "title": "IT Operations Engineer",
+          "company": "Vercel",
+          "location": "New York City",
+          "workMode": "Hybrid",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/vercel/jobs/6179794004",
+          "source": "Vercel Careers",
+          "hasDetailPage": false
+        },
+        {
           "slug": "systems-engineer-it-operations-80-100-m-w-upgreat-ag-csv-arc-2060",
           "title": "Systems Engineer IT Operations 80-100% (m/w)",
           "company": "UPGREAT AG",
@@ -4544,17 +4799,6 @@
           "workMode": "Onsite",
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.fr/jobs/companies/canonical-managed-posts/senior-site-reliability-gitops-engineer-paris-104986",
-          "source": "Arbeitnow",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "senior-it-operations-cloud-engineer-m-w-d-reos-gmbh-csv-arc-1535",
-          "title": "Senior IT Operations & Cloud Engineer (m/w/d)",
-          "company": "Reos GmbH",
-          "location": "Hamburg",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/reos-gmbh/senior-it-operations-cloud-engineer-hamburg-457883",
           "source": "Arbeitnow",
           "hasDetailPage": false
         }
@@ -4585,8 +4829,19 @@
       "title": "Data Center Technician",
       "track": "Infrastructure, Hardware & Support",
       "fieldSlug": "networking-sysadmin",
-      "matchedCount": 3,
+      "matchedCount": 14,
       "sampleJobs": [
+        {
+          "slug": "area-lead-data-center-security-operations--anthropic-ghb5491501008",
+          "title": "Area Lead, Data Center Security Operations (NORAM - North East)",
+          "company": "Anthropic",
+          "location": "New York City, NY",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5491501008",
+          "source": "Anthropic",
+          "hasDetailPage": true
+        },
         {
           "slug": "regional-data-center-security-manager-nebius-csv-arc-1926",
           "title": "Regional Data Center Security Manager",
@@ -4619,6 +4874,28 @@
           "applyUrl": "https://jobicy.com/jobs/164916-vp-engineering-data-center-design",
           "source": "Jobicy",
           "hasDetailPage": false
+        },
+        {
+          "slug": "data-center-controls-engineer-anthropic-wwr62",
+          "title": "Data Center Controls Engineer",
+          "company": "Anthropic",
+          "location": "Anywhere in the World",
+          "workMode": "Remote",
+          "salary": "Remote Package",
+          "applyUrl": "https://weworkremotely.com/remote-jobs/anthropic-data-center-controls-engineer",
+          "source": "WeWorkRemotely",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "data-center-infrastructure-management-dcim-cloudflare-ghb7736431",
+          "title": "Data Center Infrastructure Management (DCIM) Administrator - Infrastructure Operations",
+          "company": "Cloudflare",
+          "location": "Global",
+          "workMode": "Hybrid",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://boards.greenhouse.io/cloudflare/jobs/7736431?gh_jid=7736431",
+          "source": "Cloudflare Careers",
+          "hasDetailPage": false
         }
       ]
     },
@@ -4627,7 +4904,7 @@
       "title": "Desktop Support Technician",
       "track": "Infrastructure, Hardware & Support",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 4,
+      "matchedCount": 6,
       "sampleJobs": [
         {
           "slug": "it-helpdesk-engineer-learnd-csv-asj-100",
@@ -4671,6 +4948,28 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.nl/jobs/companies/h-tech-supports/desktop-support-specialist-amsterdam-319491",
           "source": "Arbeitnow",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "linux-desktop-support-engineer-london-uk-o-canonical-ghb8318647",
+          "title": "Linux Desktop Support Engineer (London UK office)",
+          "company": "Canonical",
+          "location": "Office Based - London, UK",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8318647",
+          "source": "Canonical Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "linux-desktop-support-associate-london-uk--canonical-ghb8318602",
+          "title": "Linux Desktop Support Associate (London UK office)",
+          "company": "Canonical",
+          "location": "Office Based - London, UK",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8318602",
+          "source": "Canonical Careers",
           "hasDetailPage": false
         }
       ]
@@ -4741,8 +5040,30 @@
       "title": "Technical Program Manager",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 1,
+      "matchedCount": 6,
       "sampleJobs": [
+        {
+          "slug": "principal-technical-program-manager-gitlab-ghb8693068002",
+          "title": "Principal Technical Program Manager",
+          "company": "GitLab",
+          "location": "Canada; Remote, United States",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002",
+          "source": "GitLab Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "senior-photonic-technical-program-manager-psiquantum-ghb7695744003",
+          "title": "Senior Photonic Technical Program Manager",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=7695744003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
         {
           "slug": "lead-technical-program-manager-ai-platform-wayve-csv-arc-1790",
           "title": "Lead Technical Program Manager, AI Platform",
@@ -4752,7 +5073,40 @@
           "salary": "Competitive",
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/wayve/lead-technical-program-manager-ai-platform-london-488760",
           "source": "Arbeitnow",
-          "hasDetailPage": true
+          "hasDetailPage": false
+        },
+        {
+          "slug": "technical-program-manager-ai-figma-ghb6261622004",
+          "title": "Technical Program Manager, AI",
+          "company": "Figma",
+          "location": "New York, NY • United States",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://boards.greenhouse.io/figma/jobs/6261622004?gh_jid=6261622004",
+          "source": "Figma Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "technical-program-manager-infrastructure-figma-ghb6020719004",
+          "title": "Technical Program Manager - Infrastructure",
+          "company": "Figma",
+          "location": "San Francisco, CA • New York, NY • United ",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://boards.greenhouse.io/figma/jobs/6020719004?gh_jid=6020719004",
+          "source": "Figma Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "senior-technical-program-manager-ramp-ash31",
+          "title": "Senior Technical Program Manager",
+          "company": "Ramp",
+          "location": "New York, NY (HQ)",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://jobs.ashbyhq.com/ramp/8be55ffc-d512-4ef3-a14d-3a4cb29a60d4",
+          "source": "Ramp Careers",
+          "hasDetailPage": false
         }
       ]
     },
@@ -4761,7 +5115,7 @@
       "title": "Developer Advocate / Developer Relations (DevRel)",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 5,
+      "matchedCount": 10,
       "sampleJobs": [
         {
           "slug": "senior-developer-advocate-opentelemetry-datadog-csv-arc-208",
@@ -4816,6 +5170,17 @@
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/151723-developer-advocate-service-management",
           "source": "Jobicy",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "senior-developer-advocate-gitlab-ghb8838202002",
+          "title": "Senior Developer Advocate",
+          "company": "GitLab",
+          "location": "Canada; Remote, United States",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8838202002",
+          "source": "GitLab Careers",
           "hasDetailPage": false
         }
       ]
@@ -4907,7 +5272,7 @@
       "title": "Pre-Sales / Solutions Engineer",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "cloud-computing",
-      "matchedCount": 45,
+      "matchedCount": 87,
       "sampleJobs": [
         {
           "slug": "software-development-engineer-aws-forward-deployed-engineering-amazon-gh39",
@@ -4943,6 +5308,17 @@
           "hasDetailPage": true
         },
         {
+          "slug": "senior-solutions-engineer-acquisition-mid--grafana-labs-ghb6239639004",
+          "title": "Senior Solutions Engineer, Acquisition | Mid Atlantic or Southeast | Remote",
+          "company": "Grafana Labs",
+          "location": "United States (Remote)",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/grafanalabs/jobs/6239639004",
+          "source": "Grafana Labs Careers",
+          "hasDetailPage": true
+        },
+        {
           "slug": "solutions-engineer-goodfit-arb135",
           "title": "Solutions Engineer",
           "company": "Goodfit",
@@ -4963,17 +5339,6 @@
           "applyUrl": "https://www.arbeitnow.com/jobs/companies/lyceum/forward-deployed-engineer-berlin-442412",
           "source": "Arbeitnow",
           "hasDetailPage": true
-        },
-        {
-          "slug": "senior-forward-deployed-engineer-all-genders-germany-linro-arb36",
-          "title": "Senior Forward Deployed Engineer (all genders) - Germany",
-          "company": "Linro",
-          "location": "Germany",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/linro/senior-forward-deployed-engineer-all-genders-germany-450343",
-          "source": "Arbeitnow",
-          "hasDetailPage": true
         }
       ]
     },
@@ -4982,10 +5347,10 @@
       "title": "Customer Success Engineer",
       "track": "Product, Growth & Consulting",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 6,
+      "matchedCount": 10,
       "sampleJobs": [
         {
-          "slug": "customer-success-engineer-west-cribl-wwr15",
+          "slug": "customer-success-engineer-west-cribl-wwr16",
           "title": "Customer Success Engineer, West",
           "company": "Cribl",
           "location": "Anywhere in the World",
@@ -5057,7 +5422,7 @@
       "title": "Chief Technology Officer (CTO)",
       "track": "Leadership & Executive",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 35,
+      "matchedCount": 77,
       "sampleJobs": [
         {
           "slug": "senior-it-security-consultant-penetration-te-yekta-it-gmbh-csv-asj-80",
@@ -5115,14 +5480,14 @@
           "hasDetailPage": true
         },
         {
-          "slug": "consulting-architect-public-sector-elastic-arb168",
-          "title": "Consulting Architect (Public Sector)",
-          "company": "Elastic",
-          "location": "Paris",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.fr/jobs/companies/elastic/consulting-architect-public-sector-paris-429521",
-          "source": "Arbeitnow",
+          "slug": "applied-ai-architect-public-sector-anthropic-ghb5382518008",
+          "title": "Applied AI Architect, Public Sector",
+          "company": "Anthropic",
+          "location": "Washington, DC",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5382518008",
+          "source": "Anthropic",
           "hasDetailPage": true
         }
       ]
@@ -5224,7 +5589,7 @@
       "title": "Engineering Manager",
       "track": "Leadership & Executive",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 50,
+      "matchedCount": 130,
       "sampleJobs": [
         {
           "slug": "engineering-manager-digital-payment-f-m-d-decathlontechnology-arb153",
@@ -5238,7 +5603,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "engineering-manager-government-cloud-tines-wwr30",
+          "slug": "engineering-manager-government-cloud-tines-wwr31",
           "title": "Engineering Manager - Government Cloud",
           "company": "Tines",
           "location": "Anywhere in the World",
@@ -5246,6 +5611,17 @@
           "salary": "Remote Package",
           "applyUrl": "https://weworkremotely.com/remote-jobs/tines-engineering-manager-government-cloud",
           "source": "WeWorkRemotely",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "engineering-manager-dedicated-integrations-gitlab-ghb8636648002",
+          "title": "Engineering Manager, Dedicated Integrations",
+          "company": "GitLab",
+          "location": "United Kingdom",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8636648002",
+          "source": "GitLab Careers",
           "hasDetailPage": true
         },
         {
@@ -5280,17 +5656,6 @@
           "applyUrl": "https://www.arbeitnow.co.uk/jobs/companies/hargreaves-lansdown/software-engineering-manager-trading-welcome-building-414792",
           "source": "Arbeitnow",
           "hasDetailPage": true
-        },
-        {
-          "slug": "engineering-manager-serverless-containers-mistral-ai-arb192",
-          "title": "Engineering Manager, Serverless Containers",
-          "company": "Mistral.ai",
-          "location": "Paris",
-          "workMode": "Hybrid",
-          "salary": "Market Rate (EU/Global)",
-          "applyUrl": "https://www.arbeitnow.fr/jobs/companies/mistralai/engineering-manager-serverless-containers-paris-210638",
-          "source": "Arbeitnow",
-          "hasDetailPage": false
         }
       ]
     },
@@ -5299,8 +5664,19 @@
       "title": "IT Director",
       "track": "Leadership & Executive",
       "fieldSlug": "networking-sysadmin",
-      "matchedCount": 4,
+      "matchedCount": 5,
       "sampleJobs": [
+        {
+          "slug": "director-of-engineering-database-excellenc-gitlab-ghb8853843002",
+          "title": "Director of Engineering, Database Excellence",
+          "company": "GitLab",
+          "location": "Canada; Remote, United States",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002",
+          "source": "GitLab Careers",
+          "hasDetailPage": true
+        },
         {
           "slug": "director-software-engineering-network-automa-zayo-group-csv-arc-635",
           "title": "Director, Software Engineering – Network Automation and AI Solutions",
@@ -5321,7 +5697,7 @@
           "salary": "$245k – $307k/yr",
           "applyUrl": "https://himalayas.app/companies/capital-one/jobs/director-full-stack-engineer-shopping-tech-remote-eligible?utm_source=api",
           "source": "Himalayas",
-          "hasDetailPage": true
+          "hasDetailPage": false
         },
         {
           "slug": "sr-director-full-stack-engineer-shopping-tec-capital-one-csv-arc-681",
@@ -5352,7 +5728,7 @@
       "title": "Tech Lead / Team Lead",
       "track": "Leadership & Executive",
       "fieldSlug": "software-engineering",
-      "matchedCount": 72,
+      "matchedCount": 78,
       "sampleJobs": [
         {
           "slug": "senior-security-engineer-splunk-siem-ncs-pte-ltd-csv-asj-78",
@@ -5377,7 +5753,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "staff-software-engineer-product-security-maven-clinic-wwr9",
+          "slug": "staff-software-engineer-product-security-maven-clinic-wwr10",
           "title": "Staff Software Engineer - Product Security",
           "company": "Maven Clinic",
           "location": "Anywhere in the World",
@@ -5388,7 +5764,7 @@
           "hasDetailPage": true
         },
         {
-          "slug": "staff-software-engineer-infrastructure-maven-clinic-wwr11",
+          "slug": "staff-software-engineer-infrastructure-maven-clinic-wwr12",
           "title": "Staff Software Engineer, Infrastructure",
           "company": "Maven Clinic",
           "location": "Anywhere in the World",
@@ -5556,7 +5932,7 @@
       "title": "Firmware Engineer",
       "track": "Deep Tech, Hardware & Telecom",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 8,
+      "matchedCount": 78,
       "sampleJobs": [
         {
           "slug": "embedded-softwareentwickler-audio-voip-m-w-x-k-tronik-gmbh-csv-arc-330",
@@ -5570,6 +5946,50 @@
           "hasDetailPage": true
         },
         {
+          "slug": "sr-hpc-engineer-platforms-psiquantum-ghb8052209003",
+          "title": "Sr. HPC Engineer - Platforms",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8052209003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "staff-optomechanical-photonics-packaging-e-psiquantum-ghb7767551003",
+          "title": "Staff Optomechanical / Photonics Packaging Engineer",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=7767551003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "principal-hardware-engineer-psiquantum-ghb8200617003",
+          "title": "Principal Hardware Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8200617003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "senior-photonic-technical-program-manager-psiquantum-ghb7695744003",
+          "title": "Senior Photonic Technical Program Manager",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=7695744003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
           "slug": "software-engineer-kernel-and-bios-dublin-ire-arista-networks-csv-arc-41",
           "title": "Software Engineer, Kernel and BIOS - Dublin, Ireland",
           "company": "Arista Networks",
@@ -5579,50 +5999,6 @@
           "applyUrl": "https://himalayas.app/companies/arista-networks/jobs/software-engineer-kernel-and-bios-dublin-ireland?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": false
-        },
-        {
-          "slug": "embedded-systems-engineer-fpga-expert-mercor-csv-arc-2039",
-          "title": "Embedded Systems Engineer - FPGA Expert",
-          "company": "Mercor",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "USD 100-120 / hourly",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/embedded-systems-engineer-fpga-expert?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "software-engineer-edge-cloud-m-f-d-1komma5-csv-arc-2",
-          "title": "Software Engineer - Edge & Cloud (m/f/d)",
-          "company": "1KOMMA5˚",
-          "location": "Berlin, Remote",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/1komma50/software-engineer-edge-cloud-berlin-280496",
-          "source": "Arbeitnow",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "software-engineer-edge-cloud-m-w-d-1komma5-csv-arc-3",
-          "title": "Software Engineer - Edge & Cloud (m/w/d)",
-          "company": "1KOMMA5˚",
-          "location": "Berlin, Remote",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/1komma50/software-engineer-edge-cloud-berlin-16107",
-          "source": "Arbeitnow",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "senior-software-engineer-solar-tracker-platf-ideematec-deutschlan-csv-arc-305",
-          "title": "Senior Software Engineer | Solar Tracker Platform (gn)",
-          "company": "Ideematec Deutschland GmbH",
-          "location": "Wallerfing",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.com/jobs/companies/ideematec-deutschland-gmbh/senior-software-engineer-solar-tracker-platform-gn-wallerfing-310520",
-          "source": "Arbeitnow",
-          "hasDetailPage": false
         }
       ]
     },
@@ -5631,7 +6007,7 @@
       "title": "FPGA / ASIC Design Engineer",
       "track": "Deep Tech, Hardware & Telecom",
       "fieldSlug": "enterprise-emerging",
-      "matchedCount": 4,
+      "matchedCount": 73,
       "sampleJobs": [
         {
           "slug": "senior-engineer-software-microchip-technology-csv-asj-6",
@@ -5656,26 +6032,48 @@
           "hasDetailPage": true
         },
         {
-          "slug": "applied-machine-learning-engineer-ai-for-vls-nvidia-csv-asj-48",
-          "title": "Applied Machine Learning Engineer - AI for VLSI Design - New College Grad 2026",
-          "company": "NVIDIA",
-          "location": "Santa Clara - CA - USA",
+          "slug": "sr-hpc-engineer-platforms-psiquantum-ghb8052209003",
+          "title": "Sr. HPC Engineer - Platforms",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
           "workMode": "Onsite",
-          "salary": "$109k – $215k/yr",
-          "applyUrl": "https://www.linkedin.com/jobs/view/applied-machine-learning-engineer-ai-for-vlsi-design-new-college-grad-2026-at-nvidia-4471973424",
-          "source": "LinkedIn",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8052209003",
+          "source": "PsiQuantum Careers",
           "hasDetailPage": true
         },
         {
-          "slug": "embedded-systems-engineer-fpga-expert-mercor-csv-arc-2039",
-          "title": "Embedded Systems Engineer - FPGA Expert",
-          "company": "Mercor",
-          "location": "Worldwide",
-          "workMode": "Remote",
-          "salary": "USD 100-120 / hourly",
-          "applyUrl": "https://himalayas.app/companies/mercor/jobs/embedded-systems-engineer-fpga-expert?utm_source=api",
-          "source": "Himalayas",
-          "hasDetailPage": false
+          "slug": "staff-optomechanical-photonics-packaging-e-psiquantum-ghb7767551003",
+          "title": "Staff Optomechanical / Photonics Packaging Engineer",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=7767551003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "principal-hardware-engineer-psiquantum-ghb8200617003",
+          "title": "Principal Hardware Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8200617003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "senior-photonic-technical-program-manager-psiquantum-ghb7695744003",
+          "title": "Senior Photonic Technical Program Manager",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=7695744003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
         }
       ]
     },
@@ -5684,15 +6082,82 @@
       "title": "Quantum Computing Researcher",
       "track": "Deep Tech, Hardware & Telecom",
       "fieldSlug": "ai-ml",
-      "matchedCount": 0,
-      "sampleJobs": []
+      "matchedCount": 69,
+      "sampleJobs": [
+        {
+          "slug": "sr-hpc-engineer-platforms-psiquantum-ghb8052209003",
+          "title": "Sr. HPC Engineer - Platforms",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8052209003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "staff-optomechanical-photonics-packaging-e-psiquantum-ghb7767551003",
+          "title": "Staff Optomechanical / Photonics Packaging Engineer",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=7767551003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "principal-hardware-engineer-psiquantum-ghb8200617003",
+          "title": "Principal Hardware Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8200617003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "senior-photonic-technical-program-manager-psiquantum-ghb7695744003",
+          "title": "Senior Photonic Technical Program Manager",
+          "company": "PsiQuantum",
+          "location": "Palo Alto, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=7695744003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": true
+        },
+        {
+          "slug": "cryogenic-electrical-interconnect-engineer-psiquantum-ghb8010626003",
+          "title": "Cryogenic Electrical Interconnect Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8010626003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "cryogenic-mechanical-engineer-psiquantum-ghb8200573003",
+          "title": "Cryogenic Mechanical Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=8200573003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": false
+        }
+      ]
     },
     {
       "slug": "telecom-engineer",
       "title": "Telecom Engineer",
       "track": "Deep Tech, Hardware & Telecom",
       "fieldSlug": "networking-sysadmin",
-      "matchedCount": 6,
+      "matchedCount": 7,
       "sampleJobs": [
         {
           "slug": "sr-exploit-developer-cheltenham-uk-vulncheck-inc-csv-arc-1993",
@@ -5739,6 +6204,17 @@
           "hasDetailPage": false
         },
         {
+          "slug": "staff-fiber-optics-system-engineer-psiquantum-ghb7918361003",
+          "title": "Staff Fiber Optics System Engineer",
+          "company": "PsiQuantum",
+          "location": "Milpitas, California",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://www.psiquantum.com/apply?gh_jid=7918361003",
+          "source": "PsiQuantum Careers",
+          "hasDetailPage": false
+        },
+        {
           "slug": "telecom-engineer-five9-csv-arc-1649",
           "title": "Telecom Engineer",
           "company": "Five9",
@@ -5747,17 +6223,6 @@
           "salary": "Competitive",
           "applyUrl": "https://jobicy.com/jobs/151643-telecom-engineer-2",
           "source": "Jobicy",
-          "hasDetailPage": false
-        },
-        {
-          "slug": "senior-software-engineer-python-telecom-prostaff-schweiz-gmb-csv-arc-468",
-          "title": "Senior Software Engineer (Python, Telecom)",
-          "company": "PROSTAFF Schweiz GmbH",
-          "location": "Bern",
-          "workMode": "Onsite",
-          "salary": "Competitive",
-          "applyUrl": "https://www.arbeitnow.ch/jobs/companies/prostaff-schweiz-gmbh/senior-software-engineer-python-telecom-bern-342975",
-          "source": "Arbeitnow",
           "hasDetailPage": false
         }
       ]
@@ -5809,7 +6274,7 @@
       "title": "Storage Engineer",
       "track": "Deep Tech, Hardware & Telecom",
       "fieldSlug": "databases-dba",
-      "matchedCount": 5,
+      "matchedCount": 6,
       "sampleJobs": [
         {
           "slug": "senior-infrastructure-engineer-nine-csv-asj-87",
@@ -5845,6 +6310,17 @@
           "hasDetailPage": true
         },
         {
+          "slug": "senior-ceph-storage-engineer-sre-godaddy-csv-arc-1658",
+          "title": "Senior Ceph Storage Engineer- SRE",
+          "company": "GoDaddy",
+          "location": "USA",
+          "workMode": "Remote",
+          "salary": "Competitive",
+          "applyUrl": "https://jobicy.com/jobs/164643-senior-ceph-storage-engineer-sre",
+          "source": "Jobicy",
+          "hasDetailPage": true
+        },
+        {
           "slug": "lead-site-reliability-engineer-object-storag-vinteden-csv-arc-1784",
           "title": "Lead Site Reliability Engineer, Object Storage",
           "company": "Vinteden",
@@ -5856,14 +6332,14 @@
           "hasDetailPage": false
         },
         {
-          "slug": "senior-ceph-storage-engineer-sre-godaddy-csv-arc-1658",
-          "title": "Senior Ceph Storage Engineer- SRE",
-          "company": "GoDaddy",
-          "location": "USA",
-          "workMode": "Remote",
-          "salary": "Competitive",
-          "applyUrl": "https://jobicy.com/jobs/164643-senior-ceph-storage-engineer-sre",
-          "source": "Jobicy",
+          "slug": "engineering-manager-ceph-distributed-stora-canonical-ghb4175808",
+          "title": "Engineering Manager- Ceph & Distributed Storage",
+          "company": "Canonical",
+          "location": "Home Based - Americas; Home based - EMEA",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/4175808",
+          "source": "Canonical Careers",
           "hasDetailPage": false
         }
       ]
@@ -5873,7 +6349,7 @@
       "title": "Virtualization Engineer",
       "track": "Deep Tech, Hardware & Telecom",
       "fieldSlug": "networking-sysadmin",
-      "matchedCount": 2,
+      "matchedCount": 65,
       "sampleJobs": [
         {
           "slug": "it-infrastructure-hosting-engineer-netapp-inc-csv-asj-86",
@@ -5896,6 +6372,50 @@
           "applyUrl": "https://builtin.com/job/senior-infrastructure-engineer/12492987",
           "source": "Built In",
           "hasDetailPage": true
+        },
+        {
+          "slug": "embedded-linux-senior-software-engineer-op-canonical-ghb6189337",
+          "title": "Embedded Linux Senior Software Engineer - Optimisation",
+          "company": "Canonical",
+          "location": "Home based - Worldwide",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6189337",
+          "source": "Canonical Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "go-golang-software-engineer-developer-tool-canonical-ghb4857458",
+          "title": "Go (Golang) Software Engineer, Developer Tooling and Containers",
+          "company": "Canonical",
+          "location": "Home Based - APAC",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/4857458",
+          "source": "Canonical Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "engineering-manager-developer-tools-starcr-canonical-ghb6448580",
+          "title": "Engineering Manager - Developer Tools (Starcraft)",
+          "company": "Canonical",
+          "location": "Home Based - Americas",
+          "workMode": "Onsite",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/6448580",
+          "source": "Canonical Careers",
+          "hasDetailPage": false
+        },
+        {
+          "slug": "graduate-software-engineer-open-source-and-canonical-ghb8379825",
+          "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+          "company": "Canonical",
+          "location": "Home based - Worldwide",
+          "workMode": "Remote",
+          "salary": "Direct Employer Band",
+          "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/8379825",
+          "source": "Canonical Careers",
+          "hasDetailPage": false
         }
       ]
     },
@@ -5904,7 +6424,7 @@
       "title": "Performance / Load Test Engineer",
       "track": "Specialized Testing, Research & Compliance",
       "fieldSlug": "qa-testing",
-      "matchedCount": 2,
+      "matchedCount": 3,
       "sampleJobs": [
         {
           "slug": "senior-sqa-engineer-abacus-csv-asj-102",
@@ -5927,6 +6447,17 @@
           "applyUrl": "https://careers.sokin.com/jobs/8799915-qa-analyst-toronto",
           "source": "Sokin Careers",
           "hasDetailPage": true
+        },
+        {
+          "slug": "senior-developer-in-test-employer-lj19830",
+          "title": "Senior Developer in Test",
+          "company": "Employer #",
+          "location": "Porto, PT",
+          "workMode": "Hybrid",
+          "salary": "EUR 50k – 60k/yr",
+          "applyUrl": "https://landing.jobs/at/damia/senior-developer-in-test",
+          "source": "Landing.jobs",
+          "hasDetailPage": false
         }
       ]
     },
@@ -5999,7 +6530,7 @@
       "title": "UX Researcher",
       "track": "Specialized Testing, Research & Compliance",
       "fieldSlug": "ui-ux-product",
-      "matchedCount": 2,
+      "matchedCount": 3,
       "sampleJobs": [
         {
           "slug": "senior-user-researcher-18-month-contract-stackadapt-csv-asj-119",
@@ -6022,6 +6553,17 @@
           "applyUrl": "https://himalayas.app/companies/missing-link-security/jobs/ux-designer-iii-ohs-tta-hub?utm_source=api",
           "source": "Himalayas",
           "hasDetailPage": true
+        },
+        {
+          "slug": "sr-ux-researcher-uxr-2-112026-koru-ux-design-llp-wwr102",
+          "title": "Sr. UX Researcher (UXR-2-112026)",
+          "company": "Koru UX Design LLP",
+          "location": "Asia Only",
+          "workMode": "Remote",
+          "salary": "Remote Package",
+          "applyUrl": "https://weworkremotely.com/remote-jobs/koru-ux-design-llp-sr-ux-researcher-uxr-2-112026",
+          "source": "WeWorkRemotely",
+          "hasDetailPage": false
         }
       ]
     },

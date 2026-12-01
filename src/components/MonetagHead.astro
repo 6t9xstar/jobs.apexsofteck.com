@@ -1,12 +1,16 @@
 ---
 import { MONETAG } from '../config/monetag';
 const activeToken = MONETAG.metaVerificationToken.trim();
+const hasDeclarativeMultiTag = Boolean(MONETAG.enabled && MONETAG.multitagZoneId && MONETAG.multitagScriptUrl);
 ---
 {activeToken && <meta name="monetag" content={activeToken} />}
 <link rel="dns-prefetch" href={`https://${MONETAG.multitagDomain}`} />
 <link rel="dns-prefetch" href={`https://${MONETAG.pushDomain}`} />
 <link rel="dns-prefetch" href={`https://${MONETAG.inPagePushDomain}`} />
-<script is:inline define:vars={{ monetagCfg: MONETAG }}>
+{hasDeclarativeMultiTag && (
+  <script src={MONETAG.multitagScriptUrl} data-zone={MONETAG.multitagZoneId} async data-cfasync="false" is:inline />
+)}
+<script is:inline define:vars={{ monetagCfg: MONETAG, declarativeMultiTag: hasDeclarativeMultiTag }}>
   (function () {
     window.apexMonetagCfg = monetagCfg;
     window.apexMonetagLoaded = false;
@@ -26,6 +30,7 @@ const activeToken = MONETAG.metaVerificationToken.trim();
       var s = document.createElement('script');
       s.src = src;
       s.async = true;
+      s.setAttribute('data-cfasync', 'false');
       if (attrs) {
         Object.keys(attrs).forEach(function (k) {
           s.dataset[k] = attrs[k];
@@ -36,17 +41,17 @@ const activeToken = MONETAG.metaVerificationToken.trim();
 
     window.apexLoadMonetag = function () {
       if (window.apexMonetagLoaded || !monetagCfg.enabled || !getConsent()) return;
-      var hasAnyZone =
-        monetagCfg.multitagZoneId ||
+      var hasDynamicZone =
+        (!declarativeMultiTag && monetagCfg.multitagZoneId) ||
         monetagCfg.inPagePushZoneId ||
         monetagCfg.vignetteZoneId ||
         monetagCfg.pushZoneId;
-      if (!hasAnyZone) return;
+      if (!hasDynamicZone) return;
 
       window.apexMonetagLoaded = true;
 
-      if (monetagCfg.multitagZoneId) {
-        appendTag('https://' + monetagCfg.multitagDomain + '/tag.min.js', {
+      if (!declarativeMultiTag && monetagCfg.multitagZoneId) {
+        appendTag(monetagCfg.multitagScriptUrl || ('https://' + monetagCfg.multitagDomain + '/tag.min.js'), {
           zone: String(monetagCfg.multitagZoneId),
         });
       }

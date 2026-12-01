@@ -149,7 +149,7 @@ export const IT_FIELDS: ItField[] = [
     summary: 'PostgreSQL internals, query planner tuning, distributed SQL, MySQL high availability, MongoDB, Redis, and storage engines.',
     salaryRangeUsd: '$90k – $190k',
     demandLevel: 'High',
-    keywords: ['dba', 'database administrator', 'database engineer', 'database programmer', 'database', 'postgresql', 'postgres', 'mysql', 'mongodb', 'redis', 'oracle dba', 'sql server', 'clickhouse', 'cassandra', 'cockroachdb', 'storage engineer', 'dynamodb'],
+    keywords: ['dba', 'database administrator', 'database engineer', 'database programmer', 'database', 'postgresql', 'postgres', 'mysql', 'mongodb', 'redis', 'oracle dba', 'sql server', 'clickhouse', 'cassandra', 'cockroachdb', 'storage engine', 'storage engineer', 'dynamodb', 'wiredtiger'],
     coreSkills: ['PostgreSQL MVCC, VACUUM & Query Plans', 'Replication, Sharding & PitR Backups', 'Connection Pooling (PgBouncer) & HA', 'ClickHouse / Time-Series / Vector Indexes', 'Zero-Downtime Schema Migrations'],
     certifications: ['PostgreSQL Certified Associate', 'Oracle Database Admin', 'MongoDB Associate DBA'],
     roadmapUrl: 'https://roadmap.sh/postgresql-dba',

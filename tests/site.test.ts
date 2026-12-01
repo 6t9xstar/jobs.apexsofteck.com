@@ -90,10 +90,13 @@ describe('Built Static Dist Verification', () => {
     }
   });
 
-  test('homepage renders valid Schema.org JSON-LD @graph, unslopped tokens, and Monetag hooks', () => {
+  test('homepage renders valid Schema.org JSON-LD @graph, unslopped tokens, and Monetag MultiTag zone 318786', () => {
     const html = readFileSync(path.join(DIST, 'index.html'), 'utf8');
     expect(html).toContain('<meta name="color-scheme" content="light dark">');
     expect(html).toContain('application/ld+json');
+    expect(html).toContain('https://quge5.com/88/tag.min.js');
+    expect(html).toContain('data-zone="318786"');
+    expect(html).toContain('data-cfasync="false"');
     expect(html).toContain('apexLoadMonetag');
     expect(html).toContain('SearchAction');
     expect(html).toContain('<main id="main-content"');
