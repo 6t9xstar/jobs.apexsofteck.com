@@ -1,0 +1,15 @@
+{
+  "enabled": false,
+  "domain": "jobs.apexsofteck.com",
+  "metaVerificationToken": "",
+  "multitagZoneId": "",
+  "multitagDomain": "nap5k.com",
+  "pushZoneId": "",
+  "pushDomain": "3nbf4.com",
+  "inPagePushZoneId": "",
+  "inPagePushDomain": "psege.com",
+  "vignetteZoneId": "",
+  "vignetteDomain": "al5sm.com",
+  "directLinkUrl": "",
+  "notes": "Paste your verified Monetag zone IDs from https://publishers.monetag.com for jobs.apexsofteck.com or set GitHub Actions secrets MONETAG_* before deploy."
+}

@@ -1,0 +1,66 @@
+name: Sync Worldwide IT Jobs & Deploy Site
+
+on:
+  schedule:
+    # Runs every 6 hours to fetch fresh global IT jobs & GitHub star counts
+    - cron: '0 */6 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile || bun install
+
+      - name: Sync worldwide IT jobs, GitHub repos, and remote employers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bun run sync
+
+      - name: Build Astro static bundle with Monetag & SEO
+        env:
+          MONETAG_ENABLED: ${{ secrets.MONETAG_ENABLED || 'true' }}
+          MONETAG_META_TOKEN: ${{ secrets.MONETAG_META_TOKEN || '' }}
+          MONETAG_MULTITAG_ZONE: ${{ secrets.MONETAG_MULTITAG_ZONE || '' }}
+          MONETAG_PUSH_ZONE: ${{ secrets.MONETAG_PUSH_ZONE || '' }}
+          MONETAG_INPAGE_ZONE: ${{ secrets.MONETAG_INPAGE_ZONE || '' }}
+          MONETAG_VIGNETTE_ZONE: ${{ secrets.MONETAG_VIGNETTE_ZONE || '' }}
+          MONETAG_DIRECT_LINK: ${{ secrets.MONETAG_DIRECT_LINK || '' }}
+        run: bun run build:fast
+
+      - name: Run integration & SEO assertions
+        run: bun test tests/
+
+      - name: Commit updated job snapshots (on schedule/manual run)
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/*.generated.json public/api/*.json
+          git diff --staged --quiet || (git commit -m "chore(sync): refresh worldwide IT jobs and GitHub metrics" && git push)
+
+      # Optional automated FTP deploy to Hostinger when secrets are configured:
+      # - HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USER, HOSTINGER_FTP_PASSWORD
+      - name: Deploy dist to Hostinger (when FTP secrets configured)
+        if: secrets.HOSTINGER_FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USER }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: /

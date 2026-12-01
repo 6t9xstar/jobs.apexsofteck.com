@@ -1,0 +1,49 @@
+---
+import { MONETAG } from '../config/monetag';
+
+interface Props {
+  placement: 'in-feed' | 'article-mid' | 'article-end' | 'sidebar';
+  title?: string;
+  description?: string;
+}
+
+const {
+  placement,
+  title = 'Explore Featured Remote Engineering & IT Certification Offers',
+  description = 'Curated partner tools, developer career platforms, and global IT hiring resources.',
+} = Astro.props;
+
+const directUrl = MONETAG.directLinkUrl.trim();
+const isActive = MONETAG.enabled && Boolean(directUrl || MONETAG.multitagZoneId || MONETAG.inPagePushZoneId);
+const slotId = `monetag-slot-${placement}`;
+---
+<aside class="ad-slot-shell my-6" aria-label="Sponsored career resource" data-monetag-slot={placement}>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
+        Sponsored • Career Partner {isActive ? '' : '(Monetag Ready)'}
+      </p>
+      <p class="text-sm font-semibold text-[var(--text)]">{title}</p>
+      <p class="text-xs text-[var(--muted)] max-w-2xl">{description}</p>
+    </div>
+    <div class="shrink-0" id={slotId}>
+      {directUrl ? (
+        <a
+          href={directUrl}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          class="btn-secondary text-xs"
+        >
+          View Partner Resource &rarr;
+        </a>
+      ) : (
+        <a
+          href="/platforms/"
+          class="btn-secondary text-xs"
+        >
+          Browse Global Platforms &rarr;
+        </a>
+      )}
+    </div>
+  </div>
+</aside>

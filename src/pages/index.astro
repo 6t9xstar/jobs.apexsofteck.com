@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JobCard from '../components/JobCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { IT_FIELDS, GLOBAL_REGIONS, JOB_PLATFORMS, CERTIFICATION_TRACKS } from '../data/taxonomy';
+import { EDITORIAL_ARTICLES } from '../data/articles';
+import jobsBundle from '../data/jobs.generated.json';
+import reposBundle from '../data/repos.generated.json';
+import type { NormalizedJob, NormalizedRepo } from '../../scripts/sync-it-ecosystem';
+
+const jobs = (jobsBundle.jobs || []) as NormalizedJob[];
+const repos = (reposBundle.repos || []) as NormalizedRepo[];
+
+const featuredJobs = jobs.slice(0, 6);
+const topRepos = repos.slice(0, 6);
+const topPlatforms = JOB_PLATFORMS.slice(0, 8);
+const syncedLabel = new Date(jobsBundle.syncedAt || Date.now()).toLocaleDateString('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+});
+
+const fieldCounts = jobs.reduce<Record<string, number>>((acc, j) => {
+  acc[j.fieldSlug] = (acc[j.fieldSlug] || 0) + 1;
+  return acc;
+}, {});
+
+const faqItems = [
+  {
+    q: 'How does ApexSofteck Jobs aggregate worldwide IT jobs?',
+    a: 'Our automated sync pipeline combines verified open feeds from Remotive, Arbeitnow, Himalayas, Jobicy, RemoteOK, We Work Remotely, and curated GitHub hiring lists across all 12 technical fields.',
+  },
+  {
+    q: 'Are there IT roles beyond generic Web Development?',
+    a: 'Yes. We track AI/MLOps, Cloud Architecture, DevOps & Kubernetes SRE, Cybersecurity & Pentesting, Linux & Cisco Networking, Power BI & Data Engineering, PostgreSQL DBAs, QA Automation, Mobile, UI/UX, and ERP/Embedded IT.',
+  },
+  {
+    q: 'How can open-source GitHub repositories help me qualify faster?',
+    a: 'We link every IT discipline directly to battle-tested GitHub roadmaps, interview handbooks, certification toolboxes (Ultimate IT Toolbox), and verified remote employer directories so you build verifiable proof of work.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title="Worldwide IT Jobs, GitHub Skills & Tech Platforms"
+  description="Browse live IT jobs across all 12 tech disciplines worldwide, discover top GitHub skill roadmaps and certification labs, compare 30+ hiring boards, and read career guides."
+  canonicalPath="/"
+  extraSchemas={[faqSchema]}
+>
+  <!-- Hero Section -->
+  <section class="border-b border-[var(--border)] bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.14),transparent_60%)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--accent)]">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Synced {syncedLabel} &bull; {jobs.length} Live Global IT Openings
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text)] leading-tight m-0">
+            Worldwide IT Jobs Across <span class="text-[var(--brand)]">All 12 Tech Fields</span> + GitHub Skill Intelligence
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--muted)] max-w-2xl m-0 leading-relaxed">
+            Built for engineers, cloud architects, security analysts, data specialists, and DevOps pros worldwide. Search verified global openings, map exact skills from top GitHub repositories, and compare borderless hiring platforms.
+          </p>
+
+          <search>
+            <form action="/jobs/" method="GET" class="flex flex-col sm:flex-row gap-3">
+              <label for="hero-q" class="visually-hidden">Search IT jobs, skills, or companies</label>
+              <input
+                type="search"
+                id="hero-q"
+                name="q"
+                placeholder="Search Kubernetes, Power BI, Rust, Cybersecurity, Remote..."
+                class="flex-1 min-block-size-[48px] px-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-base"
+              />
+              <button type="submit" class="btn-primary whitespace-nowrap">
+                Search {jobs.length}+ Jobs
+              </button>
+            </form>
+          </search>
+
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="text-[var(--muted)] py-1">Quick tracks:</span>
+            <a href="/fields/ai-ml/" class="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] no-underline hover:border-[var(--brand)]">AI &amp; MLOps</a>
+            <a href="/fields/cybersecurity/" class="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] no-underline hover:border-[var(--brand)]">Cybersecurity</a>
+            <a href="/fields/devops-sre/" class="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] no-underline hover:border-[var(--brand)]">DevOps &amp; SRE</a>
+            <a href="/fields/data-bi/" class="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] no-underline hover:border-[var(--brand)]">Power BI &amp; Data</a>
+            <a href="/regions/worldwide/" class="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--accent)] no-underline hover:border-[var(--accent)]">Work Anywhere</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="surface-card overflow-hidden p-3">
+            <img
+              src="/images/og-default.webp"
+              alt="ApexSofteck Jobs global IT career network overview"
+              width="1200"
+              height="630"
+              fetchpriority="high"
+              class="w-full h-auto rounded-xl object-cover"
+            />
+            <div class="grid grid-cols-3 gap-2 pt-3 text-center">
+              <div class="p-2.5 rounded-lg bg-[var(--surface-alt)]">
+                <p class="text-lg font-extrabold text-[var(--brand)] m-0">{jobs.length}</p>
+                <p class="text-[11px] text-[var(--muted)] m-0">Active Jobs</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--surface-alt)]">
+                <p class="text-lg font-extrabold text-[var(--accent)] m-0">12</p>
+                <p class="text-[11px] text-[var(--muted)] m-0">IT Fields</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--surface-alt)]">
+                <p class="text-lg font-extrabold text-[var(--text)] m-0">{JOB_PLATFORMS.length}</p>
+                <p class="text-[11px] text-[var(--muted)] m-0">Global Boards</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 IT Fields Matrix -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--text)] m-0">Browse All 12 IT Career Fields</h2>
+        <p class="text-sm text-[var(--muted)] mt-1 mb-0">Every IT discipline mapped to live openings, salary bands, certifications, and GitHub skill trees.</p>
+      </div>
+      <a href="/fields/" class="btn-secondary text-xs shrink-0">Compare All 12 Fields &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {IT_FIELDS.map((field) => (
+        <a href={`/fields/${field.slug}/`} class="surface-card p-5 no-underline text-inherit flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/15 text-[var(--brand)]">{field.code}</span>
+              <span class="text-xs font-semibold text-[var(--accent)]">{fieldCounts[field.slug] || 0} open</span>
+            </div>
+            <h3 class="text-base font-bold text-[var(--text)] m-0">{field.name}</h3>
+            <p class="text-xs text-[var(--muted)] mt-2 mb-0 line-clamp-2">{field.summary}</p>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--text)]">{field.salaryRangeUsd}</span>
+            <span class="text-[var(--brand)] font-medium">Explore &rarr;</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Latest Live IT Openings -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--text)] m-0">Latest Verified IT Openings</h2>
+        <p class="text-sm text-[var(--muted)] mt-1 mb-0">Pulled automatically from Remotive, Arbeitnow, Himalayas, Jobicy, RemoteOK, WeWorkRemotely &amp; GitHub.</p>
+      </div>
+      <a href="/jobs/" class="btn-primary text-xs shrink-0">Filter All {jobs.length} Jobs &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {featuredJobs.map((job) => <JobCard job={job} />)}
+    </div>
+
+    <AdSlot
+      placement="in-feed"
+      title="Compare Borderless Tech Hiring Boards, Remote Salaries & Visa Sponsors"
+      description="Explore 30+ global IT platforms and top-rated engineering certification labs without agency middlemen."
+    />
+  </section>
+
+  <!-- High-End GitHub Skill Repos + Certifications -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--text)] m-0">High-End GitHub Skill Repositories</h2>
+        <p class="text-sm text-[var(--muted)] mt-1 mb-0">Master missing skills using top-starred global roadmaps and ApexSofteck's open-source toolkits.</p>
+      </div>
+      <a href="/skills/" class="btn-secondary text-xs shrink-0">View All {repos.length} GitHub Repos &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {topRepos.map((repo) => (
+        <article class="surface-card p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-[var(--accent)]">{repo.category}</span>
+              <span class="text-xs font-mono text-[var(--muted)]">&#9733; {repo.stars.toLocaleString()}</span>
+            </div>
+            <h3 class="text-base font-bold text-[var(--text)] m-0">
+              <a href={repo.url} target="_blank" rel="noopener noreferrer" class="no-underline text-inherit hover:text-[var(--brand)]">
+                {repo.fullName}
+              </a>
+            </h3>
+            <p class="text-xs text-[var(--muted)] mt-2 mb-0">{repo.summary}</p>
+            <p class="text-xs text-[var(--text)] mt-2 mb-0 opacity-90"><strong>Career edge:</strong> {repo.whyUseIt}</p>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
+            <span class="font-mono text-[var(--muted)]">{repo.language}</span>
+            <a href={repo.url} target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] font-semibold no-underline">Open Repo &rarr;</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Certification Quick Strip -->
+    <div class="mt-8 surface-card p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <h3 class="text-lg font-bold text-[var(--text)] m-0">Verified Certification Lab Tracks (from Ultimate IT Toolbox)</h3>
+        <a href="/certifications/" class="text-xs font-semibold text-[var(--brand)] no-underline">Full Certification Map &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {CERTIFICATION_TRACKS.map((c) => (
+          <a href={`/certifications/#${c.slug}`} class="p-3.5 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] no-underline text-inherit hover:border-[var(--brand)]">
+            <p class="text-xs font-bold text-[var(--brand)] m-0">{c.vendor}</p>
+            <p class="text-sm font-bold text-[var(--text)] mt-0.5 mb-1">{c.name}</p>
+            <p class="text-xs text-[var(--muted)] m-0">{c.salaryImpact}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Worldwide Regions & Global Hiring Platforms -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 space-y-4">
+        <h2 class="text-2xl font-extrabold text-[var(--text)] m-0">Jobs by World Region</h2>
+        <p class="text-sm text-[var(--muted)] m-0">Find remote USD contracts, EU Blue Card relocation, US hubs, APAC teams, or Gulf roles.</p>
+        <div class="space-y-2.5">
+          {GLOBAL_REGIONS.map((reg) => (
+            <a href={`/regions/${reg.slug}/`} class="block surface-card p-4 no-underline text-inherit">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-[var(--text)]">{reg.name}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-[var(--brand)]">{reg.badge}</span>
+              </div>
+              <p class="text-xs text-[var(--muted)] mt-1 mb-0">{reg.salaryNote}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-extrabold text-[var(--text)] m-0">Top Worldwide Job Platforms</h2>
+          <a href="/platforms/" class="text-xs font-semibold text-[var(--brand)] no-underline">See All {JOB_PLATFORMS.length} Boards &rarr;</a>
+        </div>
+        <div tabindex="0" role="region" aria-label="Featured global IT job platforms" class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Platform</th>
+                <th scope="col">Region</th>
+                <th scope="col">Focus</th>
+                <th scope="col">Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topPlatforms.map((p) => (
+                <tr>
+                  <td>
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--brand)] no-underline hover:underline">
+                      {p.name}
+                    </a>
+                  </td>
+                  <td>{p.region}</td>
+                  <td class="text-xs text-[var(--muted)]">{p.focus.slice(0, 3).join(', ')}</td>
+                  <td><span class="text-xs px-2 py-0.5 rounded bg-[var(--surface-alt)]">{p.cost}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Blog Guides -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--text)] m-0">IT Career &amp; Skill Blog Guides</h2>
+        <p class="text-sm text-[var(--muted)] mt-1 mb-0">In-depth market playbooks, salary benchmarks, and technical portfolio guides across IT.</p>
+      </div>
+      <a href="/articles/" class="btn-secondary text-xs shrink-0">All {EDITORIAL_ARTICLES.length} Guides &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      {EDITORIAL_ARTICLES.slice(0, 4).map((post) => (
+        <article class="surface-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <a href={`/articles/${post.slug}/`} class="block">
+              <img
+                src={post.coverImage}
+                alt={post.coverAlt}
+                width="1200"
+                height="630"
+                loading="lazy"
+                class="w-full h-40 object-cover border-b border-[var(--border)]"
+              />
+            </a>
+            <div class="p-4 space-y-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--brand)] m-0">{post.category}</p>
+              <h3 class="text-sm font-bold text-[var(--text)] m-0 leading-snug">
+                <a href={`/articles/${post.slug}/`} class="no-underline text-inherit hover:text-[var(--brand)]">
+                  {post.title}
+                </a>
+              </h3>
+              <p class="text-xs text-[var(--muted)] m-0 line-clamp-3">{post.metaDescription}</p>
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)]">
+            <span>{post.readingTime}</span>
+            <a href={`/articles/${post.slug}/`} class="text-[var(--brand)] font-semibold no-underline">Read &rarr;</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Native Accordion FAQ -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10" aria-label="Frequently asked questions">
+    <h2 class="text-2xl font-extrabold text-[var(--text)] mb-5">Frequently Asked Questions</h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <details name="home-faq" class="surface-card p-4">
+          <summary class="font-semibold text-sm sm:text-base text-[var(--text)] cursor-pointer">{item.q}</summary>
+          <p class="text-sm text-[var(--muted)] mt-3 mb-0 leading-relaxed">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+---
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy policy for jobs.apexsofteck.com covering job bookmark storage, third-party employer links, and Monetag advertising disclosures."
+  canonicalPath="/privacy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Privacy Policy', url: '/privacy/' },
+  ]}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5 text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+    <h1 class="text-3xl font-extrabold text-[var(--text)] m-0">Privacy Policy</h1>
+    <p>Effective Date: December 2026 &bull; Operator: {SITE.brandLegalName} ({SITE.domain})</p>
+    <h2 class="text-xl font-bold text-[var(--text)]">1. Information Stored Locally</h2>
+    <p>We keep theme selection (<code>color-scheme</code>), cookie preference state (<code>apex_jobs_consent</code>), and your bookmarked job IDs (<code>apex_saved_jobs</code>) strictly in browser <code>localStorage</code> without selling personal profiles.</p>
+    <h2 class="text-xl font-bold text-[var(--text)]">2. Advertising (Monetag)</h2>
+    <p>To keep worldwide job aggregation free, we partner with <strong>Monetag</strong> to display contextual native, direct-link, or optional browser notification placements. Advertising scripts respect your consent preference and optional browser push permissions. Push notifications never activate unless you separately confirm your browser permission prompt. Review <a href="https://monetag.com/privacy-policy/" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">Monetag's Privacy Policy</a>.</p>
+    <h2 class="text-xl font-bold text-[var(--text)]">3. External Job Links</h2>
+    <p>Clicking "Apply" redirects you to third-party hiring portals or company career pages governed by those employers' respective privacy terms.</p>
+    <p>Questions? Contact <a href={`mailto:${SITE.email}`} class="text-[var(--brand)] underline">{SITE.email}</a>.</p>
+  </section>
+</BaseLayout>

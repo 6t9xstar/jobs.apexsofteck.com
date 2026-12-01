@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobCard from '../../components/JobCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { IT_FIELDS, GLOBAL_REGIONS } from '../../data/taxonomy';
+import jobsBundle from '../../data/jobs.generated.json';
+import type { NormalizedJob } from '../../../scripts/sync-it-ecosystem';
+
+const jobs = (jobsBundle.jobs || []) as NormalizedJob[];
+const sources = Object.keys(jobsBundle.sourceCounts || {});
+---
+<BaseLayout
+  title="Live Worldwide IT Jobs Explorer — All 12 Tech Fields"
+  description="Filter live worldwide IT openings across AI, Software Engineering, Cloud, DevOps, Cybersecurity, Data/Power BI, Networking, DBA, QA, Mobile, and ERP."
+  canonicalPath="/jobs/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Live IT Jobs', url: '/jobs/' },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="space-y-3 mb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">
+        Live Worldwide IT Jobs ({jobs.length} Verified Openings)
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--muted)] m-0 max-w-3xl">
+        Aggregated automatically from Remotive, Arbeitnow, Himalayas, Jobicy, RemoteOK, We Work Remotely, and GitHub tech trackers across all 12 IT fields.
+      </p>
+    </div>
+
+    <!-- Search & Multi-Facet Controls -->
+    <search>
+      <form id="job-filter-form" class="surface-card p-5 mb-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-2 flex flex-col gap-1">
+          <label for="filter-q" class="text-xs font-semibold text-[var(--muted)]">Keyword, Skill, or Company</label>
+          <input
+            type="search"
+            id="filter-q"
+            name="q"
+            placeholder="e.g. Kubernetes, Power BI, Rust, SOC, Berlin..."
+            class="min-block-size-[44px] px-3 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)] text-sm"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="filter-field" class="text-xs font-semibold text-[var(--muted)]">IT Field</label>
+          <select id="filter-field" name="field" class="min-block-size-[44px] px-3 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)] text-sm">
+            <option value="">All 12 IT Fields</option>
+            {IT_FIELDS.map((f) => <option value={f.slug}>{f.name}</option>)}
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="filter-region" class="text-xs font-semibold text-[var(--muted)]">Global Region</label>
+          <select id="filter-region" name="region" class="min-block-size-[44px] px-3 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)] text-sm">
+            <option value="">All Regions</option>
+            {GLOBAL_REGIONS.map((r) => <option value={r.slug}>{r.name}</option>)}
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="filter-mode" class="text-xs font-semibold text-[var(--muted)]">Work Mode &amp; Source</label>
+          <div class="flex gap-2">
+            <select id="filter-mode" name="mode" class="flex-1 min-block-size-[44px] px-2.5 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text)] text-sm">
+              <option value="">Any Mode</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Onsite">Onsite</option>
+            </select>
+            <button type="reset" id="filter-reset" class="btn-secondary !px-3 text-xs">Reset</button>
+          </div>
+        </div>
+      </form>
+    </search>
+
+    <!-- Live Count Status -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 text-xs text-[var(--muted)]">
+      <p id="results-status" role="status" aria-live="polite" class="m-0 font-semibold text-[var(--text)]">
+        Showing {Math.min(60, jobs.length)} of {jobs.length} live IT roles (instant search loads full index)
+      </p>
+      <div class="flex flex-wrap gap-1.5">
+        {sources.map((s) => (
+          <span class="px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)]">{s}</span>
+        ))}
+      </div>
+    </div>
+
+    <!-- SSR Initial Grid (renders top 48 immediately for zero-CLS + SEO) -->
+    <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {jobs.slice(0, 48).map((job) => <JobCard job={job} />)}
+    </div>
+
+    <div class="mt-6 text-center">
+      <button type="button" id="load-more-jobs" class="btn-secondary">
+        Load All Remaining Jobs ({Math.max(0, jobs.length - 48)} more)
+      </button>
+    </div>
+
+    <AdSlot
+      placement="in-feed"
+      title="Want Direct Entry Into Remote Engineering Teams?"
+      description="Explore 870+ remote-DNA tech companies directly via our GitHub-synced Employers Directory — skip noisy recruiter portals."
+    />
+
+    <!-- Saved Jobs Drawer Section -->
+    <section id="saved" class="surface-card p-6 mt-10">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-bold text-[var(--text)] m-0">Your Saved Jobs (Browser Local)</h2>
+        <button type="button" id="clear-saved-btn" class="btn-secondary !min-block-size-[36px] !px-3 text-xs">Clear Saved</button>
+      </div>
+      <div id="saved-jobs-list" class="text-sm text-[var(--muted)]">
+        No saved jobs yet. Click <strong>Save</strong> on any listing to bookmark roles here.
+      </div>
+    </section>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var grid = document.getElementById('jobs-grid');
+      var status = document.getElementById('results-status');
+      var loadMoreBtn = document.getElementById('load-more-jobs');
+      var qInput = document.getElementById('filter-q');
+      var fieldSelect = document.getElementById('filter-field');
+      var regionSelect = document.getElementById('filter-region');
+      var modeSelect = document.getElementById('filter-mode');
+      var resetBtn = document.getElementById('filter-reset');
+      var allJobsCache = null;
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      async function ensureJobsLoaded() {
+        if (allJobsCache) return allJobsCache;
+        var res = await fetch('/api/jobs.json');
+        var data = await res.json();
+        allJobsCache = data.jobs || [];
+        return allJobsCache;
+      }
+
+      function renderCards(list) {
+        if (!grid) return;
+        if (!list.length) {
+          grid.innerHTML = '<div class="col-span-full surface-card p-8 text-center text-[var(--muted)]">No IT jobs matched these filters. Try clearing keywords or broadening the region.</div>';
+          if (loadMoreBtn) loadMoreBtn.hidden = true;
+          return;
+        }
+        var html = list.map(function (job) {
+          var skillsHtml = (job.skills || []).slice(0, 5).map(function (s) {
+            return '<span class="text-[11px] font-mono px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted)]">' + esc(s) + '</span>';
+          }).join('');
+          return '<article class="surface-card job-card-perf p-5 flex flex-col justify-between gap-4">' +
+            '<div class="space-y-3">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="min-w-0">' +
+                  '<p class="text-xs font-semibold text-[var(--brand)] m-0 truncate">' + esc(job.company) + ' &bull; ' + esc(job.source) + '</p>' +
+                  '<h3 class="text-base sm:text-lg font-bold text-[var(--text)] mt-1 mb-0 leading-snug">' +
+                    '<a href="/jobs/' + esc(job.slug) + '/" class="no-underline text-inherit hover:text-[var(--brand)]">' + esc(job.title) + '</a>' +
+                  '</h3>' +
+                '</div>' +
+                '<span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-[var(--accent)]">' + esc(job.workMode) + '</span>' +
+              '</div>' +
+              '<p class="text-xs text-[var(--muted)] m-0 leading-relaxed line-clamp-2">' + esc(job.excerpt) + '</p>' +
+              '<div class="flex flex-wrap gap-1.5">' +
+                '<a href="/fields/' + esc(job.fieldSlug) + '/" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-500/15 text-[var(--brand)] no-underline">' + esc(job.fieldName) + '</a>' +
+                '<span class="text-[11px] px-2 py-0.5 rounded bg-[var(--surface-alt)] text-[var(--muted)]">' + esc(job.location) + '</span>' +
+                '<span class="text-[11px] px-2 py-0.5 rounded bg-[var(--surface-alt)] text-[var(--muted)]">' + esc(job.salary) + '</span>' +
+              '</div>' +
+              (skillsHtml ? '<div class="flex flex-wrap gap-1">' + skillsHtml + '</div>' : '') +
+            '</div>' +
+            '<div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">' +
+              '<span class="text-[var(--muted)]">' + esc(job.seniority) + '</span>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" class="btn-secondary !min-block-size-[34px] !px-2.5 !py-1 text-xs save-job-btn" data-job-id="' + esc(job.id) + '" data-job-title="' + esc(job.title) + '" data-job-company="' + esc(job.company) + '" data-job-slug="' + esc(job.slug) + '">Save</button>' +
+                '<a href="/jobs/' + esc(job.slug) + '/" class="btn-primary !min-block-size-[34px] !px-3 !py-1 text-xs">Details &amp; Apply &rarr;</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+        grid.innerHTML = html;
+      }
+
+      async function applyFilters(limitSlice) {
+        var all = await ensureJobsLoaded();
+        var q = (qInput?.value || '').trim().toLowerCase();
+        var field = fieldSelect?.value || '';
+        var region = regionSelect?.value || '';
+        var mode = modeSelect?.value || '';
+
+        var filtered = all.filter(function (j) {
+          if (field && j.fieldSlug !== field) return false;
+          if (region && j.regionSlug !== region) return false;
+          if (mode && j.workMode !== mode) return false;
+          if (q) {
+            var blob = (j.title + ' ' + j.company + ' ' + j.location + ' ' + (j.skills || []).join(' ') + ' ' + j.fieldName).toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+          return true;
+        });
+
+        var sliced = limitSlice ? filtered.slice(0, limitSlice) : filtered;
+        renderCards(sliced);
+        if (status) {
+          status.textContent = 'Showing ' + sliced.length + ' of ' + filtered.length + ' matching IT roles';
+        }
+        if (loadMoreBtn) {
+          loadMoreBtn.hidden = sliced.length >= filtered.length;
+        }
+      }
+
+      // Sync URL params on initial load (?q=...&field=...)
+      var params = new URLSearchParams(window.location.search);
+      var hadParams = false;
+      if (params.get('q') && qInput) { qInput.value = params.get('q'); hadParams = true; }
+      if (params.get('field') && fieldSelect) { fieldSelect.value = params.get('field'); hadParams = true; }
+      if (params.get('region') && regionSelect) { regionSelect.value = params.get('region'); hadParams = true; }
+      if (hadParams) applyFilters(72);
+
+      var timer;
+      qInput?.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { applyFilters(72); }, 180);
+      });
+      fieldSelect?.addEventListener('change', function () { applyFilters(72); });
+      regionSelect?.addEventListener('change', function () { applyFilters(72); });
+      modeSelect?.addEventListener('change', function () { applyFilters(72); });
+      loadMoreBtn?.addEventListener('click', function () { applyFilters(0); });
+      resetBtn?.addEventListener('click', function () {
+        setTimeout(function () { applyFilters(48); }, 10);
+      });
+
+      function renderSaved() {
+        var box = document.getElementById('saved-jobs-list');
+        if (!box) return;
+        try {
+          var saved = JSON.parse(localStorage.getItem('apex_saved_jobs') || '[]');
+          if (!saved.length) {
+            box.innerHTML = 'No saved jobs yet. Click <strong>Save</strong> on any listing to bookmark roles here.';
+            return;
+          }
+          box.innerHTML = '<ul class="space-y-2 list-none p-0 m-0">' + saved.map(function (s) {
+            return '<li class="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-alt)] border border-[var(--border)]">' +
+              '<div><a href="/jobs/' + esc(s.slug) + '/" class="font-semibold text-[var(--text)] no-underline hover:text-[var(--brand)]">' + esc(s.title) + '</a>' +
+              '<p class="text-xs text-[var(--muted)] m-0">' + esc(s.company) + '</p></div>' +
+              '<a href="/jobs/' + esc(s.slug) + '/" class="btn-primary !min-block-size-[34px] !px-3 text-xs">View</a>' +
+            '</li>';
+          }).join('') + '</ul>';
+        } catch (e) {}
+      }
+
+      document.getElementById('clear-saved-btn')?.addEventListener('click', function () {
+        try { localStorage.removeItem('apex_saved_jobs'); } catch (e) {}
+        renderSaved();
+      });
+      window.addEventListener('apex:saved-updated', renderSaved);
+      renderSaved();
+    })();
+  </script>
+</BaseLayout>

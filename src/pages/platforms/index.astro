@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { JOB_PLATFORMS } from '../../data/taxonomy';
+
+const regions = Array.from(new Set(JOB_PLATFORMS.map((p) => p.region)));
+---
+<BaseLayout
+  title="30+ Worldwide IT Job Platforms & Visa Boards"
+  description="Directory of verified IT job boards across North America, Europe EU visa sponsors, APAC, MENA, LATAM, remote-anywhere platforms, and GitHub trackers."
+  canonicalPath="/platforms/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Global Platforms', url: '/platforms/' },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div class="space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">Worldwide IT Job Platforms Directory ({JOB_PLATFORMS.length} Verified Boards)</h1>
+      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0">
+        Stop refreshing one crowded feed. Use regional visa-sponsor boards, monthly YC founder threads, vetted contractor networks, and open-source GitHub trackers across every continent.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter platforms by world region">
+      <button type="button" class="btn-primary !min-block-size-[38px] !px-3.5 text-xs plat-filter-btn" data-region="ALL">
+        All Regions ({JOB_PLATFORMS.length})
+      </button>
+      {regions.map((r) => (
+        <button type="button" class="btn-secondary !min-block-size-[38px] !px-3.5 text-xs plat-filter-btn" data-region={r}>
+          {r}
+        </button>
+      ))}
+    </div>
+
+    <div tabindex="0" role="region" aria-label="Worldwide IT job boards comparison table" class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Platform</th>
+            <th scope="col">Region Scope</th>
+            <th scope="col">IT Specialties</th>
+            <th scope="col">Work Modes</th>
+            <th scope="col">Pricing</th>
+            <th scope="col">Why Use It</th>
+          </tr>
+        </thead>
+        <tbody id="platforms-tbody">
+          {JOB_PLATFORMS.map((p) => (
+            <tr class="platform-row" data-region={p.region}>
+              <td>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--brand)] no-underline hover:underline">
+                  {p.name} &rarr;
+                </a>
+              </td>
+              <td class="whitespace-nowrap text-xs font-semibold">{p.region}</td>
+              <td class="text-xs text-[var(--muted)]">{p.focus.join(', ')}</td>
+              <td class="text-xs whitespace-nowrap">{p.workModes.join(', ')}</td>
+              <td class="whitespace-nowrap"><span class="text-xs px-2 py-0.5 rounded bg-[var(--surface-alt)]">{p.cost}</span></td>
+              <td class="text-xs text-[var(--text)]">{p.highlights}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <AdSlot placement="in-feed" />
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('.plat-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var region = btn.getAttribute('data-region');
+        document.querySelectorAll('.plat-filter-btn').forEach(function (b) {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-secondary');
+        });
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-primary');
+
+        document.querySelectorAll('.platform-row').forEach(function (row) {
+          row.hidden = region !== 'ALL' && row.getAttribute('data-region') !== region;
+        });
+      });
+    });
+  </script>
+</BaseLayout>

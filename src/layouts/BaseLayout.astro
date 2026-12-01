@@ -1,0 +1,256 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import MonetagHead from '../components/MonetagHead.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/og-default.webp',
+  ogType = 'website',
+  noindex = false,
+  breadcrumbs = [],
+  extraSchemas = [],
+} = Astro.props;
+
+const normalizedPath = canonicalPath.endsWith('/') || canonicalPath.includes('.') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${SITE.url}${normalizedPath === '//' ? '/' : normalizedPath}`;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
+
+const fullTitle = title.includes('ApexSofteck') ? title : `${title} | ${SITE.name}`;
+
+const orgId = `${SITE.url}/#organization`;
+const siteId = `${SITE.url}/#website`;
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': ['Organization', 'EmploymentAgency'],
+    '@id': orgId,
+    name: SITE.name,
+    legalName: SITE.brandLegalName,
+    url: SITE.url,
+    parentOrganization: {
+      '@type': 'Organization',
+      name: SITE.brandLegalName,
+      url: SITE.parentUrl,
+    },
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.url}/favicon-logo/icon-512.png`,
+    },
+    sameAs: [SITE.social.linkedin, SITE.social.x, SITE.social.instagram, SITE.social.github],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': siteId,
+    url: SITE.url,
+    name: SITE.name,
+    publisher: { '@id': orgId },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE.url}/jobs/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: crumb.url.startsWith('http') ? crumb.url : `${SITE.url}${crumb.url}`,
+    })),
+  });
+}
+
+for (const schema of extraSchemas) {
+  graph.push(schema);
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var cs = localStorage.getItem('color-scheme');
+        if (cs === 'light' || cs === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', cs);
+        }
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <meta name="author" content={`${SITE.brandLegalName} Editorial Team`} />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-logo/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@apexsofteck" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- Fonts & Discovery -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+
+    <MonetagHead />
+
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <Navbar />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <ConsentBanner />
+
+    <script is:inline>
+      (function () {
+        // Feature-detected popover polyfill fallback for older browsers
+        if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+          var ps = document.createElement('script');
+          ps.src = 'https://unpkg.com/@oddbird/popover-polyfill@0.7.0/dist/popover.min.js';
+          ps.defer = true;
+          document.head.appendChild(ps);
+        }
+
+        // Scroll-state sticky header fallback when container scroll-state is unsupported
+        if (!CSS.supports('container-type', 'scroll-state')) {
+          var hdr = document.querySelector('.site-header');
+          var lastY = window.scrollY;
+          window.addEventListener('scroll', function () {
+            var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            var y = Math.max(0, Math.min(window.scrollY, maxScroll));
+            if (y === lastY || !hdr) return;
+            hdr.classList.toggle('is-hidden', y > lastY && y > hdr.offsetHeight);
+            lastY = y;
+          }, { passive: true });
+        }
+
+        // Color scheme toggle following modern-web-guidance (never clears override on OS change)
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var toggleBtn = document.getElementById('theme-toggle-btn');
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function currentRendered() {
+          var cur = meta?.getAttribute('content');
+          if (cur === 'dark' || cur === 'light') return cur;
+          return mq.matches ? 'dark' : 'light';
+        }
+
+        toggleBtn?.addEventListener('click', function () {
+          var next = currentRendered() === 'dark' ? 'light' : 'dark';
+          var sys = mq.matches ? 'dark' : 'light';
+          try {
+            if (next === sys) {
+              localStorage.removeItem('color-scheme');
+              meta?.setAttribute('content', 'light dark');
+            } else {
+              localStorage.setItem('color-scheme', next);
+              meta?.setAttribute('content', next);
+            }
+          } catch (e) {
+            meta?.setAttribute('content', next);
+          }
+        });
+
+        window.addEventListener('storage', function (ev) {
+          if (ev.key === 'color-scheme' && meta) {
+            meta.setAttribute('content', ev.newValue === 'light' || ev.newValue === 'dark' ? ev.newValue : 'light dark');
+          }
+        });
+
+        // Global Saved Jobs (bookmark) synchronization
+        function readSaved() {
+          try {
+            return JSON.parse(localStorage.getItem('apex_saved_jobs') || '[]');
+          } catch (e) {
+            return [];
+          }
+        }
+        function syncSaveButtons() {
+          var saved = readSaved();
+          var ids = new Set(saved.map(function (x) { return x.id; }));
+          document.querySelectorAll('.save-job-btn').forEach(function (btn) {
+            var id = btn.getAttribute('data-job-id');
+            var active = ids.has(id);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.textContent = active ? 'Saved' : 'Save';
+          });
+        }
+        document.addEventListener('click', function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('.save-job-btn') : null;
+          if (!btn) return;
+          var id = btn.getAttribute('data-job-id');
+          if (!id) return;
+          var saved = readSaved();
+          var idx = saved.findIndex(function (x) { return x.id === id; });
+          if (idx >= 0) {
+            saved.splice(idx, 1);
+          } else {
+            saved.unshift({
+              id: id,
+              title: btn.getAttribute('data-job-title') || '',
+              company: btn.getAttribute('data-job-company') || '',
+              slug: btn.getAttribute('data-job-slug') || '',
+            });
+          }
+          try {
+            localStorage.setItem('apex_saved_jobs', JSON.stringify(saved.slice(0, 50)));
+          } catch (e) {}
+          syncSaveButtons();
+          window.dispatchEvent(new CustomEvent('apex:saved-updated'));
+        });
+        syncSaveButtons();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+---
+import { SITE } from '../config/site';
+import { IT_FIELDS, GLOBAL_REGIONS } from '../data/taxonomy';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-[var(--border)] bg-[var(--surface)] mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-4">
+        <a href="/" class="inline-flex items-center gap-2.5 text-[var(--text)] no-underline">
+          <img src="/favicon-logo/logo.webp" alt="ApexSofteck Jobs" width="32" height="32" class="rounded-lg" loading="lazy" />
+          <span class="font-bold text-base">ApexSofteck Jobs</span>
+        </a>
+        <p class="text-sm text-[var(--muted)] leading-relaxed">
+          Part of the <a href={SITE.parentUrl} class="text-[var(--brand)] underline" rel="noopener">{SITE.brandLegalName}</a> network — aggregating live worldwide IT jobs across all 12 technical fields alongside verified GitHub roadmaps and career intelligence.
+        </p>
+        <p class="text-xs text-[var(--muted)]">
+          HQ: {SITE.headquarters.street}, {SITE.headquarters.city}, {SITE.headquarters.region} {SITE.headquarters.postalCode}<br />
+          Email: <a href={`mailto:${SITE.email}`} class="text-[var(--text)] underline">{SITE.email}</a>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--text)] mb-3">IT Disciplines</h2>
+        <ul class="grid grid-cols-2 gap-1.5 list-none p-0 m-0 text-xs">
+          {IT_FIELDS.map((field) => (
+            <li>
+              <a href={`/fields/${field.slug}/`} class="text-[var(--muted)] hover:text-[var(--brand)] no-underline">
+                {field.shortName}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--text)] mb-3">Worldwide Regions</h2>
+        <ul class="space-y-1.5 list-none p-0 m-0 text-xs">
+          {GLOBAL_REGIONS.map((reg) => (
+            <li>
+              <a href={`/regions/${reg.slug}/`} class="text-[var(--muted)] hover:text-[var(--brand)] no-underline">
+                {reg.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--text)] mb-3">ApexSofteck Ecosystem</h2>
+        <ul class="space-y-1.5 list-none p-0 m-0 text-xs">
+          <li><a href={SITE.parentUrl} class="text-[var(--muted)] hover:text-[var(--brand)] no-underline" rel="noopener">ApexSofteck Main Agency</a></li>
+          <li><a href={SITE.blogUrl} class="text-[var(--muted)] hover:text-[var(--brand)] no-underline" rel="noopener">ApexSofteck Tech Blog</a></li>
+          <li><a href={SITE.coursesUrl} class="text-[var(--muted)] hover:text-[var(--brand)] no-underline" rel="noopener">ApexSofteck Courses</a></li>
+          <li><a href={SITE.toolsUrl} class="text-[var(--muted)] hover:text-[var(--brand)] no-underline" rel="noopener">ApexSofteck Developer Tools</a></li>
+          <li><a href={SITE.toolboxRepo} class="text-[var(--muted)] hover:text-[var(--brand)] no-underline" target="_blank" rel="noopener noreferrer">Ultimate IT Toolbox (GitHub)</a></li>
+          <li><a href="/rss.xml" class="text-[var(--muted)] hover:text-[var(--brand)] no-underline">RSS Feed</a></li>
+          <li><a href="/llms.txt" class="text-[var(--muted)] hover:text-[var(--brand)] no-underline">llms.txt (AI Index)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--muted)]">
+      <p class="m-0">&copy; {year} {SITE.brandLegalName}. All rights reserved.</p>
+      <nav aria-label="Legal and policy" class="flex flex-wrap gap-5">
+        <a href="/about/" class="text-[var(--muted)] hover:text-[var(--text)] no-underline">About</a>
+        <a href="/privacy/" class="text-[var(--muted)] hover:text-[var(--text)] no-underline">Privacy Policy</a>
+        <a href="/terms/" class="text-[var(--muted)] hover:text-[var(--text)] no-underline">Terms</a>
+        <a href="/cookies/" class="text-[var(--muted)] hover:text-[var(--text)] no-underline">Cookies &amp; Ads</a>
+        <a href="/admin/" class="text-[var(--muted)] hover:text-[var(--text)] no-underline">Monetag Config</a>
+      </nav>
+    </div>
+  </div>
+</footer>

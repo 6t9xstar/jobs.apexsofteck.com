@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { GLOBAL_REGIONS } from '../../data/taxonomy';
+import jobsBundle from '../../data/jobs.generated.json';
+import type { NormalizedJob } from '../../../scripts/sync-it-ecosystem';
+
+const jobs = (jobsBundle.jobs || []) as NormalizedJob[];
+const counts = jobs.reduce<Record<string, number>>((acc, j) => {
+  acc[j.regionSlug] = (acc[j.regionSlug] || 0) + 1;
+  return acc;
+}, {});
+---
+<BaseLayout
+  title="Worldwide IT Jobs by Region & Visa Support"
+  description="Browse remote, hybrid, and visa-sponsored IT jobs across Worldwide Remote, North America, Europe EU Blue Card, UK, APAC, MENA Gulf, and LATAM."
+  canonicalPath="/regions/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Regions', url: '/regions/' },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div class="space-y-2">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">Worldwide IT Jobs by Region &amp; Timezone</h1>
+      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0">
+        Target remote work-anywhere companies, EU Blue Card engineering teams, US compensation bands, or MENA cloud hubs.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {GLOBAL_REGIONS.map((reg) => (
+        <article class="surface-card p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-sky-500/15 text-[var(--brand)]">{reg.badge}</span>
+              <span class="text-xs font-semibold text-[var(--accent)]">{counts[reg.slug] || 0} active jobs</span>
+            </div>
+            <h2 class="text-lg font-bold text-[var(--text)] m-0">
+              <a href={`/regions/${reg.slug}/`} class="no-underline text-inherit hover:text-[var(--brand)]">{reg.name}</a>
+            </h2>
+            <p class="text-xs text-[var(--muted)] m-0 leading-relaxed">{reg.summary}</p>
+            <p class="text-xs text-[var(--text)] m-0"><strong>Compensation:</strong> {reg.salaryNote}</p>
+            <p class="text-xs text-[var(--muted)] m-0"><strong>Visa / Payroll:</strong> {reg.visaNote}</p>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
+            <span class="text-[var(--muted)]">{reg.timezoneHint}</span>
+            <a href={`/regions/${reg.slug}/`} class="btn-secondary !min-block-size-[34px] !px-3 text-xs">Open Hub &rarr;</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <AdSlot placement="in-feed" />
+  </section>
+</BaseLayout>

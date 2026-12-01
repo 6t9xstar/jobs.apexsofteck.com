@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    /* Raw palette tokens */
+    --bg-light: #f8fafc;
+    --bg-dark: #060913;
+    --surface-light: #ffffff;
+    --surface-dark: #0c1222;
+    --surface-alt-light: #eef2f7;
+    --surface-alt-dark: #11192e;
+    --text-light: #0f172a;
+    --text-dark: #f1f5f9;
+    --muted-light: #475569;
+    --muted-dark: #94a3b8;
+    --border-light: rgba(15, 23, 42, 0.12);
+    --border-dark: rgba(148, 163, 184, 0.18);
+    --brand-light: #0369a1;
+    --brand-dark: #38bdf8;
+    --brand-text-light: #ffffff;
+    --brand-text-dark: #04121d;
+    --accent-light: #047857;
+    --accent-dark: #34d399;
+
+    /* Semantic resolved tokens via light-dark() with fallback */
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-alt: var(--surface-alt-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --border: var(--border-dark);
+    --brand: var(--brand-dark);
+    --brand-text: var(--brand-text-dark);
+    --accent: var(--accent-dark);
+
+    @supports (color: light-dark(white, black)) {
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --brand: light-dark(var(--brand-light), var(--brand-dark));
+      --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+    }
+
+    accent-color: var(--brand);
+    --scrollbar-track: light-dark(#e2e8f0, #090e1a);
+    --scrollbar-thumb: light-dark(#64748b, #475569);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  /* Manual theme override bound cleanly to <meta name="color-scheme"> */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  html {
+    container-type: scroll-state;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  pre, code {
+    color-scheme: dark;
+    accent-color: var(--brand);
+  }
+
+  :target {
+    scroll-margin-top: 5.25rem;
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@layer components {
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1.1rem;
+    border-radius: 0.75rem;
+    background: var(--brand);
+    color: var(--brand-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    background: color-mix(in oklab, var(--bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border-block-end: 1px solid var(--border);
+    transition: transform 0.25s ease;
+  }
+
+  @container scroll-state((scrolled: bottom) and (scrollable: top)) {
+    .site-header:not(:focus-within) {
+      transform: translateY(-100%);
+    }
+  }
+
+  .site-header.is-hidden:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+
+  .surface-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .surface-card:hover {
+    border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    padding-inline: 1.15rem;
+    padding-block: 0.6rem;
+    border-radius: 0.75rem;
+    background: var(--brand);
+    color: var(--brand-text);
+    font-weight: 600;
+    font-size: 0.925rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    padding-inline: 1.15rem;
+    padding-block: 0.6rem;
+    border-radius: 0.75rem;
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.925rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .job-card-perf {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 15.5rem;
+  }
+
+  .table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--surface);
+    container-type: inline-size;
+  }
+
+  .data-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: start;
+    font-size: 0.925rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.85rem 1rem;
+    border-block-end: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .data-table thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surface-alt);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .ad-slot-shell {
+    contain: layout style;
+    border: 1px dashed var(--border);
+    border-radius: 0.875rem;
+    background: color-mix(in oklab, var(--surface-alt) 65%, transparent);
+    padding: 0.9rem 1rem;
+  }
+
+  [popover]:where(:popover-open, .\:popover-open) {
+    display: block;
+  }
+
+  dialog::backdrop {
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* Native controls tap target floor */
+@media (pointer: coarse) {
+  button, a.btn-primary, a.btn-secondary, input, select {
+    min-block-size: 48px;
+  }
+}
+
+/* Branch toggle icons & visibility via <meta name="color-scheme"> */
+.theme-label-dark {
+  display: inline-flex;
+}
+.theme-label-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-label-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-label-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-light {
+  display: inline-flex;
+}

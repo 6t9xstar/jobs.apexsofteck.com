@@ -1,0 +1,366 @@
+{
+  "syncedAt": "2026-12-01T19:10:14.306Z",
+  "total": 36,
+  "companies": [
+    {
+      "slug": "10up",
+      "name": "10up",
+      "region": "europe",
+      "website": "https://10up.com/",
+      "careersUrl": "https://10up.com/careers/",
+      "technologies": [],
+      "summary": "We make websites and content management simple and fun with premiere web design & development consulting services, by contributing to open platforms like WordPress, and by providing tools and products (like [PushUp](http",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/10up.md"
+    },
+    {
+      "slug": "15five",
+      "name": "15Five",
+      "region": "americas-europe",
+      "website": "https://www.15five.com",
+      "careersUrl": "https://www.15five.com/about/careers",
+      "technologies": [],
+      "summary": "#### [About Us](https://www.15five.com/company) 15Five makes continuous employee feedback simple to drive high performing cultures.",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/15five.md"
+    },
+    {
+      "slug": "1password",
+      "name": "1Password",
+      "region": "europe",
+      "website": "https://www.1password.com",
+      "careersUrl": "https://1password.com/careers",
+      "technologies": [],
+      "summary": "1Password is a password manager that keeps you safe online. It stores all your personal information — passwords, credit cards, and more. We're always looking for new people as our team grows, and it's growing fast!",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/1password.md"
+    },
+    {
+      "slug": "37signals",
+      "name": "37signals",
+      "region": "worldwide",
+      "website": "https://37signals.com",
+      "careersUrl": "https://37signals.com",
+      "technologies": [],
+      "summary": "We’re a fully-remote company with no physical headquarters. We’re collectively spread out across dozens of cities on multiple continents. Everyone is free to live and work wherever they choose.We run the gamut in geograp",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/37signals.md"
+    },
+    {
+      "slug": "3blocks",
+      "name": "3Blocks",
+      "region": "worldwide",
+      "website": "https://3blocks.io/",
+      "careersUrl": "https://3blocks.io/",
+      "technologies": [],
+      "summary": "3Blocks is a tokenized fractional real estate ownership platform. We bring lucrative American real estate on the blockchain and enable people around the world to invest in American real estate from the comfort of their l",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/3blocks.md"
+    },
+    {
+      "slug": "42-technologies",
+      "name": "42 Technologies",
+      "region": "worldwide",
+      "website": "https://www.42technologies.com/",
+      "careersUrl": "https://angel.co/company/42",
+      "technologies": [],
+      "summary": "42 is an end-to-end analytics stack for retailers and brands.",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/42-technologies.md"
+    },
+    {
+      "slug": "90-seconds",
+      "name": "90 Seconds",
+      "region": "worldwide",
+      "website": "https://90seconds.com/",
+      "careersUrl": "https://90seconds.com/about/careers/",
+      "technologies": [],
+      "summary": "90 Seconds is the global video creation platform, enabling the world’s biggest Brands to create high-quality and authentic videos anywhere in the world. 90 Seconds revolutionises the way video production is managed by si",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/90-seconds.md"
+    },
+    {
+      "slug": "a-1-auto-transport",
+      "name": "A-1 Auto Transport",
+      "region": "worldwide",
+      "website": "https://a1autotransport.com",
+      "careersUrl": "https://a1autotransport.com",
+      "technologies": [],
+      "summary": "> A1 Auto Transport is a leading global logistics and auto shipping company committed to innovation, efficiency, and reliability in transport solutions. _**Shipping the World, One Vehicle at a Time**_ With over 30 years ",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/a-1-auto-transport.md"
+    },
+    {
+      "slug": "abiturma-gmbh",
+      "name": "abiturma GmbH",
+      "region": "other",
+      "website": "https://www.abiturma.de/",
+      "careersUrl": "https://www.abiturma.de/jobs/kursleiterin",
+      "technologies": [],
+      "summary": "We design and conduct preparational classes for the final math exam in high school. The courses run 5-6 days during the fall and spring holidays. We strive to cover every bigger city in Germany and offer special discount",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/abiturma.md"
+    },
+    {
+      "slug": "ably",
+      "name": "Ably",
+      "region": "europe",
+      "website": "https://www.ably.io/",
+      "careersUrl": "http://jobs.ably.io",
+      "technologies": [],
+      "summary": "The [Ably platform](https://www.ably.io/platform) is a second generation realtime platform, built from the ground up over more than three years to uniquely solve realtime problems of the future, at scale. Ably's customer",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/ably.md"
+    },
+    {
+      "slug": "abstract",
+      "name": "Abstract",
+      "region": "worldwide",
+      "website": "https://abstractapi.com",
+      "careersUrl": "https://abstractapi.com",
+      "technologies": [],
+      "summary": "Abstract provides a suite of fast and robust APIs for developers with extensive free plan for solo hackers. From holiday data to screenshot APIs, Abstract helps developers from freelancers to dev teams in companies like ",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/abstract.md"
+    },
+    {
+      "slug": "acquia",
+      "name": "Acquia",
+      "region": "worldwide",
+      "website": "https://www.acquia.com/",
+      "careersUrl": "https://www.acquia.com/careers/open-positions",
+      "technologies": [],
+      "summary": "Acquia provides the leading cloud platform for building, delivering, and optimizing digital experiences. Global 2000 enterprises, government agencies and NGOs rely on Acquia’s open cloud platform to create new revenue st",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/acquia.md"
+    },
+    {
+      "slug": "activecampaign",
+      "name": "activecampaign",
+      "region": "americas",
+      "website": "https://www.activecampaign.com/",
+      "careersUrl": "https://www.activecampaign.com/careers",
+      "technologies": [],
+      "summary": "Go beyond email marketing with true marketing automation",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/activecampaign.md"
+    },
+    {
+      "slug": "ad-hoc",
+      "name": "Ad Hoc",
+      "region": "americas",
+      "website": "https://www.adhocteam.us/",
+      "careersUrl": "https://adhocteam.us/join/",
+      "technologies": [],
+      "summary": "Ad Hoc brings small teams of highly skilled professionals from the private sector to build government software right the first time.",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/ad-hoc.md"
+    },
+    {
+      "slug": "adaface",
+      "name": "Adaface",
+      "region": "asia-pacific",
+      "website": "https://www.adaface.com",
+      "careersUrl": "https://angel.co/company/adaface/jobs",
+      "technologies": [],
+      "summary": "Adaface helps companies identify top engineers by automating the hiring process. We automate screening with Ada, a conversational AI for first round tech interviews. For second round interviews, we provide [remote pair p",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/adaface.md"
+    },
+    {
+      "slug": "addstructure",
+      "name": "addstructure",
+      "region": "americas",
+      "website": "https://www.bazaarvoice.com",
+      "careersUrl": "https://www.bazaarvoice.com",
+      "technologies": [],
+      "summary": "We bring a people-first approach to advanced technology, connecting thousands of brands and retailers to the voices of their customers.",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/addstructure.md"
+    },
+    {
+      "slug": "adeva",
+      "name": "Adeva",
+      "region": "americas-europe",
+      "website": "https://adevait.com/",
+      "careersUrl": "https://adevait.com/careers/job-openings",
+      "technologies": [],
+      "summary": "Adeva is an award-winning global talent network that connects organizations with distributed tech talent across the world. Using a community-driven approach, we engage some of the brightest talents in the industry, enabl",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/adeva.md"
+    },
+    {
+      "slug": "adzuna",
+      "name": "Adzuna",
+      "region": "other",
+      "website": "https://www.adzuna.co.uk/",
+      "careersUrl": "https://www.adzuna.co.uk/jobs/search?cmp=31381",
+      "technologies": [],
+      "summary": "Our mission is to be the best place to start looking for a job. We search thousands of websites so you don't have to and bring together millions of ads so you can find every job, everywhere, via Adzuna. We provide smarte",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/adzuna.md"
+    },
+    {
+      "slug": "aerolab",
+      "name": "Aerolab",
+      "region": "americas",
+      "website": "https://aerolab.co/",
+      "careersUrl": "https://aerolab.co/careers",
+      "technologies": [],
+      "summary": "We’re a team of quirky yet lovable UX Wizards and Tech Geniuses. We create websites and apps, provide digital branding services and a consulting service to help customers define their product, strategy and roadmap from a",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/aerolab.md"
+    },
+    {
+      "slug": "aerostrat",
+      "name": "Aerostrat",
+      "region": "americas",
+      "website": "https://aerostratsoftware.com/",
+      "careersUrl": "https://aerostratsoftware.com/careers/",
+      "technologies": [],
+      "summary": "Aerostrat was founded in 2015 by both software and airline industry veterans. Our mission is to provide powerful and innovative software that is loved by our customers. Our goal is to be a customer-obsessed, innovative, ",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/aerostrat.md"
+    },
+    {
+      "slug": "aestudio",
+      "name": "AEStudio",
+      "region": "americas",
+      "website": "https://ae.studio/",
+      "careersUrl": "https://ae.studio/join-us",
+      "technologies": [],
+      "summary": "Agency Enterprise Studio (AE Studio) - We're a team of designers, engineers, and data scientists that work with founders and executives to build products, scale teams, and teach Agile, focused towards increasing human ag",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/aestudio.md"
+    },
+    {
+      "slug": "aha",
+      "name": "Aha!",
+      "region": "europe",
+      "website": "https://www.aha.io",
+      "careersUrl": "https://www.aha.io/company/careers/current-openings",
+      "technologies": [],
+      "summary": "Home Aha! is the world's #1 product roadmap software. Creating great software is invigorating. And product managers should be the happiest people on earth. But most companies never benefit from their product manager’s lo",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/aha.md"
+    },
+    {
+      "slug": "aiir",
+      "name": "Aiir",
+      "region": "europe",
+      "website": "https://aiir.com/",
+      "careersUrl": "https://aiir.com/about/working-at-aiir/",
+      "technologies": [],
+      "summary": "Aiir is a software company, building products and services for the broadcast radio industry worldwide. PlayoutONE is our professional radio automation product. Aiir Scheduler is our cloud-based music scheduling product. ",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/aiir.md"
+    },
+    {
+      "slug": "aim-india",
+      "name": "AIM India",
+      "region": "other",
+      "website": "https://www.aimincorp.com/",
+      "careersUrl": "https://www.aimincorp.com/carrers.php/",
+      "technologies": [],
+      "summary": "AIM India believes in Dynamic Culture and it is our goal to help the Individual in dealing with the dynamism of environment whether it is related to their wealth or expansion of business. Aim India Group is the leading A",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/aim-india.md"
+    },
+    {
+      "slug": "airbyte",
+      "name": "Airbyte",
+      "region": "europe",
+      "website": "https://airbyte.com/",
+      "careersUrl": "https://airbyte.com/company/careers",
+      "technologies": [],
+      "summary": "[Airbyte](https://airbyte.com/about-us) builds the new open-source data integration platform. Check out our [company handbook](https://handbook.airbyte.com/) for information about us, our story, culture, strategy, roadma",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/airbyte.md"
+    },
+    {
+      "slug": "airgarage",
+      "name": "AirGarage",
+      "region": "americas",
+      "website": "https://www.airgarage.com/",
+      "careersUrl": "https://www.airgarage.com/careers",
+      "technologies": [],
+      "summary": "[AirGarage](https://www.airgarage.com/) is a full service parking operator. We handle all of the day-to-day logistics that go into making your parking lot or garage the most successful version of itself. We operate hundr",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/airgarage.md"
+    },
+    {
+      "slug": "airtreks",
+      "name": "airtreks",
+      "region": "americas",
+      "website": "https://www.airtreks.com/",
+      "careersUrl": "https://airtreks.com/about/jobs-at-airtreks/",
+      "technologies": [],
+      "summary": "Since 1987, AirTreks has been a leader in multi-stop international travel, especially complex routes with up to 25 stops. We believe travel is vital: our core values are making meaningful connections, embracing change, w",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/airtreks.md"
+    },
+    {
+      "slug": "aivitex",
+      "name": "AIVITEX",
+      "region": "europe",
+      "website": "https://aivitex.com/",
+      "careersUrl": "https://iuhhoo.workwise.io/",
+      "technologies": [],
+      "summary": "[AIVITEX](https://aivitex.com/en) \\[1\\] offers a new dimension for customer support - with AI/AR supported video calls. We’re on the lookout for skilled, collaborative, and passionate people who are excited about AI/AR p",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/aivitex.md"
+    },
+    {
+      "slug": "akamai-technologies-inc",
+      "name": "Akamai Technologies Inc",
+      "region": "other",
+      "website": "https://www.akamai.com/",
+      "careersUrl": "https://www.akamai.com/careers",
+      "technologies": [],
+      "summary": "Akamai Technologies, Inc. is an American delivery company that provides content delivery network (CDN), cybersecurity, DDoS mitigation, and cloud services. Headquartered in Cambridge, Massachusetts, it operates a worldwi",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/akamai.md"
+    },
+    {
+      "slug": "akka",
+      "name": "Akka",
+      "region": "worldwide",
+      "website": "https://akka.io/",
+      "careersUrl": "https://akka.io/contact-us",
+      "technologies": [],
+      "summary": "Akka is a platform to build and run apps that are elastic, agile, and resilient. Industry titans and disruptors rely on Akka when application responsiveness must be guaranteed. Engineering teams use a simple SDK and powe",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/akka.md"
+    },
+    {
+      "slug": "alami",
+      "name": "Alami",
+      "region": "asia-pacific",
+      "website": "https://alamisharia.co.id/en/",
+      "careersUrl": "https://alamisharia.co.id/en/career/",
+      "technologies": [],
+      "summary": "Achieve purpose through the ethical P2P lending. Connecting funders and business owner through ethical-complied projects to a fairer and a more transparent finance.",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/alami.md"
+    },
+    {
+      "slug": "alan",
+      "name": "Alan",
+      "region": "europe",
+      "website": "https://alan.com/",
+      "careersUrl": "https://alan.com/",
+      "technologies": [],
+      "summary": "Our mission is to improve the health of millions of people and become the number one healthcare partner in Europe.",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/alan.md"
+    },
+    {
+      "slug": "algorand",
+      "name": "Algorand",
+      "region": "americas",
+      "website": "https://www.algorand.com/",
+      "careersUrl": "https://algorand.co/algorand-foundation/careers",
+      "technologies": [],
+      "summary": "Algorand is a scalable, secure and decentralized digital currency and transactions platform.",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/algorand.md"
+    },
+    {
+      "slug": "alice",
+      "name": "ALICE",
+      "region": "americas-europe",
+      "website": "https://aliceplatform.com",
+      "careersUrl": "https://www.aliceplatform.com/careers",
+      "technologies": [],
+      "summary": "ALICE is a hotel operations platform that empowers operational excellence and meaningful guest experiences. By bringing all hotel departments together with a single operations platform for internal communication and task",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/alice.md"
+    },
+    {
+      "slug": "alight-solutions",
+      "name": "Alight Solutions",
+      "region": "americas",
+      "website": "https://alight.com",
+      "careersUrl": "https://careers.alight.com",
+      "technologies": [],
+      "summary": "Alight Solutions is a provider of benefits administration and cloud-based HR and financial solutions, we enhance work and life through our service, technology and data. Alight Solutions is reimagining how people and orga",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/alight-solutions.md"
+    },
+    {
+      "slug": "alley",
+      "name": "Alley",
+      "region": "americas",
+      "website": "https://alley.co",
+      "careersUrl": "https://alley.co/careers/,",
+      "technologies": [],
+      "summary": "Alley is a team of strategists, researchers, designers, and developers who craft custom digital experiences for publishers, nonprofit institutions, museums, and brands. We provide industry-leading software development, u",
+      "repoSourceUrl": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/alley.md"
+    }
+  ]
+}

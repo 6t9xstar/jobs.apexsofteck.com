@@ -1,0 +1,94 @@
+import { describe, expect, test } from 'bun:test';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { IT_FIELDS, GLOBAL_REGIONS, JOB_PLATFORMS, CERTIFICATION_TRACKS } from '../src/data/taxonomy';
+import { EDITORIAL_ARTICLES } from '../src/data/articles';
+import jobsBundle from '../src/data/jobs.generated.json';
+import reposBundle from '../src/data/repos.generated.json';
+import companiesBundle from '../src/data/companies.generated.json';
+
+const ROOT = path.resolve(import.meta.dir, '..');
+const DIST = path.join(ROOT, 'dist');
+
+describe('ApexSofteck Jobs Data & Taxonomy Integrity', () => {
+  test('covers all 12 IT career disciplines and global regions', () => {
+    expect(IT_FIELDS.length).toBe(12);
+    expect(GLOBAL_REGIONS.length).toBe(7);
+    expect(JOB_PLATFORMS.length).toBeGreaterThanOrEqual(25);
+    expect(CERTIFICATION_TRACKS.length).toBeGreaterThanOrEqual(6);
+  });
+
+  test('synced live IT jobs dataset contains valid multi-source jobs', () => {
+    expect(jobsBundle.jobs.length).toBeGreaterThan(50);
+    const slugs = new Set<string>();
+    for (const job of jobsBundle.jobs) {
+      expect(job.title.length).toBeGreaterThan(2);
+      expect(job.applyUrl.startsWith('http')).toBe(true);
+      expect(slugs.has(job.slug)).toBe(false);
+      expect(job.title.toLowerCase()).not.toContain('patient care advocate');
+      slugs.add(job.slug);
+    }
+  });
+
+  test('synced GitHub skill repos and remote companies are populated', () => {
+    expect(reposBundle.repos.length).toBeGreaterThanOrEqual(15);
+    expect(companiesBundle.companies.length).toBeGreaterThan(10);
+    const toolbox = reposBundle.repos.find((r) => r.fullName === '6t9xstar/ultimate-it-toolbox');
+    expect(toolbox).toBeDefined();
+  });
+
+  test('editorial career blog articles include Answer-First copy & FAQs', () => {
+    expect(EDITORIAL_ARTICLES.length).toBeGreaterThanOrEqual(6);
+    for (const art of EDITORIAL_ARTICLES) {
+      expect(art.answerFirst.length).toBeGreaterThan(80);
+      expect(art.faqs.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+});
+
+describe('Built Static Dist Verification', () => {
+  test('core HTML pages and SEO/Monetag/API endpoints exist in dist/', () => {
+    const required = [
+      'index.html',
+      'jobs/index.html',
+      'fields/index.html',
+      'fields/ai-ml/index.html',
+      'fields/cybersecurity/index.html',
+      'fields/devops-sre/index.html',
+      'fields/data-bi/index.html',
+      'regions/worldwide/index.html',
+      'skills/index.html',
+      'platforms/index.html',
+      'companies/index.html',
+      'certifications/index.html',
+      'articles/index.html',
+      'articles/global-it-job-market-blueprint-2026/index.html',
+      'sitemap-index.xml',
+      'sitemap-images.xml',
+      'robots.txt',
+      'llms.txt',
+      'rss.xml',
+      'sw.js',
+      '.htaccess',
+      'api/jobs.json',
+    ];
+    for (const rel of required) {
+      expect(existsSync(path.join(DIST, rel))).toBe(true);
+    }
+  });
+
+  test('homepage renders valid Schema.org JSON-LD @graph, color-scheme meta, and Monetag hooks', () => {
+    const html = readFileSync(path.join(DIST, 'index.html'), 'utf8');
+    expect(html).toContain('<meta name="color-scheme" content="light dark">');
+    expect(html).toContain('application/ld+json');
+    expect(html).toContain('apexLoadMonetag');
+    expect(html).toContain('SearchAction');
+    expect(html).toContain('<main id="main-content"');
+  });
+
+  test('sitemap-images.xml contains Google image schema tags', () => {
+    const xml = readFileSync(path.join(DIST, 'sitemap-images.xml'), 'utf8');
+    expect(xml).toContain('http://www.google.com/schemas/sitemap-image/1.1');
+    expect(xml).toContain('og-default.webp');
+  });
+});

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import reposBundle from '../../data/repos.generated.json';
+import type { NormalizedRepo } from '../../../scripts/sync-it-ecosystem';
+
+const repos = (reposBundle.repos || []) as NormalizedRepo[];
+const categories = Array.from(new Set(repos.map((r) => r.category)));
+---
+<BaseLayout
+  title="Best GitHub Repositories for IT Skills & Job Prep"
+  description="Live GitHub star counts and roadmaps across developer-roadmap, Ultimate IT Toolbox (482 tools), tech interviews, AI engineering, cybersecurity, and job trackers."
+  canonicalPath="/skills/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'GitHub Skills', url: '/skills/' },
+  ]}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div class="space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text)] m-0">High-End GitHub Skill &amp; Career Repositories</h1>
+      <p class="text-sm sm:text-base text-[var(--muted)] max-w-3xl m-0">
+        Curated global open-source repositories—including ApexSofteck's <strong>6t9xstar</strong> toolkits—synced automatically with live GitHub star metrics so you know where to focus study time.
+      </p>
+    </div>
+
+    <!-- Category filter pills -->
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter repositories by category">
+      <button type="button" class="btn-primary !min-block-size-[38px] !px-3.5 text-xs repo-cat-btn" data-cat="ALL">
+        All ({repos.length})
+      </button>
+      {categories.map((cat) => (
+        <button type="button" class="btn-secondary !min-block-size-[38px] !px-3.5 text-xs repo-cat-btn" data-cat={cat}>
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div id="repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {repos.map((repo) => (
+        <article class="surface-card p-5 flex flex-col justify-between gap-4 repo-card" data-category={repo.category}>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold px-2.5 py-0.5 rounded bg-emerald-500/15 text-[var(--accent)]">
+                {repo.featuredOwner ? 'ApexSofteck / 6t9xstar' : repo.category}
+              </span>
+              <span class="font-mono text-[var(--muted)]">&#9733; {repo.stars.toLocaleString()}</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-[var(--text)] m-0">
+              <a href={repo.url} target="_blank" rel="noopener noreferrer" class="no-underline text-inherit hover:text-[var(--brand)]">
+                {repo.fullName}
+              </a>
+            </h2>
+            <p class="text-xs text-[var(--muted)] m-0 leading-relaxed">{repo.summary}</p>
+            <p class="text-xs text-[var(--text)] m-0 leading-relaxed">
+              <strong>Career Impact:</strong> {repo.whyUseIt}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between text-xs text-[var(--muted)]">
+              <span class="font-mono">{repo.language}</span>
+              <a href={`/fields/${repo.fieldSlug}/`} class="text-[var(--brand)] no-underline">Matching Jobs &rarr;</a>
+            </div>
+            <div class="flex items-center justify-between gap-2 bg-[var(--surface-alt)] px-2.5 py-1.5 rounded-lg text-[11px] font-mono">
+              <span class="truncate text-[var(--muted)]">git clone https://github.com/{repo.fullName}.git</span>
+              <a href={repo.url} target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] font-bold no-underline shrink-0">GitHub &rarr;</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <AdSlot placement="in-feed" title="Prepare Faster With Verified Labs & Global Remote Boards" />
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('.repo-cat-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.repo-cat-btn').forEach(function (b) {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-secondary');
+        });
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-primary');
+
+        document.querySelectorAll('.repo-card').forEach(function (card) {
+          card.hidden = cat !== 'ALL' && card.getAttribute('data-category') !== cat;
+        });
+      });
+    });
+  </script>
+</BaseLayout>
