@@ -15,9 +15,9 @@ const {
 } = Astro.props;
 
 const directUrl = MONETAG.directLinkUrl.trim();
-const slotId = `monetag-slot-${placement}`;
+const slotId = `partner-slot-${placement}`;
 ---
-<aside class="ad-slot-shell my-6" aria-label="Sponsored career resource" data-monetag-slot={placement}>
+<aside class="ad-slot-shell my-6" aria-label="Sponsored career resource" data-partner-slot={placement}>
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div class="space-y-1">
       <p class="text-xs text-[var(--muted)] m-0">Sponsored partner resource</p>

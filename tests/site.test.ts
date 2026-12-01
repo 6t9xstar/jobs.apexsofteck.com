@@ -98,7 +98,10 @@ describe('Built Static Dist Verification', () => {
     }
   });
 
-  test('homepage renders valid Schema.org JSON-LD @graph, Bing verification, OpenSearch, and Monetag MultiTag 318786', () => {
+  test('homepage renders valid Schema.org JSON-LD @graph, Bing verification, OpenSearch, MultiTag 318786, and hides internal stack/vendor details', () => {
+    expect(existsSync(path.join(DIST, 'admin/index.html'))).toBe(false);
+    expect(existsSync(path.join(DIST, 'monetag-config.json'))).toBe(false);
+
     const html = readFileSync(path.join(DIST, 'index.html'), 'utf8');
     expect(html).toContain('<meta name="color-scheme" content="light dark">');
     expect(html).toContain('application/ld+json');
@@ -108,13 +111,18 @@ describe('Built Static Dist Verification', () => {
     expect(html).toContain('https://quge5.com/88/tag.min.js');
     expect(html).toContain('data-zone="318786"');
     expect(html).toContain('data-cfasync="false"');
-    expect(html).toContain('apexLoadMonetag');
+    expect(html).toContain('__initPartnerTags');
     expect(html).toContain('SearchAction');
     expect(html).toContain('<main id="main-content"');
     expect(html).toContain('Figtree');
     expect(html).toContain('star-compare-preview');
     expect(html).not.toContain('surface-card');
     expect(html).not.toContain('font-extrabold');
+    expect(html).not.toContain('/admin/');
+    expect(html).not.toContain('_astro');
+    expect(html.toLowerCase()).not.toContain('monetag');
+    expect(html).not.toContain('psege.com');
+    expect(html).not.toContain('al5sm.com');
   });
 
   test('compare pages render comparison tables, charts, and GitHub avatars', () => {
@@ -124,21 +132,38 @@ describe('Built Static Dist Verification', () => {
     expect(html).toContain('github');
   });
 
-  test('robots, sitemaps, llms-full, rss, JobPosting JSON-LD, and sw.js match senior SEO spec', () => {
+  test('robots, sitemaps, llms-full, rss, JobPosting JSON-LD, privacy, humans, and sw.js match spec', () => {
     const xml = readFileSync(path.join(DIST, 'sitemap-images.xml'), 'utf8');
     expect(xml).toContain('http://www.google.com/schemas/sitemap-image/1.1');
     expect(xml).toContain('og-default.webp');
     expect(xml).toContain('/compare/ai-agent-frameworks/');
+    expect(xml).toContain('<lastmod>');
+    expect(xml).not.toContain('avatars.githubusercontent.com');
 
     const rootSitemap = readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
     expect(rootSitemap).toContain('sitemap-0.xml');
     expect(rootSitemap).toContain('sitemap-images.xml');
+
+    const idxSitemap = readFileSync(path.join(DIST, 'sitemap-index.xml'), 'utf8');
+    expect(idxSitemap).toContain('sitemap-images.xml');
 
     const robots = readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
     expect(robots).toContain('OAI-SearchBot');
     expect(robots).toContain('PerplexityBot');
     expect(robots).toContain('ClaudeBot');
     expect(robots).toContain('sitemap.xml');
+    expect(robots).not.toContain('/admin/');
+
+    const humans = readFileSync(path.join(DIST, 'humans.txt'), 'utf8');
+    expect(humans).not.toContain('Astro');
+    expect(humans).not.toContain('Tailwind');
+    expect(humans).not.toContain('IndexNow');
+    expect(humans).not.toContain('Bing Webmaster');
+
+    const privacyHtml = readFileSync(path.join(DIST, 'privacy/index.html'), 'utf8');
+    const cookiesHtml = readFileSync(path.join(DIST, 'cookies/index.html'), 'utf8');
+    expect(privacyHtml.toLowerCase()).not.toContain('monetag');
+    expect(cookiesHtml.toLowerCase()).not.toContain('monetag');
 
     const llmsFull = readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
     expect(llmsFull).toContain('All 107 Specialized IT Roles Across 14 Tracks');

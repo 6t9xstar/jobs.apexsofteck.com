@@ -33,7 +33,7 @@ export const GET: APIRoute = async () => {
     `- [Jobs JSON API](${SITE.url}/api/jobs.json): Clean JSON index of ${catalogTotal.toLocaleString()} global IT roles.`,
     `- [GitHub Skill Repos API](${SITE.url}/api/repos.json): Synced repository stars, forks, open issues, and licenses.`,
     `- [RSS 2.0 Feed](${SITE.url}/rss.xml): Latest editorial articles, stack benchmarks, and top IT openings.`,
-    `- [Primary Sitemap Index](${SITE.url}/sitemap-index.xml) & [Canonical Sitemap](${SITE.url}/sitemap.xml) & [Image Sitemap](${SITE.url}/sitemap-images.xml)`,
+    `- [Primary Sitemap Index](${SITE.url}/sitemap.xml) & [Image Sitemap](${SITE.url}/sitemap-images.xml)`,
     '',
     '## Star Compare Suites',
     ...COMPARE_SUITES.map((c) => `- [${c.title}](${SITE.url}/compare/${c.slug}/): ${c.description} (${c.repos.join(', ')})`),

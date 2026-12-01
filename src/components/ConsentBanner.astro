@@ -7,7 +7,7 @@
 >
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
     <p class="text-xs text-[var(--secondary)] m-0 leading-snug">
-      Optional <strong>Monetag</strong> partner tags keep global IT listings free. <a href="/privacy/" class="text-[var(--link)] underline">Privacy</a>
+      Optional partner tags help keep global IT listings free. <a href="/privacy/" class="text-[var(--link)] underline">Privacy</a>
     </p>
     <div class="flex items-center gap-2 shrink-0">
       <button type="button" id="consent-essential" class="btn-secondary !min-block-size-[32px] !px-2.5 !py-1 text-xs">
@@ -34,8 +34,8 @@
         localStorage.setItem('apex_jobs_consent', val);
       } catch (e) {}
       bar.hidden = true;
-      if (val === 'granted' && typeof window.apexLoadMonetag === 'function') {
-        window.apexLoadMonetag();
+      if (val === 'granted' && typeof window.__initPartnerTags === 'function') {
+        window.__initPartnerTags();
       }
     }
 

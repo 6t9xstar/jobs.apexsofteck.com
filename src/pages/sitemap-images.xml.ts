@@ -3,8 +3,6 @@ import { SITE } from '../config/site';
 import { EDITORIAL_ARTICLES } from '../data/articles';
 import { COMPARE_SUITES } from '../data/compares';
 import { IT_FIELDS, GLOBAL_REGIONS, JOB_PLATFORMS } from '../data/taxonomy';
-import reposBundle from '../data/repos.generated.json';
-import type { NormalizedRepo } from '../../scripts/sync-it-ecosystem';
 
 function escXml(s: string): string {
   return s
@@ -15,8 +13,16 @@ function escXml(s: string): string {
     .replace(/'/g, '&apos;');
 }
 
+function fieldCoverPath(slug: string): string {
+  if (slug.includes('cloud') || slug.includes('devops')) return '/images/cover-cloud-devops.webp';
+  if (slug.includes('cyber') || slug.includes('network')) return '/images/cover-cyber-networking.webp';
+  if (slug.includes('data') || slug.includes('dba')) return '/images/cover-data-powerbi.webp';
+  if (slug.includes('platform') || slug.includes('region')) return '/images/cover-remote-platforms.webp';
+  return '/images/cover-software-ai.webp';
+}
+
 export const GET: APIRoute = async () => {
-  const repoMap = new Map(((reposBundle.repos || []) as NormalizedRepo[]).map((r) => [r.fullName, r]));
+  const lastMod = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
   const entries: { loc: string; images: { loc: string; title: string; caption: string }[] }[] = [
     {
@@ -50,7 +56,7 @@ export const GET: APIRoute = async () => {
         {
           loc: `${SITE.url}/images/cover-software-ai.webp`,
           title: 'Fast IT Job Upload Studio',
-          caption: 'Post IT roles instantly without account signup via single-job studio, bulk CSV validator, or Greenhouse/Ashby/Lever ATS detection.',
+          caption: 'Post IT roles quickly via single-job studio, bulk CSV validator, or ATS board feed.',
         },
       ],
     },
@@ -76,14 +82,13 @@ export const GET: APIRoute = async () => {
     },
     ...COMPARE_SUITES.map((suite) => ({
       loc: `${SITE.url}/compare/${suite.slug}/`,
-      images: suite.repos
-        .map((name) => repoMap.get(name))
-        .filter((r): r is NormalizedRepo => Boolean(r && r.avatarUrl))
-        .map((r) => ({
-          loc: r.avatarUrl,
-          title: `${r.fullName} — ${suite.title}`,
-          caption: `${r.fullName} (${r.stars.toLocaleString()} GitHub stars, ${r.language}) compared in ${suite.title}.`,
-        })),
+      images: [
+        {
+          loc: `${SITE.url}${fieldCoverPath(suite.fieldSlug || suite.slug)}`,
+          title: suite.title,
+          caption: suite.description,
+        },
+      ],
     })),
     {
       loc: `${SITE.url}/platforms/`,
@@ -96,11 +101,31 @@ export const GET: APIRoute = async () => {
       ],
     },
     {
+      loc: `${SITE.url}/companies/`,
+      images: [
+        {
+          loc: `${SITE.url}/images/cover-remote-platforms.webp`,
+          title: 'Global Remote Tech Employers Directory',
+          caption: 'Live direct engineering career pages across distributed technology companies.',
+        },
+      ],
+    },
+    {
+      loc: `${SITE.url}/skills/`,
+      images: [
+        {
+          loc: `${SITE.url}/images/cover-software-ai.webp`,
+          title: 'Open-Source IT Skills and Roadmaps',
+          caption: 'Curated repositories, engineering roadmaps, and system design guides across 12 IT fields.',
+        },
+      ],
+    },
+    {
       loc: `${SITE.url}/certifications/`,
       images: [
         {
           loc: `${SITE.url}/images/cover-cyber-networking.webp`,
-          title: 'IT Certification & Ultimate IT Toolbox Lab Map',
+          title: 'IT Certification and Lab Map',
           caption: 'Hands-on Linux, Networking, Kubernetes, Cloud, Cybersecurity, and Power BI labs.',
         },
       ],
@@ -119,15 +144,7 @@ export const GET: APIRoute = async () => {
       loc: `${SITE.url}/fields/${f.slug}/`,
       images: [
         {
-          loc: `${SITE.url}/images/${
-            f.slug.includes('cloud') || f.slug.includes('devops')
-              ? 'cover-cloud-devops.webp'
-              : f.slug.includes('cyber') || f.slug.includes('network')
-                ? 'cover-cyber-networking.webp'
-                : f.slug.includes('data') || f.slug.includes('dba')
-                  ? 'cover-data-powerbi.webp'
-                  : 'cover-software-ai.webp'
-          }`,
+          loc: `${SITE.url}${fieldCoverPath(f.slug)}`,
           title: `${f.name} Global IT Career Hub`,
           caption: f.summary,
         },
@@ -152,7 +169,7 @@ export const GET: APIRoute = async () => {
       .filter((u) => u.images.length > 0)
       .map(
         (u) =>
-          `  <url>\n    <loc>${escXml(u.loc)}</loc>\n${u.images
+          `  <url>\n    <loc>${escXml(u.loc)}</loc>\n    <lastmod>${lastMod}</lastmod>\n${u.images
             .map(
               (img) =>
                 `    <image:image>\n      <image:loc>${escXml(img.loc)}</image:loc>\n      <image:title>${escXml(img.title)}</image:title>\n      <image:caption>${escXml(img.caption)}</image:caption>\n    </image:image>`

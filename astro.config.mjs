@@ -10,6 +10,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
+    assets: 'assets',
   },
   prefetch: {
     prefetchAll: false,
@@ -17,7 +18,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/admin/') && !page.includes('/404'),
+      filter: (page) => !page.includes('/404'),
       changefreq: 'daily',
       priority: 0.7,
       lastmod: new Date(),

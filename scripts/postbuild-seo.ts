@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { MONETAG } from '../src/config/monetag';
@@ -6,22 +7,9 @@ const ROOT = path.resolve(import.meta.dir, '..');
 const DIST = path.join(ROOT, 'dist');
 
 async function main() {
-  // 1. Check monetag-config.json or env to emit synchronous Monetag sw.js when pushZoneId is present
-  let pushZone = MONETAG.pushZoneId.trim();
-  let pushDomain = MONETAG.pushDomain.trim() || '3nbf4.com';
-
-  try {
-    const rawCfg = await readFile(path.join(ROOT, 'public', 'monetag-config.json'), 'utf8');
-    const parsed = JSON.parse(rawCfg);
-    if (!pushZone && parsed?.enabled && parsed?.pushZoneId) {
-      pushZone = String(parsed.pushZoneId).trim();
-    }
-    if (parsed?.pushDomain) {
-      pushDomain = String(parsed.pushDomain).trim();
-    }
-  } catch {
-    // ignore
-  }
+  // 1. Emit service worker config at build time (zero public JSON config file)
+  const pushZone = MONETAG.pushZoneId.trim();
+  const pushDomain = MONETAG.pushDomain.trim() || '3nbf4.com';
 
   if (pushZone && Number(pushZone) > 0) {
     const swBody = [
@@ -34,10 +22,22 @@ async function main() {
       '',
     ].join('\n');
     await writeFile(path.join(DIST, 'sw.js'), swBody, 'utf8');
-    console.log(`Configured Monetag push sw.js for zone ${pushZone} (${pushDomain}).`);
+    console.log(`Configured push sw.js for zone ${pushZone} (${pushDomain}).`);
   }
 
-  // 2. Append sitemap-images.xml to robots/sitemap index verification check
+  // 2. Keep dist/sitemap-index.xml synchronized with dist/sitemap.xml (including sitemap-images.xml)
+  const sitemapXml = await readFile(path.join(DIST, 'sitemap.xml'), 'utf8');
+  await writeFile(path.join(DIST, 'sitemap-index.xml'), sitemapXml, 'utf8');
+
+  // 3. Enforce no internal/admin config artifacts leak into dist/
+  const forbiddenFiles = ['admin/index.html', 'monetag-config.json'];
+  for (const rel of forbiddenFiles) {
+    if (existsSync(path.join(DIST, rel))) {
+      throw new Error(`Forbidden internal artifact found in dist/: ${rel}`);
+    }
+  }
+
+  // 4. Verify core SEO deliverables
   const requiredFiles = [
     'index.html',
     'jobs/index.html',
@@ -70,11 +70,10 @@ async function main() {
   ];
 
   for (const rel of requiredFiles) {
-    const target = path.join(DIST, rel);
-    await readFile(target); // throws if missing
+    await readFile(path.join(DIST, rel));
   }
 
-  console.log(`Post-build SEO verification passed: all ${requiredFiles.length} core deliverables exist in dist/.`);
+  console.log(`Post-build SEO verification passed: all ${requiredFiles.length} core deliverables exist cleanly in dist/.`);
 }
 
 main().catch((err) => {

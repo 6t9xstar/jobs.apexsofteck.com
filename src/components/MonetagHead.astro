@@ -1,88 +1,71 @@
 ---
 import { MONETAG } from '../config/monetag';
 const activeToken = MONETAG.metaVerificationToken.trim();
-const hasDeclarativeMultiTag = Boolean(MONETAG.enabled && MONETAG.multitagZoneId && MONETAG.multitagScriptUrl);
+const hasDeclarativeTag = Boolean(MONETAG.enabled && MONETAG.multitagZoneId && MONETAG.multitagScriptUrl);
+const hasPush = Boolean(MONETAG.enabled && MONETAG.pushZoneId);
+const inPageUrl = MONETAG.inPagePushZoneId ? `https://${MONETAG.inPagePushDomain}/400/${MONETAG.inPagePushZoneId}` : '';
+const vignetteUrl = MONETAG.vignetteZoneId ? `https://${MONETAG.vignetteDomain}/vignette.min.js` : '';
+const vignetteZone = MONETAG.vignetteZoneId || '';
+const gateOnEngagement = MONETAG.gateOnEngagement;
+const strictOptIn = MONETAG.consentMode !== 'opt-out-friendly';
 ---
 {activeToken && <meta name="monetag" content={activeToken} />}
-<link rel="dns-prefetch" href={`https://${MONETAG.multitagDomain}`} />
-<link rel="dns-prefetch" href={`https://${MONETAG.pushDomain}`} />
-<link rel="dns-prefetch" href={`https://${MONETAG.inPagePushDomain}`} />
-{hasDeclarativeMultiTag && (
+{hasDeclarativeTag && <link rel="dns-prefetch" href={`https://${MONETAG.multitagDomain}`} />}
+{hasPush && <link rel="dns-prefetch" href={`https://${MONETAG.pushDomain}`} />}
+{hasDeclarativeTag && (
   <script src={MONETAG.multitagScriptUrl} data-zone={MONETAG.multitagZoneId} async data-cfasync="false" is:inline />
 )}
-<script is:inline define:vars={{ monetagCfg: MONETAG, declarativeMultiTag: hasDeclarativeMultiTag }}>
-  (function () {
-    window.apexMonetagCfg = monetagCfg;
-    window.apexMonetagLoaded = false;
+{(hasPush || inPageUrl || vignetteUrl) && (
+  <script is:inline define:vars={{ hasPush, inPageUrl, vignetteUrl, vignetteZone, gateOnEngagement, strictOptIn }}>
+    (function () {
+      var loaded = false;
 
-    function getConsent() {
-      try {
-        var v = localStorage.getItem('apex_jobs_consent');
-        if (v === 'denied') return false;
-        if (v === 'granted') return true;
-        return monetagCfg.consentMode === 'opt-out-friendly';
-      } catch (e) {
-        return true;
+      function hasConsent() {
+        try {
+          var v = localStorage.getItem('apex_jobs_consent');
+          if (v === 'denied') return false;
+          if (v === 'granted') return true;
+          return !strictOptIn;
+        } catch (e) {
+          return true;
+        }
       }
-    }
 
-    function appendTag(src, attrs) {
-      var s = document.createElement('script');
-      s.src = src;
-      s.async = true;
-      s.setAttribute('data-cfasync', 'false');
-      if (attrs) {
-        Object.keys(attrs).forEach(function (k) {
-          s.dataset[k] = attrs[k];
-        });
+      function appendScript(src, zoneVal) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.setAttribute('data-cfasync', 'false');
+        if (zoneVal) s.dataset.zone = zoneVal;
+        (document.body || document.documentElement).appendChild(s);
       }
-      (document.body || document.documentElement).appendChild(s);
-    }
 
-    window.apexLoadMonetag = function () {
-      if (window.apexMonetagLoaded || !monetagCfg.enabled || !getConsent()) return;
-      var hasDynamicZone =
-        (!declarativeMultiTag && monetagCfg.multitagZoneId) ||
-        monetagCfg.inPagePushZoneId ||
-        monetagCfg.vignetteZoneId ||
-        monetagCfg.pushZoneId;
-      if (!hasDynamicZone) return;
+      window.__initPartnerTags = function () {
+        if (loaded || !hasConsent()) return;
+        loaded = true;
+        if (inPageUrl) appendScript(inPageUrl, '');
+        if (vignetteUrl && vignetteZone) appendScript(vignetteUrl, vignetteZone);
+        if (hasPush && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        }
+      };
 
-      window.apexMonetagLoaded = true;
-
-      if (!declarativeMultiTag && monetagCfg.multitagZoneId) {
-        appendTag(monetagCfg.multitagScriptUrl || ('https://' + monetagCfg.multitagDomain + '/tag.min.js'), {
-          zone: String(monetagCfg.multitagZoneId),
-        });
-      }
-      if (monetagCfg.inPagePushZoneId) {
-        appendTag('https://' + monetagCfg.inPagePushDomain + '/400/' + monetagCfg.inPagePushZoneId);
-      }
-      if (monetagCfg.vignetteZoneId) {
-        appendTag('https://' + monetagCfg.vignetteDomain + '/vignette.min.js', {
-          zone: String(monetagCfg.vignetteZoneId),
-        });
-      }
-      if (monetagCfg.pushZoneId && 'serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js').catch(function () {});
-      }
-    };
-
-    if (!monetagCfg.gateOnEngagement) {
-      window.addEventListener('DOMContentLoaded', window.apexLoadMonetag, { once: true });
-    } else {
-      var armed = false;
-      function trigger() {
-        if (armed) return;
-        armed = true;
+      if (!gateOnEngagement) {
+        window.addEventListener('DOMContentLoaded', window.__initPartnerTags, { once: true });
+      } else {
+        var armed = false;
+        function trigger() {
+          if (armed) return;
+          armed = true;
+          ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
+            window.removeEventListener(ev, trigger);
+          });
+          window.__initPartnerTags();
+        }
         ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
-          window.removeEventListener(ev, trigger);
+          window.addEventListener(ev, trigger, { passive: true, once: true });
         });
-        window.apexLoadMonetag();
       }
-      ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
-        window.addEventListener(ev, trigger, { passive: true, once: true });
-      });
-    }
-  })();
-</script>
+    })();
+  </script>
+)}

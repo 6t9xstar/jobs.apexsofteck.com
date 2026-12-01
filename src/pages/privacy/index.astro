@@ -4,7 +4,7 @@ import { SITE } from '../../config/site';
 ---
 <BaseLayout
   title="Privacy Policy"
-  description="Privacy policy for jobs.apexsofteck.com covering job bookmark storage, third-party employer links, and Monetag advertising disclosures."
+  description="Privacy policy for jobs.apexsofteck.com covering local preference storage, external employer portals, and partner advertising disclosures."
   canonicalPath="/privacy/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -18,8 +18,8 @@ import { SITE } from '../../config/site';
     </header>
     <h2 class="text-lg font-semibold text-[var(--text)] m-0">1. Information Stored Locally</h2>
     <p class="m-0">We store theme selection (<code>color-scheme</code>), cookie preference state (<code>apex_jobs_consent</code>), and bookmarked job IDs (<code>apex_saved_jobs</code>) locally in browser <code>localStorage</code> without building personal profiles.</p>
-    <h2 class="text-lg font-semibold text-[var(--text)] m-0">2. Advertising (Monetag)</h2>
-    <p class="m-0">To keep worldwide job aggregation free, we partner with <strong class="font-medium text-[var(--text)]">Monetag</strong> for contextual native or direct-link placements. Advertising scripts respect your consent preference and optional browser push permissions. Push notifications never activate unless you separately confirm your browser permission prompt. Review <a href="https://monetag.com/privacy-policy/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline">Monetag Privacy Policy</a>.</p>
+    <h2 class="text-lg font-semibold text-[var(--text)] m-0">2. Partner Advertising</h2>
+    <p class="m-0">To keep worldwide job listings free, we work with third-party advertising partners for contextual placements. Advertising scripts respect your consent preference and optional browser push permissions. Push notifications never activate unless you separately confirm your browser permission prompt.</p>
     <h2 class="text-lg font-semibold text-[var(--text)] m-0">3. External Job Links</h2>
     <p class="m-0">Selecting an external apply link redirects you to third-party hiring portals or company career pages governed by those employers' privacy terms.</p>
     <p class="m-0">Questions: <a href={`mailto:${SITE.email}`} class="text-[var(--link)] underline">{SITE.email}</a></p>

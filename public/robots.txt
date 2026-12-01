@@ -1,7 +1,6 @@
 # Robots directives for jobs.apexsofteck.com
 User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /404/
 
 # Primary Search Crawlers
@@ -58,6 +57,5 @@ User-agent: cohere-ai
 Allow: /
 
 # Sitemaps & Discovery Feeds
-Sitemap: https://jobs.apexsofteck.com/sitemap-index.xml
 Sitemap: https://jobs.apexsofteck.com/sitemap.xml
 Sitemap: https://jobs.apexsofteck.com/sitemap-images.xml
