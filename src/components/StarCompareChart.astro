@@ -48,7 +48,7 @@ const featuredSuites = COMPARE_SUITES.slice(0, 4).map((suite) => {
         data-suite-tab={s.slug}
         class={`filter-pill ${idx === 0 ? 'is-active' : ''}`}
       >
-        {s.category}
+        {s.shortLabel}
       </button>
     ))}
   </div>
@@ -94,7 +94,7 @@ const featuredSuites = COMPARE_SUITES.slice(0, 4).map((suite) => {
                     alt={`${item.owner} avatar`}
                     width="20"
                     height="20"
-                    loading="lazy"
+                    decoding="async"
                     class="w-5 h-5 rounded-[6px] border border-[var(--border)] bg-[var(--surface-alt)] shrink-0"
                   />
                   <span class="truncate font-medium text-[var(--text)]">{item.fullName}</span>

@@ -1,6 +1,7 @@
 export interface CompareSuite {
   slug: string;
   title: string;
+  shortLabel: string;
   category:
     | 'Software & Web'
     | 'AI & MLOps'
@@ -18,6 +19,7 @@ export const COMPARE_SUITES: CompareSuite[] = [
   {
     slug: 'ai-agent-frameworks',
     title: 'AI Agent & LLM Engineering Frameworks',
+    shortLabel: 'AI & Agents',
     category: 'AI & MLOps',
     fieldSlug: 'ai-ml',
     description: 'Compare production AI engineering toolkits, agent runtimes, and MCP harnesses tested in 2026 interviews.',
@@ -27,6 +29,7 @@ export const COMPARE_SUITES: CompareSuite[] = [
   {
     slug: 'frontend-frameworks',
     title: 'Frontend & Web Application Frameworks',
+    shortLabel: 'Frontend',
     category: 'Software & Web',
     fieldSlug: 'software-engineering',
     description: 'Side-by-side comparison of high-demand UI frameworks powering modern SaaS and edge-rendered publications.',
@@ -36,6 +39,7 @@ export const COMPARE_SUITES: CompareSuite[] = [
   {
     slug: 'backend-systems-runtimes',
     title: 'Backend, Systems & High-Throughput Runtimes',
+    shortLabel: 'Backend',
     category: 'Software & Web',
     fieldSlug: 'software-engineering',
     description: 'Evaluate concurrency ecosystems, package health, and infrastructure demand across Go, Rust, Python, and NestJS.',
@@ -45,6 +49,7 @@ export const COMPARE_SUITES: CompareSuite[] = [
   {
     slug: 'devops-kubernetes-iac',
     title: 'DevOps, Kubernetes & Infrastructure-as-Code',
+    shortLabel: 'DevOps & K8s',
     category: 'Cloud & DevOps',
     fieldSlug: 'devops-sre',
     description: 'Core container orchestration, OpenTofu/Terraform automation, and DevOps curriculum benchmarks.',
@@ -54,6 +59,7 @@ export const COMPARE_SUITES: CompareSuite[] = [
   {
     slug: 'cybersecurity-hardening-labs',
     title: 'Cybersecurity, Hardening & Defensive Labs',
+    shortLabel: 'Security',
     category: 'Cybersecurity',
     fieldSlug: 'cybersecurity',
     description: 'Compare hands-on endpoint hardening, SIEM detection engines, vulnerability scanning, and hacking roadmaps.',
@@ -63,6 +69,7 @@ export const COMPARE_SUITES: CompareSuite[] = [
   {
     slug: 'data-bi-analytics-engines',
     title: 'Data Engineering, DuckDB & BI Pipelines',
+    shortLabel: 'Data & BI',
     category: 'Data & BI',
     fieldSlug: 'data-bi',
     description: 'Modern in-process analytics, SQL transformation, workflow orchestration, and BI intelligence ecosystems.',
@@ -72,6 +79,7 @@ export const COMPARE_SUITES: CompareSuite[] = [
   {
     slug: 'it-roadmaps-job-trackers',
     title: 'IT Career Roadmaps, Interview Prep & Job Directories',
+    shortLabel: 'Career Prep',
     category: 'IT Career Tracks',
     fieldSlug: 'networking-sysadmin',
     description: 'Open-source repositories used daily to map certification labs, prepare interviews, and locate remote roles.',
@@ -81,6 +89,7 @@ export const COMPARE_SUITES: CompareSuite[] = [
   {
     slug: 'cloud-edge-platforms',
     title: 'Edge Runtimes, UI Systems & Free Cloud Labs',
+    shortLabel: 'Edge & Cloud',
     category: 'Cloud & DevOps',
     fieldSlug: 'cloud-computing',
     description: 'Edge workers SDKs, component primitives, and zero-cost cloud sandboxes for production portfolio builds.',

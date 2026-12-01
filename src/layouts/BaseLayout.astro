@@ -100,6 +100,7 @@ for (const schema of extraSchemas) {
         var cs = localStorage.getItem('color-scheme');
         if (cs === 'light' || cs === 'dark') {
           document.querySelector('meta[name="color-scheme"]').setAttribute('content', cs);
+          document.documentElement.style.colorScheme = cs;
         }
       } catch (e) {}
     </script>
@@ -193,18 +194,25 @@ for (const schema of extraSchemas) {
             if (next === sys) {
               localStorage.removeItem('color-scheme');
               meta?.setAttribute('content', 'light dark');
+              document.documentElement.style.colorScheme = '';
             } else {
               localStorage.setItem('color-scheme', next);
               meta?.setAttribute('content', next);
+              document.documentElement.style.colorScheme = next;
             }
           } catch (e) {
             meta?.setAttribute('content', next);
+            document.documentElement.style.colorScheme = next;
           }
+          // Force immediate style/paint flush for light-dark() custom properties
+          void document.documentElement.offsetHeight;
         });
 
         window.addEventListener('storage', function (ev) {
           if (ev.key === 'color-scheme' && meta) {
-            meta.setAttribute('content', ev.newValue === 'light' || ev.newValue === 'dark' ? ev.newValue : 'light dark');
+            var val = ev.newValue === 'light' || ev.newValue === 'dark' ? ev.newValue : 'light dark';
+            meta.setAttribute('content', val);
+            document.documentElement.style.colorScheme = val === 'light dark' ? '' : val;
           }
         });
 
